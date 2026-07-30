@@ -1,6 +1,6 @@
 ---
+name: research
 description: Run a research study to the house method — frame the decision, gather, label the evidence, carry the quantities through
-argument-hint: [study question]
 ---
 
 <!-- The path below is set by install.sh, or by hand. -->
@@ -13,7 +13,8 @@ improvising one.
 **First, read `research-method.md` in the method folder above, in full.** It is the spec for this work, not
 background reading. Everything below is a pointer into it.
 
-Topic: $ARGUMENTS — if that's empty, ask me what the study question is before doing anything else.
+Topic: whatever I named when I invoked you. If I didn't name one, ask me what the study
+question is before doing anything else.
 
 Then work it in order:
 
@@ -30,5 +31,5 @@ Then work it in order:
 5. **§9 — carry the deciding quantities through.** Compute the threshold that settles each sub-question, with
    a script kept in the folder.
 
-**Don't draft the report in this pass** — that's `/prompts:report`. Finish by telling me which of the five
+**Don't draft the report in this pass** — that's `$report`. Finish by telling me which of the five
 hand-off conditions at the end of the document now hold and which are still open.

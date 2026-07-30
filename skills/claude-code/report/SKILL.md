@@ -1,6 +1,8 @@
 ---
+name: report
 description: Write up or revise a research report to the house standard — check the entry condition, draft, produce the PDF, self-review
 argument-hint: [study folder or report]
+disable-model-invocation: true
 ---
 
 <!-- The two paths below are set by install.sh, or by hand. The `{{STYLE_GUIDE}}` token further

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the /research and /report commands for Claude Code and/or OpenAI Codex.
 #
-# The command files in commands/ are templates. Two placeholders get filled in here:
+# The skills in skills/ are templates. Two placeholders get filled in here:
 #
 #   __METHOD_DIR__    this repository — where research-method.md and report-writing.md live
 #   __STYLE_GUIDE__   the print style guide, which lives OUTSIDE this repo because it is the
@@ -118,32 +118,42 @@ fi
 
 # ---------------------------------------------------------------- install
 install_one() {
-  local tool="$1" dest src out
+  local tool="$1" dest src skill rel out
   case "$tool" in
-    claude) src="$REPO/commands/claude-code"; dest="$HOME/.claude/commands" ;;
-    codex)  src="$REPO/commands/codex";      dest="$HOME/.codex/prompts"   ;;
+    claude) src="$REPO/skills/claude-code"; dest="$HOME/.claude/skills" ;;
+    codex)  src="$REPO/skills/codex";       dest="$HOME/.codex/skills"  ;;
   esac
 
   echo
   echo "$tool -> $dest"
-  (( DRY_RUN )) || mkdir -p "$dest"
 
-  for kind in research report; do
-    out="$dest/$kind.md"
+  for skill in research report; do
     if (( DRY_RUN )); then
-      info "would write $out"
+      info "would write $dest/$skill/ ($(cd "$src/$skill" && find . -type f | wc -l) files)"
       continue
     fi
-    if [[ -e "$out" ]] && (( ! ASSUME_YES )); then
-      read -rp "  $out exists. Overwrite? [y/N]: " ow
-      case "$ow" in y|Y|yes) ;; *) info "skipped $kind"; continue ;; esac
+    if [[ -d "$dest/$skill" ]] && (( ! ASSUME_YES )); then
+      read -rp "  $dest/$skill/ exists. Overwrite? [y/N]: " ow
+      case "$ow" in y|Y|yes) ;; *) info "skipped $skill"; continue ;; esac
     fi
-    # Only the __TOKEN__ forms are substituted. {{STYLE_GUIDE}} is left intact.
-    sed -e "s|__METHOD_DIR__|${METHOD_DIR%/}/|g" \
-        -e "s|__STYLE_GUIDE__|$STYLE_GUIDE|g" \
-        "$src/$kind.md" > "$out"
-    grep -q '__METHOD_DIR__\|__STYLE_GUIDE__' "$out" && die "substitution failed in $out"
-    info "wrote $out"
+    mkdir -p "$dest/$skill"
+    # Walk the skill directory so supporting files travel too (Codex keeps its
+    # explicit-only policy in agents/openai.yaml, not in SKILL.md).
+    while IFS= read -r rel; do
+      out="$dest/$skill/$rel"
+      mkdir -p "$(dirname "$out")"
+      case "$rel" in
+        *.md)
+          # Only the __TOKEN__ forms are substituted. {{STYLE_GUIDE}} is left intact.
+          sed -e "s|__METHOD_DIR__|${METHOD_DIR%/}/|g" \
+              -e "s|__STYLE_GUIDE__|$STYLE_GUIDE|g" \
+              "$src/$skill/$rel" > "$out"
+          grep -q '__METHOD_DIR__\|__STYLE_GUIDE__' "$out" && die "substitution failed in $out"
+          ;;
+        *) cp "$src/$skill/$rel" "$out" ;;
+      esac
+      info "wrote $dest/$skill/$rel"
+    done < <(cd "$src/$skill" && find . -type f -printf '%P\n' | sort)
   done
 }
 
@@ -160,13 +170,13 @@ if (( DRY_RUN )); then
   exit 0
 fi
 cat <<EOF
-Done. Start a fresh session, then type / and look for:
+Done. Start a fresh session, then look for:
 EOF
 [[ "$TOOL" == claude || "$TOOL" == both ]] && echo "  Claude Code:  /research   /report"
-[[ "$TOOL" == codex  || "$TOOL" == both ]] && echo "  Codex:        /prompts:research   /prompts:report"
+[[ "$TOOL" == codex  || "$TOOL" == both ]] && echo "  Codex:        \$research   \$report   (or /skills to list them)"
 cat <<EOF
 
-Invoke /research with a throwaway topic. It should read research-method.md and stop, showing you a
+Invoke research with a throwaway topic. It should read research-method.md and stop, showing you a
 proposed sub-question split. If it starts searching the web instead, it never read the method — check
 the paths at the top of the installed files. Full guide: $REPO/README.md
 EOF

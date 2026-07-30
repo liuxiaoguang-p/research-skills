@@ -1,6 +1,6 @@
 ---
+name: report
 description: Write up or revise a research report to the house standard — check the entry condition, draft, produce the PDF, self-review
-argument-hint: [study folder or report]
 ---
 
 <!-- The two paths below are set by install.sh, or by hand. The `{{STYLE_GUIDE}}` token further
@@ -15,13 +15,13 @@ I want a study written up as a report, or an existing report revised.
 the same folder for the evidence codes — don't invent labels. That document leaves `{{STYLE_GUIDE}}`
 unbound: it means the style guide named above. Read it before producing any PDF.
 
-Study or report: $ARGUMENTS — if that's empty, ask me which one.
+Study or report: whatever I named when I invoked you. If I didn't name one, ask me which one.
 
 Then:
 
 1. **Run the entry condition** at the top of `report-writing.md` against the study folder *before drafting*.
    Tell me which of the five items hold, which don't, and which branch you're taking. Don't proceed silently.
-   If there's no evidence base to write up, say so and stop — that's `/prompts:research`, not this.
+   If there's no evidence base to write up, say so and stop — that's `$research`, not this.
 2. **§1–§5 — draft.** One section per sub-question, lead with the answer, every figure and number carrying its
    evidence code and citation. Reproduce the code legend near the top.
 3. **§6 — the Chinese mirror**, if this deliverable needs one: a direct faithful translation verified by

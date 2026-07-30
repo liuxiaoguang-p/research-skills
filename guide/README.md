@@ -1,22 +1,23 @@
-# The `/research` and `/report` commands — setup, rationale, and use
+# The `research` and `report` skills — setup, rationale, and use
 
-*How to install the two research commands on a machine that doesn't have them, why they're built the way
-they are, how to drive them, and what a normal session actually looks like.*
+*How to install the two research skills on a machine that doesn't have them, why they're built the way they
+are, how to drive them, and what a normal session actually looks like.*
 
 *Written for someone joining this workflow from outside. It assumes **either** Claude Code **or** OpenAI
-Codex — both are covered, with a ready-made copy of each command for each tool.*
+Codex — both are covered, with a ready-made skill for each tool.*
 
 ---
 
 ## 1. What you're installing
 
-Two slash commands. Neither contains the method — each is a ~30-line pointer that loads a long spec document
-and then walks you through it in order:
+Two skills. Neither contains the method — each is a ~30-line pointer that loads a long spec document and
+then walks you through it in order. You invoke them by name: `/research` and `/report` in Claude Code,
+`$research` and `$report` in Codex.
 
-| Command | Fires when | Does | Refuses to |
+| Skill | Fires when | Does | Refuses to |
 |---|---|---|---|
-| `/research` | You're starting or continuing a study | Frames the decision, sets up the study folder, gathers, labels every finding with an evidence code, computes the deciding quantities | Draft the report |
-| `/report` | A study folder already holds labelled evidence | Checks the entry condition, drafts, builds the Chinese mirror, produces and inspects the PDF, runs the self-review checklist | Invent an evidence base that isn't there |
+| `research` | You're starting or continuing a study | Frames the decision, sets up the study folder, gathers, labels every finding with an evidence code, computes the deciding quantities | Draft the report |
+| `report` | A study folder already holds labelled evidence | Checks the entry condition, drafts, builds the Chinese mirror, produces and inspects the PDF, runs the self-review checklist | Invent an evidence base that isn't there |
 
 The method they load lives in three documents, deliberately split across two locations:
 
@@ -38,8 +39,8 @@ the two that live in this repository. Only the style guide is branded, and it is
 
 Six decisions worth understanding before you change anything, because each one is load-bearing.
 
-**The command is a pointer, not the method.** ~30 lines in the command, ~800 in the method documents. The
-method is a git repository; the commands are machine-local config. Keeping the method out of the command
+**The skill is a pointer, not the method.** ~30 lines in the skill, ~800 in the method documents. The
+method is a git repository; the skills are machine-local config. Keeping the method out of the skill
 means you edit the method in one place, in a normal document you can read and diff, with real history behind
 it, and every machine picks the change up on the next `git pull` — without anyone touching harness config. It
 also means the method is portable across tools: the same three documents drive Claude Code and Codex
@@ -51,19 +52,30 @@ whole thing in context to do either half. You load the half you're in.
 
 **One gate, written twice.** `research-method.md` ends with a five-item hand-off condition;
 `report-writing.md` opens by checking the same five items from the other side. That redundancy is the point —
-whichever command you invoke, the gate gets checked, and neither command has to trust that the other one ran.
+whichever skill you invoke, the gate gets checked, and neither skill has to trust that the other one ran.
 
-**The study folder is the interface — and it's re-entrant.** The two commands don't hand state to each other
+**The study folder is the interface — and it's re-entrant.** The two skills don't hand state to each other
 through the conversation. They hand it through files: `notes-<sub-question>.md`, `sources/`, `assets/`. So a
 study survives a closed terminal, a different machine, a different agent, or a six-month gap. And going
 *backwards* — drafting exposes a hole, so you re-enter `/research` — is normal, not a restart. It is not a
 state machine.
 
-**Deliberate invocation only.** Neither command auto-fires. There's no trigger block in any `CLAUDE.md` or
-`AGENTS.md` telling the agent to notice research-shaped requests and start a study. This was decided
-explicitly: a study commits real effort and creates a folder in a synced tree, so it starts when a person
-says so. Both install formats in §3.3 preserve that: a command file runs only when you type it. §3.4 notes
-where the alternatives would quietly break it.
+**Deliberate invocation only, and enforced.** Neither skill auto-fires. There's no trigger block in any
+`CLAUDE.md` or `AGENTS.md` telling the agent to notice research-shaped requests and start a study. This was
+decided explicitly: a study commits real effort and creates a folder in a synced tree, so it starts when a
+person says so.
+
+Skills can normally be activated by the model when it judges them relevant, so this is *turned off* rather
+than merely left alone — and the switch differs by harness, which is why the two skill sets aren't
+interchangeable:
+
+| Harness | Where the opt-out lives |
+|---|---|
+| Claude Code | `disable-model-invocation: true` in `SKILL.md` frontmatter, which also keeps the description out of the model's context entirely |
+| Codex | `policy.allow_implicit_invocation: false` in the skill's `agents/openai.yaml` — Codex does not read the Claude frontmatter key |
+
+Either way, explicit invocation still works. If you'd rather the agent could start a study on its own, remove
+the relevant line.
 
 **Labels applied while gathering, never retrofitted.** The evidence-code system (`research-method.md` §7 —
 `[P] [R] [C] [U] [N]` for facts, `[M] [D] [S] [I]` for numbers) is the substance of the whole standard. The
@@ -77,7 +89,7 @@ then cannot be reconstructed later. A report that tags claims after the fact is 
 
 ### 3.1 Get the method and the style guide onto the machine
 
-The commands are useless without them, and they sit in two places on purpose.
+The skills are useless without them, and they sit in two places on purpose.
 
 **The method — this repository.** Clone it anywhere; `~/Coding/research-standard/` is the reference location:
 
@@ -86,7 +98,7 @@ research-standard/
 ├── research-method.md
 ├── report-writing.md
 ├── install.sh          ← the installer you run in §3.3
-├── commands/           ← the command templates it fills in
+├── skills/             ← the skill templates it fills in
 └── guide/              ← this document, its figures and PDFs
 ```
 
@@ -126,7 +138,7 @@ desktop has.
 **Do not substitute a second PDF route.** Chromium/Edge `--print-to-pdf` cannot render CSS `@page`
 counters, so reports come out with no page numbers. This was settled; one pipeline only.
 
-### 3.3 Install the two commands
+### 3.3 Install the two skills
 
 Run the installer from the repository root:
 
@@ -135,7 +147,7 @@ Run the installer from the repository root:
 ```
 
 It asks which harness you use, offers the style guide it can find (or asks for the path), and writes the
-command files with both paths already filled in. Non-interactively:
+skill directories with both paths already filled in. Non-interactively:
 
 ```bash
 ./install.sh --tool both --style-guide ~/path/to/your-style-guide.md
@@ -147,14 +159,15 @@ Where things land:
 
 | | Claude Code | Codex |
 |---|---|---|
-| **Template** | `commands/claude-code/` | `commands/codex/` |
-| **Installed to** | `~/.claude/commands/` | `~/.codex/prompts/` |
-| **Command becomes** | `/research`, `/report` | `/prompts:research`, `/prompts:report` |
-| **Name comes from** | The filename | The filename |
-| **Arguments** | `$ARGUMENTS`, plus `$1`, `$2`, named | `$ARGUMENTS`, plus `$1`–`$9`, `KEY=value` |
+| **Template** | `skills/claude-code/` | `skills/codex/` |
+| **Installed to** | `~/.claude/skills/<name>/` | `~/.codex/skills/<name>/` |
+| **Invoked as** | `/research`, `/report` | `$research`, `$report` — or `/skills` to pick from a list |
+| **Name comes from** | The directory name | The directory name, which must match `name:` in the frontmatter |
+| **Arguments** | `$ARGUMENTS`, plus `$1`, `$2`, named | No substitution — name the topic in your sentence |
+| **Manual-only via** | `disable-model-invocation: true` | `agents/openai.yaml` (§2) |
 
-**What gets filled in.** The templates carry two placeholders — `research.md` uses the first, `report.md`
-both:
+**What gets filled in.** The templates carry two placeholders — the `research` skill uses the first, the
+`report` skill both:
 
 ```markdown
 **Method folder:** `__METHOD_DIR__`     ← this repository
@@ -163,36 +176,46 @@ both:
 
 **Why the style guide is a parameter at all.** `report-writing.md` never names one. It refers to
 `{{STYLE_GUIDE}}` and deliberately leaves it unbound, so the method stays style-agnostic and can serve any
-organisation's print form; the installed `/report` command is what binds the hole to a real file. That token
-is **not** a path — the installer leaves it exactly as it is. Installing by hand means copying the two files
-and replacing only the `__…__` tokens.
+organisation's print form; the installed `report` skill is what binds the hole to a real file. That token
+is **not** a path — the installer leaves it exactly as it is. Installing by hand means copying the two
+skill directories and replacing only the `__…__` tokens.
 
-The two template sets differ only in cross-references (`/report` vs `/prompts:report`) and one line about parallel
-sub-agents. Keep them separate; there's no reason to make one file serve both.
+The two skill sets differ in argument handling (§3.4), in how manual-only invocation is expressed (§2), and
+in cross-references. Keep them separate; there's no reason to make one file serve both.
 
-This document writes `/research` and `/report` throughout — read them as `/prompts:research` and
-`/prompts:report` on Codex.
+This document writes `/research` and `/report` throughout — read them as `$research` and `$report` on
+Codex.
 
-### 3.4 Two things worth knowing about the formats
+### 3.4 Why skills, and not slash commands
 
-**Claude Code has merged custom commands into skills.** A file at `~/.claude/commands/research.md` and a
-skill at `~/.claude/skills/research/SKILL.md` both produce `/research` and behave the same way; the
-`commands/` form keeps working and is what the origin machine uses. Skills only add things these commands
-don't need — a folder for supporting files, and letting the model invoke them on its own. Since these
-commands are deliberately manual-only (§2), the plain command file is the better fit.
+Both harnesses are moving off per-tool command files, in the same direction but not at the same speed:
 
-**Codex's custom prompts are formally deprecated** in favour of its skills, but they still work in both the
-CLI and the IDE extension. They also have a property that suits this workflow: a prompt only ever runs when
-you type it. Codex skills, by contrast, can be activated by the model when it judges them relevant — which
-is exactly the auto-firing behaviour §2 rules out. If Codex eventually drops prompts, the migration is to
-`~/.codex/skills/research/SKILL.md` with `name:` and `description:` in the frontmatter.
+- **Codex** marks custom prompts (`~/.codex/prompts/*.md`, invoked `/prompts:name`) **formally deprecated**,
+  pointing at skills instead.
+- **Claude Code** has **merged** custom commands into skills: `~/.claude/commands/research.md` and
+  `~/.claude/skills/research/SKILL.md` both give you `/research` and behave the same way. Existing
+  `commands/` files keep working — there's no cutoff — but skills are the concept the documentation is
+  built around now.
+
+Skills are also the better fit on the merits. They're a *directory*, so a skill can carry supporting files —
+which is exactly how Codex's explicit-only policy is expressed (§2), and there's nowhere to put that in a
+single command file. And they follow the [Agent Skills](https://agentskills.io) open standard, so the shape
+is the same across tools even where the details aren't.
+
+**What you give up is nothing you were using.** The one feature slash commands had here was that they only
+ever ran when typed; §2 shows how to get that back explicitly on both harnesses.
+
+**One difference to know about arguments.** Claude Code substitutes `$ARGUMENTS` in a skill, so its
+`research` skill still says `Topic: $ARGUMENTS`. Codex does not substitute anything in skills, so its copy
+asks for the topic in plain language instead. This is the main reason the two skill sets are kept
+separate rather than shared.
 
 ### 3.5 Verify
 
-1. Start a fresh session. (Claude Code picks up new command files without a restart, but if you just created
-   `~/.claude/commands/` for the first time, restart once so it starts watching the directory.)
-2. Type `/` and confirm both commands appear in the autocomplete list with their descriptions — `/research`
-   and `/report` on Claude Code, `/prompts:research` and `/prompts:report` on Codex.
+1. Start a fresh session. (Claude Code picks up new skills without a restart, but if you just created
+   `~/.claude/skills/` for the first time, restart once so it starts watching the directory.)
+2. Confirm both appear: type `/` in Claude Code and look for `/research` and `/report`; in Codex run
+   `/skills`, or type `$` to mention one.
 3. Invoke it with a throwaway topic. **It should immediately read `research-method.md` and then stop, showing you a
    proposed sub-question split and asking for agreement.** If it starts searching the web instead, the method
    folder path in §3.3 is wrong and it silently failed to read the method — that's the one failure mode worth
@@ -304,13 +327,15 @@ looser sets. Don't retrofit them; new work uses the current codes.
 
 ## Sources for the harness details in §3.3–§3.4
 
-- [Claude Code — slash commands and skills](https://code.claude.com/docs/en/slash-commands) — `~/.claude/commands/<name>.md`,
-  the commands-into-skills merge, frontmatter fields, and argument substitution.
-- [Codex — Custom prompts](https://learn.chatgpt.com/docs/custom-prompts) — `~/.codex/prompts/`,
-  `/prompts:<name>`, `description` / `argument-hint` frontmatter, placeholder forms, and the deprecation
-  notice.
-- [Codex — Build skills](https://developers.openai.com/codex/skills) — the migration target if prompts are
-  removed: `~/.codex/skills/<name>/SKILL.md`, required `name`/`description`, invoked with `$<name>`.
+- [Claude Code — skills](https://code.claude.com/docs/en/slash-commands) — `~/.claude/skills/<name>/SKILL.md`,
+  the commands-into-skills merge, the frontmatter reference including `disable-model-invocation`, and
+  `$ARGUMENTS` substitution.
+- [Codex — Build skills](https://learn.chatgpt.com/docs/build-skills) — `SKILL.md` with required
+  `name`/`description`, explicit invocation with `$<name>`, and `agents/openai.yaml` carrying
+  `policy.allow_implicit_invocation` (default `true`; set `false` for explicit-only).
+- [Codex — Custom prompts](https://learn.chatgpt.com/docs/custom-prompts) — the deprecated predecessor:
+  `~/.codex/prompts/`, `/prompts:<name>`, and the notice pointing at skills.
+- [Agent Skills](https://agentskills.io) — the open standard both harnesses build on.
 
 *Harness details above were checked against these docs and against the local installs (Claude Code, and
 `codex-cli 0.130.0`) on 2026-07-30 — both tools move quickly, so re-check if this reads as stale.*

@@ -74,10 +74,10 @@ build "README.md" "en-US" \
   "The /research and /report commands" \
   "Setup, rationale, and use — for Claude Code and OpenAI Codex" \
   "Zoryx Microsystems · Internal" \
-  "command-setup (EN).pdf"
+  "setup-guide (EN).pdf"
 
 build "README.zh-CN.md" "zh-CN" \
   "/research 与 /report 命令" \
   "安装、设计理由与用法 —— 适用于 Claude Code 与 OpenAI Codex" \
   "Zoryx Microsystems · 内部文件" \
-  "command-setup (ZH).pdf"
+  "setup-guide (ZH).pdf"

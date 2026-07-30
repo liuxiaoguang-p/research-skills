@@ -3,23 +3,23 @@
 
   <!-- title -->
   <text x="30" y="34" font-size="17" font-weight="600" fill="#294356">Three layers, and what is portable</text>
-  <text x="30" y="54" font-size="11.5" fill="#5b6b7a">The commands carry almost nothing. The method lives in the synced folder; the evidence lives in the study folder.</text>
+  <text x="30" y="54" font-size="11.5" fill="#5b6b7a">The skills carry almost nothing. The method lives in the repository; the evidence lives in the study folder.</text>
 
   <!-- ===== Layer A: harness ===== -->
   <rect x="30" y="76" width="840" height="112" rx="6" fill="#f6f8fa" stroke="#cfd6df"/>
-  <text x="44" y="97" font-size="10" font-weight="600" fill="#5b6b7a" letter-spacing="0.05em">LAYER 1 — HARNESS-LOCAL, NOT SYNCED</text>
+  <text x="44" y="97" font-size="10" font-weight="600" fill="#5b6b7a" letter-spacing="0.05em">LAYER 1 — HARNESS-LOCAL SKILLS, NOT SYNCED</text>
 
   <rect x="60" y="108" width="200" height="62" rx="5" fill="#ffffff" stroke="#3A5C78" stroke-width="2"/>
-  <text x="160" y="133" font-size="14" font-weight="600" fill="#294356" text-anchor="middle">/research</text>
+  <text x="160" y="133" font-size="14" font-weight="600" fill="#294356" text-anchor="middle">research</text>
   <text x="160" y="152" font-size="10" fill="#5b6b7a" text-anchor="middle">~29 lines · a pointer</text>
 
   <rect x="290" y="108" width="200" height="62" rx="5" fill="#ffffff" stroke="#3A5C78" stroke-width="2"/>
-  <text x="390" y="133" font-size="14" font-weight="600" fill="#294356" text-anchor="middle">/report</text>
+  <text x="390" y="133" font-size="14" font-weight="600" fill="#294356" text-anchor="middle">report</text>
   <text x="390" y="152" font-size="10" fill="#5b6b7a" text-anchor="middle">~28 lines · a pointer</text>
 
-  <text x="520" y="126" font-size="10.5" fill="#5b6b7a">Claude Code: ~/.claude/commands/&lt;name&gt;.md &#8594; /name</text>
-  <text x="520" y="143" font-size="10.5" fill="#5b6b7a">Codex: ~/.codex/prompts/&lt;name&gt;.md &#8594; /prompts:name</text>
-  <text x="520" y="160" font-size="10.5" fill="#8a97a3">Rebuilt per machine. One path to edit.</text>
+  <text x="520" y="126" font-size="10.5" fill="#5b6b7a">Claude Code: ~/.claude/skills/&lt;name&gt;/SKILL.md &#8594; /name</text>
+  <text x="520" y="143" font-size="10.5" fill="#5b6b7a">Codex: ~/.codex/skills/&lt;name&gt;/SKILL.md &#8594; $name</text>
+  <text x="520" y="160" font-size="10.5" fill="#8a97a3">Installed per machine by install.sh.</text>
 
   <!-- arrow A -> B -->
   <path d="M 275 188 L 275 232" stroke="#3A5C78" stroke-width="2" fill="none" marker-end="url(#ah)"/>
@@ -67,7 +67,7 @@
     <rect x="548" y="472" width="118" height="26" rx="4" fill="#ffffff" stroke="#cfd6df"/><text x="607" y="489" text-anchor="middle">HANDOFF.md</text>
     <rect x="676" y="472" width="168" height="26" rx="4" fill="#ffffff" stroke="#C79A6A"/><text x="760" y="489" text-anchor="middle">YYYY.MMDD … (EN/ZH).pdf</text>
   </g>
-  <text x="56" y="518" font-size="10" fill="#5b6b7a">The <tspan font-weight="600" fill="#3A5C78">notes files are the interface</tspan> between the two commands: /research writes evidence into them, /report reads it out.</text>
+  <text x="56" y="518" font-size="10" fill="#5b6b7a">The <tspan font-weight="600" fill="#3A5C78">notes files are the interface</tspan> between the two skills: research writes evidence into them, report reads it out.</text>
   <text x="56" y="533" font-size="10" fill="#8a97a3">A finding cut from the report is still in the notes when the question comes back.</text>
 
   <defs>

@@ -1,6 +1,8 @@
 ---
+name: research
 description: Run a research study to the house method — frame the decision, gather, label the evidence, carry the quantities through
 argument-hint: [study question]
+disable-model-invocation: true
 ---
 
 <!-- The path below is set by install.sh, or by hand. -->
