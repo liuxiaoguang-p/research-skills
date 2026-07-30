@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the /research and /report commands for Claude Code and/or OpenAI Codex.
 #
-# The command files in install/ are templates. Two placeholders get filled in here:
+# The command files in commands/ are templates. Two placeholders get filled in here:
 #
 #   __METHOD_DIR__    this repository — where research-method.md and report-writing.md live
 #   __STYLE_GUIDE__   the print style guide, which lives OUTSIDE this repo because it is the
@@ -120,8 +120,8 @@ fi
 install_one() {
   local tool="$1" dest src out
   case "$tool" in
-    claude) src="$REPO/install/claude-code"; dest="$HOME/.claude/commands" ;;
-    codex)  src="$REPO/install/codex";       dest="$HOME/.codex/prompts"   ;;
+    claude) src="$REPO/commands/claude-code"; dest="$HOME/.claude/commands" ;;
+    codex)  src="$REPO/commands/codex";      dest="$HOME/.codex/prompts"   ;;
   esac
 
   echo

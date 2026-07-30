@@ -58,8 +58,8 @@ research-standard/
 ├── research-method.md
 ├── report-writing.md
 ├── install.sh          ← 你将在 §3.3 运行的安装脚本
-├── install/            ← 它负责填充的命令模板
-└── figures/
+├── commands/           ← 它负责填充的命令模板
+└── guide/              ← 本文档及其插图与 PDF
 ```
 
 **印刷样式指南 —— 唯一带品牌的一层，保存在仓库之外：**
@@ -111,7 +111,7 @@ research-standard/
 
 | | Claude Code | Codex |
 |---|---|---|
-| **模板** | `install/claude-code/` | `install/codex/` |
+| **模板** | `commands/claude-code/` | `commands/codex/` |
 | **安装到** | `~/.claude/commands/` | `~/.codex/prompts/` |
 | **命令变成** | `/research`、`/report` | `/prompts:research`、`/prompts:report` |
 | **名称来自** | 文件名 | 文件名 |
