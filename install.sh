@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the /research and /report commands for Claude Code and/or OpenAI Codex.
+# Install the research and report skills for Claude Code and/or OpenAI Codex.
 #
 # The skills in skills/ are templates. Two placeholders get filled in here:
 #
@@ -55,7 +55,7 @@ for f in research-method.md report-writing.md; do
 done
 
 echo
-echo "Installing the /research and /report commands"
+echo "Installing the research and report skills"
 echo "  method folder: $METHOD_DIR"
 
 # ---------------------------------------------------------------- which harness

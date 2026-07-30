@@ -10,7 +10,7 @@ calculations. Visual form — type scale, page geometry, cover, stylesheet — i
 `{{STYLE_GUIDE}}`.
 
 **`{{STYLE_GUIDE}}` is a placeholder, deliberately left unbound.** This document is style-agnostic: the
-command that invoked it names the print style guide to use, and that is what `{{STYLE_GUIDE}}` means wherever
+skill or command that invoked it names the print style guide to use, and that is what `{{STYLE_GUIDE}}` means
 it appears below. If nothing bound it, ask which style guide governs before producing any PDF.
 
 These are general rules. They are written to outlast any particular document.
