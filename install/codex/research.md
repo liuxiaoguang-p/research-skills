@@ -1,0 +1,34 @@
+---
+description: Run a research study to the house method — frame the decision, gather, label the evidence, carry the quantities through
+argument-hint: [study question]
+---
+
+<!-- ONE MACHINE-SPECIFIC LINE: the method folder path below. Edit it, change nothing else. -->
+
+**Method folder:** `~/Coding/research-standard/`
+
+I'm starting or continuing a research study that will feed a report. Follow the house method rather than
+improvising one.
+
+**First, read `research-method.md` in the method folder above, in full.** It is the spec for this work, not
+background reading. Everything below is a pointer into it.
+
+Topic: $ARGUMENTS — if that's empty, ask me what the study question is before doing anything else.
+
+Then work it in order:
+
+1. **§1 — frame it.** State the decision, who makes it, and split it into sub-questions. **Show me the split
+   and get my agreement before gathering anything** — it determines the whole shape of the study.
+2. **§2 — the study folder.** Locate the existing one, or propose where a new one goes and what it's called
+   before creating it. This tree is cloud-synced; don't create folders unilaterally.
+3. **§3–§6 — gather.** Ground on what's already on disk before searching. Work the sub-questions in parallel
+   if you can spawn agents to do it, one self-contained brief each; otherwise do them one at a time and say so
+   — don't drop any. Capture sources locally.
+4. **§7–§8 — label as you go.** Every finding gets its evidence code and a citation that resolves, written
+   into the `notes-<sub-question>.md` file as you gather it, not retrofitted afterwards. Keep claims as narrow
+   as the evidence, and tier commercialisation vocabulary.
+5. **§9 — carry the deciding quantities through.** Compute the threshold that settles each sub-question, with
+   a script kept in the folder.
+
+**Don't draft the report in this pass** — that's `/prompts:report`. Finish by telling me which of the five
+hand-off conditions at the end of the document now hold and which are still open.

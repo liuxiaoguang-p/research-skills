@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="470" fill="#ffffff"/>
+
+  <text x="30" y="34" font-size="17" font-weight="600" fill="#294356">The loop, and the gate in the middle</text>
+  <text x="30" y="54" font-size="11.5" fill="#5b6b7a">Two commands, one gate described from both sides. Re-entrant by design &#8212; going back is normal, not a restart.</text>
+
+  <!-- ===== /research column ===== -->
+  <rect x="30" y="80" width="290" height="300" rx="6" fill="#f6f8fa" stroke="#3A5C78" stroke-width="1.5"/>
+  <text x="46" y="104" font-size="14" font-weight="600" fill="#294356">/research</text>
+  <text x="46" y="121" font-size="10" fill="#5b6b7a">gathers and labels. Does not draft.</text>
+
+  <g font-size="10.5">
+    <rect x="48" y="134" width="254" height="40" rx="4" fill="#ffffff" stroke="#3A5C78" stroke-width="1.5"/>
+    <text x="60" y="150" font-weight="600" fill="#294356">&#167;1 Frame the decision</text>
+    <circle cx="64" cy="162" r="3" fill="#C79A6A"/>
+    <text x="73" y="166" font-size="9.5" fill="#C79A6A" font-weight="600">stops for your agreement</text>
+
+    <rect x="48" y="180" width="254" height="40" rx="4" fill="#ffffff" stroke="#3A5C78" stroke-width="1.5"/>
+    <text x="60" y="196" font-weight="600" fill="#294356">&#167;2 Study folder</text>
+    <circle cx="64" cy="208" r="3" fill="#C79A6A"/>
+    <text x="73" y="212" font-size="9.5" fill="#C79A6A" font-weight="600">asks before creating it</text>
+
+    <rect x="48" y="226" width="254" height="40" rx="4" fill="#ffffff" stroke="#cfd6df"/>
+    <text x="60" y="242" font-weight="600" fill="#294356">&#167;3&#8211;6 Gather</text>
+    <text x="60" y="258" font-size="9.5" fill="#5b6b7a">disk first, then fan-out, capture sources</text>
+
+    <rect x="48" y="272" width="254" height="40" rx="4" fill="#ffffff" stroke="#cfd6df"/>
+    <text x="60" y="288" font-weight="600" fill="#294356">&#167;7&#8211;8 Label as you go</text>
+    <text x="60" y="304" font-size="9.5" fill="#5b6b7a">codes + citation, never retrofitted</text>
+
+    <rect x="48" y="318" width="254" height="40" rx="4" fill="#ffffff" stroke="#cfd6df"/>
+    <text x="60" y="334" font-weight="600" fill="#294356">&#167;9 Carry the quantity through</text>
+    <text x="60" y="350" font-size="9.5" fill="#5b6b7a">threshold + script in assets/</text>
+  </g>
+
+  <!-- ===== gate ===== -->
+  <rect x="336" y="80" width="228" height="300" rx="6" fill="#f4f7f9" stroke="#C79A6A" stroke-width="2"/>
+  <text x="450" y="104" font-size="12.5" font-weight="600" fill="#294356" text-anchor="middle">THE GATE &#8212; 5 items</text>
+  <text x="450" y="121" font-size="9.5" fill="#5b6b7a" text-anchor="middle">one gate, written twice</text>
+
+  <g fill="none" stroke="#3A5C78" stroke-width="1.2">
+    <rect x="352" y="140" width="8" height="8" rx="1"/>
+    <rect x="352" y="176" width="8" height="8" rx="1"/>
+    <rect x="352" y="212" width="8" height="8" rx="1"/>
+    <rect x="352" y="248" width="8" height="8" rx="1"/>
+    <rect x="352" y="284" width="8" height="8" rx="1"/>
+  </g>
+  <g font-size="9.5" fill="#294356">
+    <text x="366" y="148">README names the decision,</text>
+    <text x="366" y="161" fill="#5b6b7a">owner and sub-questions</text>
+    <text x="366" y="184">a notes file per sub-question</text>
+    <text x="366" y="197" fill="#5b6b7a">(or a line saying it was dropped)</text>
+    <text x="366" y="220">every finding labelled, with a</text>
+    <text x="366" y="233" fill="#5b6b7a">citation that resolves</text>
+    <text x="366" y="256">primary material in sources/,</text>
+    <text x="366" y="269" fill="#5b6b7a">not merely linked</text>
+    <text x="366" y="292">every deciding quantity has a</text>
+    <text x="366" y="305" fill="#5b6b7a">script that still runs</text>
+  </g>
+  <line x1="352" y1="320" x2="548" y2="320" stroke="#d8dde2"/>
+  <text x="352" y="338" font-size="9.5" fill="#5b6b7a">A failed check is not a stop sign &#8212;</text>
+  <text x="352" y="352" font-size="9.5" fill="#5b6b7a">it selects which branch /report takes.</text>
+  <text x="352" y="368" font-size="9.5" font-weight="600" fill="#C79A6A">A labelled gap is a finding.</text>
+
+  <!-- ===== /report column ===== -->
+  <rect x="580" y="80" width="290" height="300" rx="6" fill="#f6f8fa" stroke="#3A5C78" stroke-width="1.5"/>
+  <text x="596" y="104" font-size="14" font-weight="600" fill="#294356">/report</text>
+  <text x="596" y="121" font-size="10" fill="#5b6b7a">writes up. Invents no evidence.</text>
+
+  <g font-size="10.5">
+    <rect x="598" y="134" width="254" height="40" rx="4" fill="#ffffff" stroke="#3A5C78" stroke-width="1.5"/>
+    <text x="610" y="150" font-weight="600" fill="#294356">Entry condition</text>
+    <circle cx="614" cy="162" r="3" fill="#C79A6A"/>
+    <text x="623" y="166" font-size="9.5" fill="#C79A6A" font-weight="600">reports which branch it takes</text>
+
+    <rect x="598" y="180" width="254" height="40" rx="4" fill="#ffffff" stroke="#cfd6df"/>
+    <text x="610" y="196" font-weight="600" fill="#294356">&#167;1&#8211;5 Draft</text>
+    <text x="610" y="212" font-size="9.5" fill="#5b6b7a">one section per sub-question, answer first</text>
+
+    <rect x="598" y="226" width="254" height="40" rx="4" fill="#ffffff" stroke="#cfd6df"/>
+    <text x="610" y="242" font-weight="600" fill="#294356">&#167;6 Chinese mirror</text>
+    <text x="610" y="258" font-size="9.5" fill="#5b6b7a">if needed &#183; verified by reading</text>
+
+    <rect x="598" y="272" width="254" height="40" rx="4" fill="#ffffff" stroke="#cfd6df"/>
+    <text x="610" y="288" font-weight="600" fill="#294356">&#167;7 PDF + inspect it</text>
+    <text x="610" y="304" font-size="9.5" fill="#5b6b7a">pandoc &#8594; weasyprint, then pymupdf QA</text>
+
+    <rect x="598" y="318" width="254" height="40" rx="4" fill="#ffffff" stroke="#cfd6df"/>
+    <text x="610" y="334" font-weight="600" fill="#294356">&#167;8 Self-review, item by item</text>
+    <text x="610" y="350" font-size="9.5" fill="#5b6b7a">contradictions = substantive errors</text>
+  </g>
+
+  <!-- flow arrows -->
+  <path d="M 306 246 L 332 246" stroke="#3A5C78" stroke-width="2" fill="none" marker-end="url(#ah2)"/>
+  <path d="M 568 246 L 594 246" stroke="#3A5C78" stroke-width="2" fill="none" marker-end="url(#ah2)"/>
+
+  <!-- back arrow -->
+  <path d="M 725 380 L 725 412 L 175 412 L 175 384" stroke="#C79A6A" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#ah3)"/>
+  <text x="450" y="405" font-size="10.5" font-style="italic" fill="#C79A6A" text-anchor="middle">drafting exposed a hole &#8212; re-enter /research, then come back</text>
+
+  <text x="30" y="446" font-size="10" fill="#8a97a3">Neither command drafts on the other's turn: /research finishes by naming which gate items now hold; /report refuses to invent an evidence base.</text>
+
+  <defs>
+    <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3A5C78"/>
+    </marker>
+    <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#C79A6A"/>
+    </marker>
+  </defs>
+</svg>
