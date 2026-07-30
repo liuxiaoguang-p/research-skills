@@ -3,9 +3,9 @@ description: Run a research study to the house method — frame the decision, ga
 argument-hint: [study question]
 ---
 
-<!-- ONE MACHINE-SPECIFIC LINE: the method folder path below. Edit it, change nothing else. -->
+<!-- The path below is set by install.sh, or by hand. -->
 
-**Method folder:** `~/Coding/research-standard/`
+**Method folder:** `__METHOD_DIR__`
 
 I'm starting or continuing a research study that will feed a report. Follow the house method rather than
 improvising one.

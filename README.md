@@ -85,7 +85,8 @@ The commands are useless without them, and they sit in two places on purpose.
 research-standard/
 ├── research-method.md
 ├── report-writing.md
-├── install/            ← the command files you are about to copy
+├── install.sh          ← the installer you run in §3.3
+├── install/            ← the command templates it fills in
 └── figures/
 ```
 
@@ -127,42 +128,46 @@ counters, so reports come out with no page numbers. This was settled; one pipeli
 
 ### 3.3 Install the two commands
 
-Ready-to-use copies sit in `install/` next to this file, one set per tool. They're plain markdown files —
-each tool turns a file in the right directory into a slash command:
+Run the installer from the repository root:
+
+```bash
+./install.sh
+```
+
+It asks which harness you use, offers the style guide it can find (or asks for the path), and writes the
+command files with both paths already filled in. Non-interactively:
+
+```bash
+./install.sh --tool both --style-guide ~/path/to/your-style-guide.md
+```
+
+`--dry-run` shows what it would write without writing it; `--help` lists the rest.
+
+Where things land:
 
 | | Claude Code | Codex |
 |---|---|---|
-| **Copy from** | `install/claude-code/` | `install/codex/` |
-| **Drop into** | `~/.claude/commands/` | `~/.codex/prompts/` |
+| **Template** | `install/claude-code/` | `install/codex/` |
+| **Installed to** | `~/.claude/commands/` | `~/.codex/prompts/` |
 | **Command becomes** | `/research`, `/report` | `/prompts:research`, `/prompts:report` |
 | **Name comes from** | The filename | The filename |
 | **Arguments** | `$ARGUMENTS`, plus `$1`, `$2`, named | `$ARGUMENTS`, plus `$1`–`$9`, `KEY=value` |
 
-**Claude Code:**
-
-```bash
-mkdir -p ~/.claude/commands
-cp install/claude-code/research.md install/claude-code/report.md ~/.claude/commands/
-```
-
-**Codex:**
-
-```bash
-mkdir -p ~/.codex/prompts
-cp install/codex/research.md install/codex/report.md ~/.codex/prompts/
-```
-
-**Then set the paths.** Each file carries them as labelled lines near the top — `research.md` needs one,
-`report.md` needs two:
+**What gets filled in.** The templates carry two placeholders — `research.md` uses the first, `report.md`
+both:
 
 ```markdown
-**Method folder:** `~/Coding/research-standard/`
-**Style-guide folder:** `~/Nutstore Files/Business/_ZORYX/templates/`
+**Method folder:** `__METHOD_DIR__`     ← this repository
+**Style guide:** `__STYLE_GUIDE__`      ← the branded layer, from §3.1
 ```
 
-Point them at your §3.1 paths. Nothing else needs changing.
+**Why the style guide is a parameter at all.** `report-writing.md` never names one. It refers to
+`{{STYLE_GUIDE}}` and deliberately leaves it unbound, so the method stays style-agnostic and can serve any
+organisation's print form; the installed `/report` command is what binds the hole to a real file. That token
+is **not** a path — the installer leaves it exactly as it is. Installing by hand means copying the two files
+and replacing only the `__…__` tokens.
 
-The two sets differ only in cross-references (`/report` vs `/prompts:report`) and one line about parallel
+The two template sets differ only in cross-references (`/report` vs `/prompts:report`) and one line about parallel
 sub-agents. Keep them separate; there's no reason to make one file serve both.
 
 This document writes `/research` and `/report` throughout — read them as `/prompts:research` and

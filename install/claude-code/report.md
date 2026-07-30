@@ -3,16 +3,17 @@ description: Write up or revise a research report to the house standard — chec
 argument-hint: [study folder or report]
 ---
 
-<!-- TWO MACHINE-SPECIFIC LINES: the two folder paths below. Edit them, change nothing else. -->
+<!-- The two paths below are set by install.sh, or by hand. The `{{STYLE_GUIDE}}` token further
+     down is NOT a path — it is the name of a hole in report-writing.md. Leave it as it is. -->
 
-**Method folder:** `~/Coding/research-standard/`
-**Style-guide folder:** `~/Nutstore Files/Business/_ZORYX/templates/`
+**Method folder:** `__METHOD_DIR__`
+**Style guide:** `__STYLE_GUIDE__`
 
 I want a study written up as a report, or an existing report revised.
 
 **First, read `report-writing.md` in the method folder above, in full**, plus `research-method.md` §7 in
-the same folder for the evidence codes — don't invent labels. Read `zoryx-report-style-guide.md` from the
-style-guide folder before producing any PDF.
+the same folder for the evidence codes — don't invent labels. That document leaves `{{STYLE_GUIDE}}`
+unbound: it means the style guide named above. Read it before producing any PDF.
 
 Study or report: $ARGUMENTS — if that's empty, ask me which one.
 

@@ -57,7 +57,8 @@
 research-standard/
 ├── research-method.md
 ├── report-writing.md
-├── install/            ← 你接下来要复制的命令文件
+├── install.sh          ← 你将在 §3.3 运行的安装脚本
+├── install/            ← 它负责填充的命令模板
 └── figures/
 ```
 
@@ -92,38 +93,38 @@ research-standard/
 
 ### 3.3 安装这两条命令
 
-现成的副本就放在本文件旁边的 `install/` 里，每个工具一套。它们都是普通的 markdown 文件 —— 每个工具都会把放进正确目录的文件变成一条斜杠命令：
+在仓库根目录运行安装脚本：
+
+```bash
+./install.sh
+```
+
+它会询问你用哪个工具、给出它能找到的样式指南（或要你提供路径），然后写出两个路径都已填好的命令文件。非交互方式：
+
+```bash
+./install.sh --tool both --style-guide ~/path/to/your-style-guide.md
+```
+
+`--dry-run` 只显示将要写入什么而不实际写入；`--help` 列出其余选项。
+
+各部分的落点：
 
 | | Claude Code | Codex |
 |---|---|---|
-| **从哪里复制** | `install/claude-code/` | `install/codex/` |
-| **放进哪里** | `~/.claude/commands/` | `~/.codex/prompts/` |
+| **模板** | `install/claude-code/` | `install/codex/` |
+| **安装到** | `~/.claude/commands/` | `~/.codex/prompts/` |
 | **命令变成** | `/research`、`/report` | `/prompts:research`、`/prompts:report` |
 | **名称来自** | 文件名 | 文件名 |
 | **参数** | `$ARGUMENTS`，另有 `$1`、`$2`、具名参数 | `$ARGUMENTS`，另有 `$1`–`$9`、`KEY=value` |
 
-**Claude Code：**
-
-```bash
-mkdir -p ~/.claude/commands
-cp install/claude-code/research.md install/claude-code/report.md ~/.claude/commands/
-```
-
-**Codex：**
-
-```bash
-mkdir -p ~/.codex/prompts
-cp install/codex/research.md install/codex/report.md ~/.codex/prompts/
-```
-
-**然后设置路径。** 每个文件都在靠近顶部处以带标签的行携带它们 —— `research.md` 需要一个，`report.md` 需要两个：
+**会被填充的内容。** 模板携带两个占位符 —— `research.md` 用第一个，`report.md` 两个都用：
 
 ```markdown
-**Method folder:** `~/Coding/research-standard/`
-**Style-guide folder:** `~/Nutstore Files/Business/_ZORYX/templates/`
+**Method folder:** `__METHOD_DIR__`     ← 本仓库
+**Style guide:** `__STYLE_GUIDE__`      ← 带品牌的那一层，来自 §3.1
 ```
 
-把它们指向你在 §3.1 记下的路径。其余都不需要动。
+**为什么样式指南要做成参数。** `report-writing.md` 从不指名任何一份样式指南。它引用 `{{STYLE_GUIDE}}` 并刻意不予绑定，这样方法本身就与样式无关，可以服务于任何机构的印刷形态；把这个空位绑定到真实文件的，是安装后的 `/report` 命令。那个记号**不是**路径 —— 安装脚本会原样保留它。手工安装意味着复制那两个文件，并且只替换 `__…__` 记号。
 
 两套文件的差别仅在交叉引用（`/report` 对 `/prompts:report`）以及关于并行子智能体的一行。让它们保持分开；没有理由让一个文件同时服务两个工具。
 

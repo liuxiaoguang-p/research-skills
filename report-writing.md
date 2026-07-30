@@ -7,7 +7,11 @@ research reports generally — company, academic or otherwise — not for one or
 Its companion `research-method.md` covers the work itself: framing, gathering, evidence labels, analysis. It
 assumes you arrive here with a study folder whose `notes-*.md` files hold labelled evidence and reproducible
 calculations. Visual form — type scale, page geometry, cover, stylesheet — is specified separately in
-`zoryx-report-style-guide.md`.
+`{{STYLE_GUIDE}}`.
+
+**`{{STYLE_GUIDE}}` is a placeholder, deliberately left unbound.** This document is style-agnostic: the
+command that invoked it names the print style guide to use, and that is what `{{STYLE_GUIDE}}` means wherever
+it appears below. If nothing bound it, ask which style guide governs before producing any PDF.
 
 These are general rules. They are written to outlast any particular document.
 
@@ -167,8 +171,7 @@ work natively in Chinese.
 diffable and translatable; weasyprint carries the print CSS a browser print path cannot — `@page` counters,
 so pages are numbered, and dependable page-break control. Don't maintain a second route. The stylesheet,
 page geometry, type scale, authoring conventions and exact build commands are specified in
-the print style guide named by the command that invoked this document; what follows is only what has to be
-true of the machine.
+`{{STYLE_GUIDE}}`; what follows is only what has to be true of the machine.
 
 **Tools a report assumes.** These guidelines don't install anything — whoever runs the study is responsible
 for having them present, and for checking rather than assuming:
