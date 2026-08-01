@@ -1,6 +1,6 @@
 ---
 name: report
-description: Write up or revise a research report to the house standard — check the entry condition, draft, produce the PDF, self-review
+description: Write up or revise a research report to the house standard — check the entry condition, draft in markdown, build the PDF via LaTeX, self-review
 argument-hint: [study folder or report]
 disable-model-invocation: true
 ---
@@ -22,14 +22,19 @@ Study or report: $ARGUMENTS — if that's empty, ask me which one.
 Then:
 
 1. **Run the entry condition** at the top of `report-writing.md` against the study folder *before drafting*.
+   Working material lives under `study/`; the root holds only `README.md`, `HANDOFF.md` and the deliverables.
    Tell me which of the five items hold, which don't, and which branch you're taking. Don't proceed silently.
    If there's no evidence base to write up, say so and stop — that's `/research`, not this.
-2. **§1–§5 — draft.** One section per sub-question, lead with the answer, every figure and number carrying its
-   evidence code and citation. Reproduce the code legend near the top.
+2. **§1–§5 — draft in markdown, which is the source of truth.** One section per sub-question, lead with the
+   answer, every figure and number carrying its evidence code and citation. Reproduce the code legend near
+   the top. **Never hand-write a section or figure number** — label the target and reference the label, per
+   §5 *Cross-references*.
 3. **§6 — the Chinese mirror**, if this deliverable needs one: a direct faithful translation verified by
-   reading it against the English section by section, with identical evidence codes.
-4. **§7 — produce the PDF** through pandoc → weasyprint, and inspect the result — pages, figures, fonts, CJK
-   glyph count — before claiming it's done.
+   reading it against the English section by section, with identical evidence codes and identical labels.
+4. **§7 — produce the PDF via LaTeX**: markdown → pandoc → `.tex` → `lualatex` run twice. The `.tex` is a
+   build artefact, kept beside the PDF but never hand-edited — fix the markdown and rebuild. Then inspect
+   the result — pages, figures, fonts, CJK glyph count, and **no unresolved `??` references** — before
+   claiming it's done.
 5. **§8 — run the self-review checklist** and report the result to me item by item. Contradictions are
    substantive errors, not wording problems.
 6. **§9 — if this is a revision**, keep the original filename date, increment `Rev n` on the cover, append

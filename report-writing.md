@@ -5,8 +5,8 @@ citations, the bilingual mirror, production, and what to check before delivery. 
 research reports generally — company, academic or otherwise — not for one organisation's house practice.
 
 Its companion `research-method.md` covers the work itself: framing, gathering, evidence labels, analysis. It
-assumes you arrive here with a study folder whose `notes-*.md` files hold labelled evidence and reproducible
-calculations. Visual form — type scale, page geometry, cover, stylesheet — is specified separately in
+assumes you arrive here with a study folder whose `study/notes-*.md` files hold labelled evidence and reproducible
+calculations. Visual form — type scale, page geometry, cover, the document template — is specified separately in
 `{{STYLE_GUIDE}}`.
 
 **`{{STYLE_GUIDE}}` is a placeholder, deliberately left unbound.** This document is style-agnostic: the
@@ -24,11 +24,11 @@ Verify it by reading the folder, not by asking:
 
 - [ ] `README.md` names the decision, who makes it, and the sub-questions — these become the report's
       sections (§1);
-- [ ] every sub-question has a `notes-*.md` file, or an explicit line recording that it was dropped and why;
+- [ ] every sub-question has a `study/notes-*.md` file, or an explicit line recording that it was dropped and why;
 - [ ] every finding you intend to promote into the report carries a label (`research-method.md` §7) and a
       citation that resolves;
-- [ ] the primary material is in `sources/`, not merely linked (`research-method.md` §6);
-- [ ] every deciding quantity has a script in `assets/` that still runs, and the questions research could not
+- [ ] the primary material is in `study/sources/`, not merely linked (`research-method.md` §6);
+- [ ] every deciding quantity has a script in `study/assets/` that still runs, and the questions research could not
       settle are written down.
 
 **A failed check is not a reason to stop.** Which branch to take depends on how much is missing:
@@ -84,13 +84,16 @@ report that ends in a summary rather than a verdict has failed.
 
 ### 3. Equations
 
-**Author equations in LaTeX.** For LaTeX deliverables they go in directly. For HTML or Markdown deliverables,
-render the LaTeX to SVG and inline the result — this keeps the output vector, self-contained, and free of
-any runtime dependency in the PDF pipeline. Keep the `.tex` source next to the document so the equation can
-be re-rendered rather than re-typed.
+**Author equations in LaTeX**, in the markdown source, delimited `$…$` and `$$…$$`. Because the final
+output is LaTeX (§7), they pass through untouched: no rendering step, no image round-trip, and the maths in
+the delivered PDF stays **selectable, searchable and accessible** rather than becoming a picture of itself.
 
-This needs a LaTeX installation with `standalone`, and `dvisvgm` or `inkscape` to convert (see §7). Use a
-Unicode-capable engine — `lualatex` or `xelatex` — wherever CJK appears in an equation.
+Use a Unicode-capable engine — `lualatex` or `xelatex` — wherever CJK appears in an equation.
+
+*If a deliverable must be produced as HTML instead*, render each equation to SVG and inline the result,
+keeping the `.tex` source beside the document so it can be re-rendered rather than re-typed. Treat that as
+the exception: it costs a build dependency, and text inside the rendered SVG is no longer extractable, so
+any audit that counts labels or terms will silently under-report.
 
 Every displayed equation is followed by a definition of its symbols and units, and — where it drives a
 conclusion — by the worked number.
@@ -107,8 +110,12 @@ figure is crisp at final print size, not whether the file is vector.
 
 | Deliverable | Preferred | Also fine | Avoid |
 |---|---|---|---|
-| Markdown → PDF (`pandoc` → `weasyprint`, §7) | **SVG** — vector, and the renderer embeds local files, so the PDF stays self-contained either way. Check it in the rendered PDF: SVG support is partial and an unsupported feature fails silently | **PNG**, sized by the pixel rule below | **EPS and PDF** — neither renders reliably through this pipeline |
-| LaTeX | **TikZ / PGFPlots** (native, styled with the document) | **PDF** for externally generated plots; **PNG at ≥300 dpi** | **EPS** (legacy PostScript-era; needs a conversion shim); **SVG** (needs `--shell-escape` + Inkscape — fragile) |
+| Markdown → LaTeX → PDF (§7, the default) | **PDF** for generated plots and diagrams — vector, embeds cleanly, no conversion shim | **TikZ / PGFPlots** where the figure is worth styling with the document; **PNG at ≥300 dpi** for dense raster content | **SVG** (LaTeX cannot place it without `--shell-escape` + Inkscape — fragile); **EPS** (legacy) |
+| Markdown → HTML → PDF (the exception) | **SVG** — vector, and the renderer embeds local files. Check it in the rendered PDF: SVG support is partial and an unsupported feature fails silently | **PNG**, sized by the pixel rule below | **EPS and PDF** — neither renders reliably through this pipeline |
+
+**Emit both formats from the generating script.** SVG is the editable master — a colleague can open it and
+change a label — while PDF is what the LaTeX build places. One extra line in the script keeps them in step;
+converting by hand later does not.
 
 - **Diagrams** — architecture, process cross-sections, schematics — should be vector, because they are mostly
   text and lines and will be zoomed.
@@ -139,6 +146,27 @@ figure is crisp at final print size, not whether the file is vector.
   invalidates every note a reader has taken and breaks any translated mirror. Say in the reference preamble
   that later entries are appended.
 
+**Cross-references — never hand-write a section or figure number.**
+
+A number typed into prose is correct only until the document moves, and a long report always moves: a
+section gets inserted, two figures swap order, an appendix arrives. The failure is silent and survives
+proofreading, because "see §5" reads perfectly well while pointing at the wrong section.
+
+So label the target and reference the label, and let the toolchain compute the number:
+
+- give every numbered heading and every figure a stable, semantic label — `{#sec:mesh-scaling}`,
+  `{#fig:voltage-loss-wall}` — derived from what it *is*, not from where it currently sits;
+- cite it symbolically at the point of use, and let the LaTeX build resolve it (`\cref`), so section and
+  figure numbers, and the table of contents, are all generated from one source of truth;
+- **number figures in document-appearance order** — with labels this is automatic, which is the point;
+- keep the labels identical across a bilingual pair (§6), so a reference resolves to the same target in
+  both documents and the two can be diffed against each other.
+
+Two consequences worth stating plainly. Numbering belongs to the *build*, not the *source*: markdown that
+carries `## 5. Programmable meshes` has already lost the property this section is protecting. And an
+unresolved reference must fail loudly — a build that emits `??` and exits zero is worse than one that
+stops, so check the output for unresolved references before delivery (§8).
+
 ---
 
 ## Part III — The bilingual mirror
@@ -167,29 +195,52 @@ work natively in Chinese.
 
 ### 7. Toolchain
 
-**One pipeline for long-form reports: Markdown → `pandoc` → `weasyprint`.** Markdown keeps the source
-diffable and translatable; weasyprint carries the print CSS a browser print path cannot — `@page` counters,
-so pages are numbered, and dependable page-break control. Don't maintain a second route. The stylesheet,
-page geometry, type scale, authoring conventions and exact build commands are specified in
-`{{STYLE_GUIDE}}`; what follows is only what has to be true of the machine.
+**One pipeline for long-form reports: Markdown → `pandoc` → LaTeX → PDF.** Three roles, and keeping them
+distinct is the whole point:
+
+- **Markdown is the source of truth.** It is what you draft, edit, review and translate. It stays diffable,
+  so a revision shows as a readable diff, and it carries no numbering of its own (see *Cross-references*
+  in §5).
+- **LaTeX is the final output format.** The `.tex` is a **build artefact** — generated, not hand-edited.
+  Edit the markdown and rebuild. Keep the `.tex` beside the PDF so the typesetting can be inspected, and so
+  a publisher or co-author who wants LaTeX has it.
+- **The PDF is compiled from the LaTeX source**, with a Unicode engine (`lualatex` or `xelatex`), run
+  **twice** so the table of contents, cross-references and any `\pageref` settle. A single pass leaves
+  unresolved references as `??` and will happily overwrite a good PDF with a broken one.
+
+Why LaTeX rather than a CSS print path: **automatic cross-referencing** (§5), equations that stay real text
+rather than becoming images (§3), and a generated table of contents with page numbers. Don't maintain a
+second route as a matter of course. An HTML/CSS path remains legitimate for a deliverable that is genuinely
+a web page, or where a house stylesheet exists only as CSS — in that case say so in the handoff notes, and
+expect to pay for it in equations and cross-references.
+
+The page geometry, type scale, colour tokens and authoring conventions are specified in `{{STYLE_GUIDE}}`;
+what follows is only what has to be true of the machine.
 
 **Tools a report assumes.** These guidelines don't install anything — whoever runs the study is responsible
 for having them present, and for checking rather than assuming:
 
 | Need | Tool |
 |---|---|
-| Markdown → standalone HTML | `pandoc` |
-| HTML → paginated PDF | `weasyprint` |
+| Markdown → LaTeX | `pandoc`, with a template carrying the house style |
+| LaTeX → PDF | `lualatex` (or `xelatex`), run twice; `latexmk` if you prefer it to manage the passes |
+| CJK in LaTeX | `luatexja-fontspec` with `lualatex`, or `xeCJK` with `xelatex` |
 | Inspecting the produced PDF — page count, fonts, figures, glyph coverage | `pymupdf` |
-| Equations → SVG | a LaTeX installation with `standalone`, plus `dvisvgm` or `inkscape` |
+| Figures | whatever generates them, emitting **PDF** for the build and **SVG** as the editable master (§4) |
 | Reading source material — Office documents, layout-heavy PDFs | a Markdown converter and page-level PDF extraction |
-| Fonts, installed locally | the report's body, heading, mono and CJK families — weasyprint renders offline and silently substitutes whatever it cannot find |
+| Fonts, installed locally | the report's body, heading, mono and CJK families |
+| *(HTML exception only)* Markdown → HTML → PDF | `pandoc` plus `weasyprint`, which carries `@page` counters a browser print path cannot |
 
 Anything that shells out to a converter you have not confirmed is installed will fail at the worst possible
 moment. Check first.
 
-**Always inspect the generated PDF before calling it done** — page count, figure count, and for Chinese
-output the CJK glyph count. Font-fallback failures render as blank boxes and are invisible otherwise.
+**Always inspect the generated PDF before calling it done** — page count, figure count, unresolved
+references (`??`), and for Chinese output the CJK glyph count. Two failures are invisible unless looked
+for: font fallback renders missing glyphs as blank boxes, and a LaTeX run that resolved nothing still
+produces a plausible-looking PDF. Check the engine's log for missing characters as well as the page —
+Unicode sub/superscripts and arrows are routinely absent from otherwise complete text faces, and a
+formula like Si₃N₄ becomes tofu without a mapping.
+
 Record the resulting baseline in the study's handoff notes so later drift is detectable.
 
 Use the matching document skill for `pptx` / `docx` / `xlsx` deliverables rather than hand-rolling the file,
@@ -214,7 +265,8 @@ fact already stated in another**. Before delivering, check that:
 - [ ] the legend for those codes is reproduced near the top of the document, in both language versions;
 - [ ] the words *only*, *nobody*, *every*, *first*, *the one thing* have each been re-read against what the
       evidence actually supports (`research-method.md` §8);
-- [ ] every internal cross-reference still resolves after editing;
+- [ ] every internal cross-reference still resolves after editing — no `??` in the built PDF, and no
+      section or figure number hand-written into the source (§5);
 - [ ] every price carries a currency and a sourced/estimate label, and every cost figure reconciles against
       the governing budget or funding model — or says that it does not;
 - [ ] every figure has a caption, a source line, and is legible in the rendered PDF;

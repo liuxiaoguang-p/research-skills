@@ -87,18 +87,22 @@ research-standard/
 
 | 需求 | 工具 | 检查方式 |
 |---|---|---|
-| Markdown → HTML | `pandoc` | `pandoc --version` |
-| HTML → 分页 PDF | `weasyprint` | `uvx weasyprint --version` |
+| Markdown → LaTeX | `pandoc` | `pandoc --version` |
+| LaTeX → PDF | `lualatex`（TeX Live） | `lualatex --version` |
+| LaTeX 中的中日韩排版（若产出中文） | `luatexja-fontspec` | `kpsewhich luatexja-fontspec.sty` |
 | 检查 PDF（页数、字体、字形） | `pymupdf` | `pymupdf --help` |
 | 读取 Office 文档 / PDF | `markitdown` | `markitdown --version` |
 | 正文 / 标题 / 等宽字体 | IBM Plex Sans、Serif、Mono | `fc-list "IBM Plex Serif"` |
 | 中日韩字体（若产出中文） | Microsoft YaHei（见 §6） | `fc-list "Microsoft YaHei"` |
+| *（仅限 HTML 例外情形）* HTML → 分页 PDF | `weasyprint` | `uvx weasyprint --version` |
 
-参考：在最初那台机器上，这些是 `pandoc 3.1.3`、`WeasyPrint 69.0`，字体位于 `~/.local/share/fonts/{ibm-plex,YaHei}`（新增字体后运行 `fc-cache -f`）。
+参考：在最初那台机器上，这些是 `pandoc 3.1.3`、TeX Live 的 `lualatex`，字体位于 `~/.local/share/fonts/{ibm-plex,YaHei}`（新增字体后运行 `fc-cache -f`）。
 
-`weasyprint` **不需要**永久安装 —— `uvx weasyprint …` 会按需下载并运行它，这也正是样式指南的构建流程所采用的方式。它确实需要系统中存在 Pango，任何正常的 Linux 桌面都有。
+**LaTeX 引擎要跑两遍。** 只跑一遍会使交叉引用与目录无法解析，在 PDF 中留下 `??`，而且进程仍然正常退出 —— 因此单遍构建看上去没问题，实际是错的。
 
-**不要换用第二条 PDF 路线。** Chromium/Edge 的 `--print-to-pdf` 无法渲染 CSS `@page` 计数器，报告出来会没有页码。这一点已经定案；只有一条流水线。
+`weasyprint` 仅用于 `report-writing.md` §7 中的 HTML 例外情形（以及本仓库自身的 `guide/build-pdf.sh`，它仍在使用）。它**不需要**永久安装 —— `uvx weasyprint …` 会按需下载并运行它。它确实需要系统中存在 Pango，任何正常的 Linux 桌面都有。
+
+**不要换用浏览器打印路线。** Chromium/Edge 的 `--print-to-pdf` 无法渲染 CSS `@page` 计数器，报告出来会没有页码。这一点在转向 LaTeX 之前就已定案，对 HTML 例外情形依然成立。
 
 ### 3.3 安装这两个技能
 

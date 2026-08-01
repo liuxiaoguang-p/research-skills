@@ -121,22 +121,28 @@ assume — a converter that isn't there fails at the worst moment:
 
 | Need | Tool | Check |
 |---|---|---|
-| Markdown → HTML | `pandoc` | `pandoc --version` |
-| HTML → paginated PDF | `weasyprint` | `uvx weasyprint --version` |
+| Markdown → LaTeX | `pandoc` | `pandoc --version` |
+| LaTeX → PDF | `lualatex` (TeX Live) | `lualatex --version` |
+| CJK in LaTeX, if you produce Chinese | `luatexja-fontspec` | `kpsewhich luatexja-fontspec.sty` |
 | PDF inspection (pages, fonts, glyphs) | `pymupdf` | `pymupdf --help` |
 | Reading Office docs / PDFs | `markitdown` | `markitdown --version` |
 | Body / heading / mono fonts | IBM Plex Sans, Serif, Mono | `fc-list "IBM Plex Serif"` |
 | CJK font, if you produce Chinese | Microsoft YaHei (see §6) | `fc-list "Microsoft YaHei"` |
+| *(HTML exception only)* HTML → paginated PDF | `weasyprint` | `uvx weasyprint --version` |
 
-Reference: on the origin machine these are `pandoc 3.1.3`, `WeasyPrint 69.0`, fonts under
+Reference: on the origin machine these are `pandoc 3.1.3`, TeX Live `lualatex`, fonts under
 `~/.local/share/fonts/{ibm-plex,YaHei}` (run `fc-cache -f` after adding any).
 
-`weasyprint` does **not** need a permanent install — `uvx weasyprint …` fetches and runs it on demand, which
-is what the style guide's build pipeline uses. It does need system Pango present, which any normal Linux
-desktop has.
+**Run the LaTeX engine twice.** One pass leaves cross-references and the table of contents unresolved,
+emits `??` into the PDF, and still exits successfully — so a single-pass build looks fine and is wrong.
 
-**Do not substitute a second PDF route.** Chromium/Edge `--print-to-pdf` cannot render CSS `@page`
-counters, so reports come out with no page numbers. This was settled; one pipeline only.
+`weasyprint` is needed only for the HTML exception in `report-writing.md` §7 (and by this repo's own
+`guide/build-pdf.sh`, which still uses it). It does **not** need a permanent install — `uvx weasyprint …`
+fetches and runs it on demand. It does need system Pango present, which any normal Linux desktop has.
+
+**Do not substitute a browser print route.** Chromium/Edge `--print-to-pdf` cannot render CSS `@page`
+counters, so reports come out with no page numbers. That was settled before the move to LaTeX and still
+holds for the HTML exception.
 
 ### 3.3 Install the two skills
 

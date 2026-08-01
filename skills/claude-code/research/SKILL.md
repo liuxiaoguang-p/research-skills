@@ -22,11 +22,13 @@ Then work it in order:
 1. **§1 — frame it.** State the decision, who makes it, and split it into sub-questions. **Show me the split
    and get my agreement before gathering anything** — it determines the whole shape of the study.
 2. **§2 — the study folder.** Locate the existing one, or propose where a new one goes and what it's called
-   before creating it. This tree is cloud-synced; don't create folders unilaterally.
+   before creating it. This tree is cloud-synced; don't create folders unilaterally. **Layout: only
+   `README.md`, `HANDOFF.md` and the deliverables sit at the idea-folder root — notes, `sources/`,
+   `assets/` and inventories all go under `study/`.**
 3. **§3–§6 — gather.** Ground on what's already on disk before searching. Fan out to sub-agents for
    independent sub-questions, launched concurrently, one brief each. Capture sources locally.
 4. **§7–§8 — label as you go.** Every finding gets its evidence code and a citation that resolves, written
-   into the `notes-<sub-question>.md` file as you gather it, not retrofitted afterwards. Keep claims as narrow
+   into the `study/notes-<sub-question>.md` file as you gather it, not retrofitted afterwards. Keep claims as narrow
    as the evidence, and tier commercialisation vocabulary.
 5. **§9 — carry the deciding quantities through.** Compute the threshold that settles each sub-question, with
    a script kept in the folder.

@@ -83,7 +83,7 @@
 
     <rect x="598" y="272" width="254" height="40" rx="4" fill="#ffffff" stroke="#cfd6df"/>
     <text x="610" y="288" font-weight="600" fill="#294356">&#167;7 PDF + inspect it</text>
-    <text x="610" y="304" font-size="9.5" fill="#5b6b7a">pandoc &#8594; weasyprint, then pymupdf QA</text>
+    <text x="610" y="304" font-size="9.5" fill="#5b6b7a">pandoc &#8594; LaTeX &#8594; PDF, then pymupdf QA</text>
 
     <rect x="598" y="318" width="254" height="40" rx="4" fill="#ffffff" stroke="#cfd6df"/>
     <text x="610" y="334" font-weight="600" fill="#294356">&#167;8 Self-review, item by item</text>

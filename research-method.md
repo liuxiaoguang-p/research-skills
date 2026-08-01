@@ -5,7 +5,7 @@ analysis far enough to answer something. Written for technical research generall
 otherwise — not for one organisation's house practice.
 
 Its companion `report-writing.md` covers the write-up: structure, figures, citations, bilingual mirrors,
-production and self-review. The hand-off between the two is the study folder's `notes-*.md` files (§2): this
+production and self-review. The hand-off between the two is the study folder's `study/notes-*.md` files (§2): this
 document says how evidence gets into them, that one says how it gets out.
 
 These are general rules. They are written to outlast any particular study.
@@ -29,22 +29,37 @@ it serves has no test for what is relevant, and will gather whatever is easy to 
 
 ### 2. The study folder
 
-One folder per study, holding everything the study depends on. The layout that has worked:
+One folder per study, holding everything the study depends on — **but only the deliverable is visible at
+its root.** The working material goes one level down, into `study/`. A folder that opens onto a wall of
+notes files buries the thing anyone actually came for.
 
-| Path | Holds |
-|---|---|
-| `README.md` | What the study is, the question it answers, its current status. The entry point. |
-| `HANDOFF.md` | State for the next session: what is settled, what is open, how to rebuild the deliverable, known gotchas and the PDF baseline from `report-writing.md` §7. |
-| `CLAUDE.md` | Conventions specific to this study, where they differ from these guidelines. |
-| `notes-<sub-question>.md` | One file per sub-question from §1, holding the gathered evidence with its labels. The working record; the report is the distillation of it. |
-| `sources/` | The captured primary material — PDFs, saved pages, extracted text. Per §6, a source that exists only as a URL is already gone. |
-| `assets/` | Stylesheet, figure scripts, generated figures, equation `.tex` sources. |
-| `<inventory>.csv` | Structured inventories — patent lists, part comparisons, vendor matrices — kept tabular rather than buried in prose. |
-| `YYYY.MMDD <Title> (EN).md` / `(ZH).md`, and the `.pdf` of each | The deliverable and its mirror, per `report-writing.md` §6 and §9. |
+```
+<idea>/
+  README.md                        the question, the reader, the scope, the sub-questions. Entry point.
+  HANDOFF.md                       state for the next session; the map into study/
+  YYYY.MMDD <Title> (EN).md        the deliverable — markdown is the source of truth
+                        (EN).tex   build artefact from pandoc; never hand-edited
+                        (EN).pdf   compiled from the .tex, per report-writing.md §7
+  YYYY.MMDD <Title> (ZH).*         the mirror, per report-writing.md §6
+  study/
+    CLAUDE.md                      conventions specific to this study, where they differ from these
+    notes-<sub-question>.md        one file per sub-question from §1, evidence with its labels
+    sources/                       captured primary material — PDFs, saved pages, extracted text
+    assets/                        figure and calculation scripts, the document template, the build
+    <inventory>.csv                patent lists, part comparisons, vendor matrices — tabular, not prose
+```
 
-The notes files earn their place: they are where retrieval output lands and where evidence accumulates, and
-they stay in the folder after the report is written. A finding that was cut from the report is still in the
-notes when the question comes back.
+**`README.md` and `HANDOFF.md` stay at the root, and the rest does not.** The README is the commission —
+it holds the framing constraints agreed with the person who asked for the study, several of which are
+instructions to the researcher and deliberately never appear in the report. Losing it is how a later pass
+silently reintroduces a filter the framing excluded. The HANDOFF is the map *into* `study/`; burying it
+inside the thing it maps defeats the purpose.
+
+The notes files earn their place: they are where retrieval output lands and where evidence accumulates,
+and they stay with the study after the report is written. A finding that was cut from the report is still
+in the notes when the question comes back. **Keep them inside the idea folder, not in a sibling folder** —
+paths in the report and the handoff are relative, the folder has to stay archivable and verifiable as one
+unit, and evidence separated from its conclusion is evidence that drifts out of sync with it.
 
 ---
 
@@ -226,10 +241,10 @@ The study is ready to be written up when all five of these hold. `report-writing
 same five from the other side — it is one gate, described twice:
 
 - [ ] `README.md` names the decision, who makes it, and the sub-questions (§1);
-- [ ] every sub-question has a `notes-*.md` file, or an explicit line recording that it was dropped and why;
+- [ ] every sub-question has a `study/notes-*.md` file, or an explicit line recording that it was dropped and why;
 - [ ] every finding carries a label (§7) and a citation that resolves;
-- [ ] the primary material is in `sources/`, not merely linked (§6);
-- [ ] every deciding quantity has a script in `assets/` that still runs (§9), and the questions research could
+- [ ] the primary material is in `study/sources/`, not merely linked (§6);
+- [ ] every deciding quantity has a script in `study/assets/` that still runs (§9), and the questions research could
       not settle are written down — they are a required input to the report's closing table, not a shortfall.
 
 Then continue in `report-writing.md`. Reaching the hand-off does not close the study: returning here
