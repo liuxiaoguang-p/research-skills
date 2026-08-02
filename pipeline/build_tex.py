@@ -60,6 +60,9 @@ def preprocess(md, lang):
         has_label = bool(re.search(r"\{#(?:sec|app):", rest))
 
         if hashes == "#":
+            # {.newpage} is a dead weasyprint-era attribute; parts break the
+            # page anyway, and left in place it makes the part numbered
+            rest = re.sub(r"\s*\{\.newpage\}\s*$", "", rest)
             if re.match(r"\s*(Appendix|附录)", rest):
                 # \appendix switches numbering to A, B, …; the appendix heading
                 # itself becomes a numbered section and its children demote.
@@ -179,32 +182,6 @@ def make_citations(tex, lang):
     return tex
 
 
-def strip_toc_parts(tex):
-    """Remove \\addcontentsline{toc}{part}{...} wherever it occurs.
-
-    pandoc wraps long titles across lines, so this brace-matches the final
-    argument rather than assuming it sits on one line.
-    """
-    needle = r"\addcontentsline{toc}{part}"
-    out, i = [], 0
-    while True:
-        j = tex.find(needle, i)
-        if j < 0:
-            out.append(tex[i:])
-            break
-        out.append(tex[i:j])
-        k = j + len(needle)
-        if k < len(tex) and tex[k] == "{":
-            depth, k = 1, k + 1
-            while k < len(tex) and depth:
-                depth += (tex[k] == "{") - (tex[k] == "}")
-                k += 1
-        while k < len(tex) and tex[k] == "\n":
-            k += 1
-        i = k
-    return "".join(out)
-
-
 def main():
     md_path, lang = sys.argv[1], sys.argv[2]
     md_path = os.path.abspath(md_path)
@@ -232,10 +209,9 @@ def main():
         cmd += ["-V", "preamble-local=study/assets/preamble-local.tex"]
     subprocess.run(cmd, check=True)
 
-    # titlesec's \part formatting is incompatible with article's \l@part, and a
-    # Part-level TOC entry is not wanted anyway -- the TOC lists sections.
+    # part titles stay in the TOC; the template's titletoc \titlecontents{part}
+    # formats them (the class's own \l@part clashes with the titlesec demotion)
     t = open(tex, encoding="utf-8").read()
-    t = strip_toc_parts(t)
     t = make_citations(t, lang)
     # reproduced extracts (repro-*.png) sit at 75 % of the text width; the
     # authored vector-PDF figures keep their pre-set size via the Gin cap

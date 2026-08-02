@@ -11,6 +11,7 @@
 \usepackage[a4paper,top=1.3in,left=1in,right=1in,bottom=1in]{geometry}
 \usepackage{xcolor}
 \usepackage{titlesec}
+\usepackage{titletoc}
 \usepackage{fancyhdr}
 \usepackage{graphicx}
 % pandoc emits bare \includegraphics with no size keys, so a raster placed at
@@ -111,6 +112,16 @@ $endif$
 
 \setcounter{secnumdepth}{1}
 \setcounter{tocdepth}{0}
+
+% part titles DO appear in the TOC. The class's own \l@part clashes with the
+% titlesec \part demotion above, so the entry format is supplied here instead:
+% sans bold ink, spaced off the section entries above it, no leader dots.
+% (Parts arrive unnumbered — the source titles carry "Part N —" themselves.)
+\titlecontents{part}[0pt]
+  {\addvspace{11pt}\sffamily\bfseries\fontsize{11}{14}\selectfont\color{ink}}
+  {}{}
+  {\hfill\thecontentspage}
+  [\addvspace{2pt}]
 
 % ---- page furniture ------------------------------------------------------
 \pagestyle{fancy}\fancyhf{}
