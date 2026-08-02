@@ -250,6 +250,14 @@ second route as a matter of course. An HTML/CSS path remains legitimate for a de
 a web page, or where a house stylesheet exists only as CSS — in that case say so in the handoff notes, and
 expect to pay for it in equations and cross-references.
 
+**A shared implementation ships with the standard**, in `pipeline/` beside this file: `build_tex.py`
+(pandoc → `lualatex`, re-run until the `.aux` settles — twice is not always enough — then failing the build
+on undefined citations, unresolved references and missing glyphs), `report.tex` (the pandoc template
+carrying the house style) and `xref.py` (§5's symbolic cross-references). Run it from the report folder:
+`python3 <method folder>/pipeline/build_tex.py "<report>.md" en|zh`. **Do not copy it into a report** —
+that is how three reports ended up with three diverged pipelines. A report that needs extra preamble puts
+it in `study/assets/preamble-local.tex`, which the shared template inputs at the end of its own preamble.
+
 The page geometry, type scale, colour tokens and authoring conventions are specified in `{{STYLE_GUIDE}}`;
 what follows is only what has to be true of the machine.
 

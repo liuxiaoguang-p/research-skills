@@ -1,0 +1,207 @@
+% Long-form report — LaTeX template (lualatex).
+% Mirrors the house print CSS: A4, 1.3in top / 1in sides, IBM Plex Serif body,
+% Sans headings, slate rule under sections, copper accents, "n / total" footer.
+%
+% This is the canonical copy, shared by every report folder — do not copy it
+% into a report. Report-specific preamble goes in that report's
+% study/assets/preamble-local.tex, input at the end of this preamble.
+\documentclass[11pt,a4paper]{report}
+
+\usepackage{fontspec}
+\usepackage[a4paper,top=1.3in,left=1in,right=1in,bottom=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+% pandoc emits bare \includegraphics with no size keys, so a raster placed at
+% its natural size (1 px = 1 pt) overflows the page. Cap to the text block
+% without upscaling smaller figures (the pre-sized vector-PDF figures pass
+% through unchanged).
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>.85\textheight.85\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\usepackage{longtable,booktabs,array}
+\usepackage{colortbl}   % \arrayrulecolor
+\usepackage{calc}       % pandoc's proportional column widths use \real{}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{chngcntr}
+\usepackage{newunicodechar}
+\usepackage{enumitem}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+$if(cjk)$
+\usepackage{luatexja-fontspec}
+\setmainjfont{Microsoft YaHei}
+\setsansjfont{Microsoft YaHei}
+% luatexja classes arrows and vulgar fractions as CJK and sends them to YaHei,
+% which lacks many of them — ↔ and ⅔ drop from the page silently. IBM Plex
+% carries them, so hand those ranges back to the Latin fonts. (Range 21 is
+% reserved for report-local additions in preamble-local.tex.)
+\ltjdefcharrange{20}{"2150-"215F,"2190-"21FF}
+\ltjsetparameter{jacharrange={-20}}
+$endif$
+
+% ---- glyphs IBM Plex / YaHei lack -----------------------------------------
+% sub/superscript digits and a few symbols are absent from both faces and would
+% otherwise render as tofu; map them onto real TeX sub/superscripts.
+\newunicodechar{₀}{\textsubscript{0}}\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}\newunicodechar{₃}{\textsubscript{3}}
+\newunicodechar{₄}{\textsubscript{4}}\newunicodechar{₅}{\textsubscript{5}}
+\newunicodechar{₆}{\textsubscript{6}}\newunicodechar{₇}{\textsubscript{7}}
+\newunicodechar{₈}{\textsubscript{8}}\newunicodechar{₉}{\textsubscript{9}}
+\newunicodechar{⁰}{\textsuperscript{0}}\newunicodechar{¹}{\textsuperscript{1}}
+\newunicodechar{²}{\textsuperscript{2}}\newunicodechar{³}{\textsuperscript{3}}
+\newunicodechar{⁴}{\textsuperscript{4}}\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁶}{\textsuperscript{6}}\newunicodechar{⁷}{\textsuperscript{7}}
+\newunicodechar{⁸}{\textsuperscript{8}}\newunicodechar{⁹}{\textsuperscript{9}}
+\newunicodechar{⁻}{\textsuperscript{\textminus}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{≫}{\ensuremath{\gg}}
+\newunicodechar{≪}{\ensuremath{\ll}}
+\newunicodechar{⚠}{\textbf{!}}
+\newunicodechar{∝}{\ensuremath{\propto}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+% IBM Plex carries no geometric shapes or dingbats at all -- no triangle, star,
+% circle or diamond in any of the three faces -- so the source avoids them rather
+% than importing a second font to supply them. Nothing to map here; keep it that
+% way, and let the missing-character check in build_tex.py catch a regression.
+
+% ---- brand tokens (identical hex to the stylesheet) ----------------------
+\definecolor{slate}{HTML}{3A5C78}    % --blue-600
+\definecolor{ink}{HTML}{294356}      % --blue-800
+\definecolor{copper}{HTML}{C79A6A}   % --copper-500
+\definecolor{muted}{HTML}{5B6B7A}    % --neutral-600
+\definecolor{rule}{HTML}{CFD6DF}     % --neutral-300
+\definecolor{fill}{HTML}{E9EEF3}     % --neutral-150
+\definecolor{body}{HTML}{1C2733}
+
+\setmainfont{IBM Plex Serif}[Ligatures=TeX]
+\setsansfont{IBM Plex Sans}[Ligatures=TeX]
+\setmonofont{IBM Plex Mono}[Scale=0.86]
+\color{body}
+
+% ---- headings ------------------------------------------------------------
+% pandoc's --top-level-division=part maps  h1->\part  h2->\chapter  h3->\section.
+% \chapter is restyled as an inline section (no forced page break) so the visual
+% hierarchy matches the CSS: h1 part divider, h2 slate-ruled section, h3 slate.
+\titleclass{\chapter}{straight}
+% \part in the report class puts its title alone on a dedicated page. That is not
+% what the CSS does -- there the divider heads a page and the text follows on it --
+% so demote \part to an ordinary in-flow heading. build_tex.py supplies the page
+% break before it.
+\titleclass{\part}{straight}
+
+\titleformat{\part}[display]{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright\nohyph}{}{0pt}{}
+\titlespacing*{\part}{0pt}{0pt}{14pt}
+
+% headings should never hyphenate
+\newcommand{\nohyph}{\hyphenpenalty=10000\exhyphenpenalty=10000\sloppy}
+
+\titleformat{\chapter}{\sffamily\bfseries\fontsize{14}{17}\selectfont\color{ink}\raggedright\nohyph}{\thechapter.}{6pt}{}[{\vspace{2pt}\color{slate}\titlerule[2pt]}]
+\titlespacing*{\chapter}{0pt}{18pt}{7pt}
+\titleformat{\section}{\sffamily\bfseries\fontsize{11.5}{14}\selectfont\color{slate}\raggedright\nohyph}{\thesection}{6pt}{}
+\titlespacing*{\section}{0pt}{13pt}{4pt}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{muted}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{0}
+
+% ---- page furniture ------------------------------------------------------
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\sffamily\fontsize{8}{10}\selectfont\color{muted}\thepage\ /\ \pageref{LastPage}}
+
+% ---- tables --------------------------------------------------------------
+\renewcommand{\arraystretch}{1.18}
+\let\oldlongtable\longtable
+\def\longtable{\sffamily\fontsize{8.1}{10.7}\selectfont\oldlongtable}
+\setlength{\tabcolsep}{5pt}
+\arrayrulecolor{rule}
+
+% ---- figures and captions ------------------------------------------------
+% figures run 1..N across the document, not per-chapter, and sit where they are
+% written rather than floating away from the text that introduces them.
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{equation}{chapter}
+% \crefname (further down) localises CROSS-references; the CAPTION prefix is a
+% separate macro. Without the cjk branch the Chinese mirror renders
+% "Fig. 1 - ..." under every figure while its own references read "图 1".
+$if(cjk)$
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+$else$
+\renewcommand{\figurename}{Fig.}
+$endif$
+\floatplacement{figure}{H}
+
+% ---- captions ------------------------------------------------------------
+\captionsetup{font={rm,footnotesize,color=muted},labelfont={bf,color=ink},
+              justification=raggedright,singlelinecheck=false,skip=5pt,
+              labelsep=endash}
+\captionsetup[table]{skip=3pt}
+
+% ---- cross-reference wording --------------------------------------------
+\crefformat{chapter}{\S#2#1#3}
+\Crefformat{chapter}{\S#2#1#3}
+\crefformat{section}{\S#2#1#3}
+\Crefformat{section}{\S#2#1#3}
+$if(cjk)$
+\crefname{figure}{图}{图}
+\Crefname{figure}{图}{图}
+\crefname{equation}{式}{式}
+\Crefname{equation}{式}{式}
+$else$
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+$endif$
+
+% ---- pandoc plumbing -----------------------------------------------------
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\setlist[itemize]{leftmargin=14pt,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=16pt,itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.10}
+
+$if(preamble-local)$
+% ---- report-specific preamble --------------------------------------------
+% lives with the report, not in the shared template; may override anything above
+\input{$preamble-local$}
+$endif$
+
+\begin{document}
+
+% ---- cover ---------------------------------------------------------------
+\thispagestyle{fancy}
+\vspace*{4pt}
+{\color{slate}\rule{\textwidth}{6pt}}\\[14pt]
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}\raggedright\nohyph $title$\par}
+$if(subtitle)$\vspace{6pt}{\fontsize{12.5}{16}\selectfont\color{muted}\raggedright\nohyph $subtitle$\par}$endif$
+$for(author)$\vspace{3pt}{\fontsize{10}{13}\selectfont\color{muted} $author$\par}$endfor$
+$if(date)$\vspace{3pt}{\fontsize{10}{13}\selectfont\color{muted} $date$\par}$endif$
+\vspace{14pt}{\color{copper}\rule{\textwidth}{2pt}}
+\clearpage
+
+$if(toc)$
+\renewcommand{\contentsname}{$toc-title$}
+\begingroup
+\titleformat{\chapter}{\sffamily\bfseries\fontsize{14}{17}\selectfont\color{ink}}{}{0pt}{}[{\vspace{2pt}\color{slate}\titlerule[2pt]}]
+\tableofcontents
+\endgroup
+\clearpage
+$endif$
+
+$body$
+
+\end{document}

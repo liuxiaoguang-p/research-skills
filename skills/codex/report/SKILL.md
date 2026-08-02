@@ -29,8 +29,10 @@ Then:
    §5 *Cross-references*.
 3. **§6 — the Chinese mirror**, if this deliverable needs one: a direct faithful translation verified by
    reading it against the English section by section, with identical evidence codes and identical labels.
-4. **§7 — produce the PDF via LaTeX**: markdown → pandoc → `.tex` → `lualatex` run twice. The `.tex` is a
-   build artefact, kept beside the PDF but never hand-edited — fix the markdown and rebuild. Then inspect
+4. **§7 — produce the PDF via LaTeX**: run the shared build — from the report folder,
+   `python3 <method folder>/pipeline/build_tex.py "<report>.md" <en|zh>`. Do NOT copy the pipeline into
+   the report folder; report-specific preamble, if any, goes in `study/assets/preamble-local.tex`. The
+   `.tex` is a build artefact, kept beside the PDF but never hand-edited — fix the markdown and rebuild. Then inspect
    the result — pages, figures, fonts, CJK glyph count, and **no unresolved `??` references** — before
    claiming it's done.
 5. **§8 — run the self-review checklist** and report the result to me item by item. Contradictions are

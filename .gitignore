@@ -1,3 +1,4 @@
 # Intermediate HTML from build-pdf.sh (pandoc -> weasyprint). The PDFs are committed
 # deliberately: they are the form the guide actually gets sent to people in.
 *.html
+__pycache__/
