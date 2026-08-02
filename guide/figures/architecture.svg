@@ -19,7 +19,7 @@
 
   <text x="520" y="126" font-size="10.5" fill="#5b6b7a">Claude Code: ~/.claude/skills/&lt;name&gt;/SKILL.md &#8594; /name</text>
   <text x="520" y="143" font-size="10.5" fill="#5b6b7a">Codex: ~/.codex/skills/&lt;name&gt;/SKILL.md &#8594; $name</text>
-  <text x="520" y="160" font-size="10.5" fill="#8a97a3">Installed per machine by install.sh.</text>
+  <text x="520" y="160" font-size="10.5" fill="#8a97a3">Installed per machine — see install.md.</text>
 
   <!-- arrow A -> B -->
   <path d="M 275 188 L 275 232" stroke="#3A5C78" stroke-width="2" fill="none" marker-end="url(#ah)"/>

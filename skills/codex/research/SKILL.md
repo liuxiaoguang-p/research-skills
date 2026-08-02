@@ -3,7 +3,7 @@ name: research
 description: Run a research study to the house method — frame the decision, gather, label the evidence, carry the quantities through
 ---
 
-<!-- The path below is set by install.sh, or by hand. -->
+<!-- The path below is set at install time (see install.md in the method repo), or by hand. -->
 
 **Method folder:** `__METHOD_DIR__`
 

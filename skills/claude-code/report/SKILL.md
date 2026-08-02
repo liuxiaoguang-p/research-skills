@@ -5,7 +5,7 @@ argument-hint: [study folder or report]
 disable-model-invocation: true
 ---
 
-<!-- The two paths below are set by install.sh, or by hand. The `{{STYLE_GUIDE}}` token further
+<!-- The two paths below are set at install time (see install.md in the method repo), or by hand. The `{{STYLE_GUIDE}}` token further
      down is NOT a path — it is the name of a hole in report-writing.md. Leave it as it is. -->
 
 **Method folder:** `__METHOD_DIR__`

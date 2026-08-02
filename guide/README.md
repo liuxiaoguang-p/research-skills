@@ -97,7 +97,7 @@ The skills are useless without them, and they sit in two places on purpose.
 research-standard/
 ├── research-method.md
 ├── report-writing.md
-├── install.sh          ← the installer you run in §3.3
+├── install.md          ← install instructions your assistant follows in §3.3
 ├── skills/             ← the skill templates it fills in
 └── guide/              ← this document, its figures and PDFs
 ```
@@ -146,20 +146,15 @@ holds for the HTML exception.
 
 ### 3.3 Install the two skills
 
-Run the installer from the repository root:
+There is no install script — the assistant you are installing the skills *for* is also the installer.
+From the repository root, tell it:
 
-```bash
-./install.sh
-```
+> Install the research and report skills by following `install.md`.
 
-It asks which harness you use, offers the style guide it can find (or asks for the path), and writes the
-skill directories with both paths already filled in. Non-interactively:
-
-```bash
-./install.sh --tool both --style-guide ~/path/to/your-style-guide.md
-```
-
-`--dry-run` shows what it would write without writing it; `--help` lists the rest.
+It asks which harness you use and where your print style guide is, writes the skill directories with both
+paths filled in, and finishes by running `install.md`'s verification checklist — which includes the smoke
+test in §3.4 below. `install.md` is written as explicit postconditions, so any capable assistant (or a
+human by hand) produces the same install.
 
 Where things land:
 

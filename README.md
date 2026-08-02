@@ -14,12 +14,12 @@ The method is the substance; the skills are ~30-line pointers into it.
 
 ## Install
 
-```bash
-./install.sh
-```
+There is no install script — your AI assistant is the installer. Point it at this repo and say:
 
-It asks which harness you use, asks where your print style guide is, and writes the skills with both paths
-filled in. `--dry-run` to preview, `--help` for the flags.
+> Install the research and report skills by following `install.md`.
+
+It asks which harness you use and where your print style guide is, writes the skills with both paths
+filled in, and runs the verification checklist at the end of `install.md`.
 
 Then start a fresh session: `/research` and `/report` in Claude Code, `$research` and `$report` in Codex
 (`/skills` lists them).
@@ -30,8 +30,9 @@ prompt. See §2 of the guide for how that's enforced on each harness, and how to
 ## The one thing that isn't here
 
 **A print style guide.** `report-writing.md` refers to `{{STYLE_GUIDE}}` and deliberately leaves it unbound,
-so the method carries no house style and no organisation's branding. `install.sh` binds that hole to whatever
-style guide you point it at, and the installed `report` skill is what passes the binding through.
+so the method carries no house style and no organisation's branding. The install (`install.md`) binds that
+hole to whatever style guide you point it at, and the installed `report` skill is what passes the binding
+through.
 
 If you have no print style guide, `research` and the drafting half of `report` still work; only the PDF step
 needs one.

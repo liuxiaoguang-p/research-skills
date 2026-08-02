@@ -3,7 +3,7 @@ name: report
 description: Write up or revise a research report to the house standard — check the entry condition, draft in markdown, build the PDF via LaTeX, self-review
 ---
 
-<!-- The two paths below are set by install.sh, or by hand. The `{{STYLE_GUIDE}}` token further
+<!-- The two paths below are set at install time (see install.md in the method repo), or by hand. The `{{STYLE_GUIDE}}` token further
      down is NOT a path — it is the name of a hole in report-writing.md. Leave it as it is. -->
 
 **Method folder:** `__METHOD_DIR__`

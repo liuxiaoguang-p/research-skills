@@ -66,7 +66,7 @@
 research-standard/
 ├── research-method.md
 ├── report-writing.md
-├── install.sh          ← 你将在 §3.3 运行的安装脚本
+├── install.md          ← §3.3 中由你的助手遵循执行的安装说明
 ├── skills/             ← 它负责填充的技能模板
 └── guide/              ← 本文档及其插图与 PDF
 ```
@@ -106,19 +106,13 @@ research-standard/
 
 ### 3.3 安装这两个技能
 
-在仓库根目录运行安装脚本：
+没有安装脚本 —— 你要为其安装技能的那个助手，同时就是安装者。在仓库根目录对它说：
 
-```bash
-./install.sh
-```
+> 按照 `install.md` 安装 research 和 report 两个技能。
 
-它会询问你用哪个工具、给出它能找到的样式指南（或要你提供路径），然后写出两个路径都已填好的技能目录。非交互方式：
-
-```bash
-./install.sh --tool both --style-guide ~/path/to/your-style-guide.md
-```
-
-`--dry-run` 只显示将要写入什么而不实际写入；`--help` 列出其余选项。
+它会询问你用哪个工具、你的印刷样式指南在哪里，写出两个路径都已填好的技能目录，最后执行
+`install.md` 末尾的验证清单 —— 其中包含下文 §3.4 的冒烟测试。`install.md` 以明确的后置条件写成，
+因此任何足够能干的助手（或人工照做）都会得到同样的安装结果。
 
 各部分的落点：
 
