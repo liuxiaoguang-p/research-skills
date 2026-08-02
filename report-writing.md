@@ -135,6 +135,29 @@ converting by hand later does not.
 - Match the house visual style for branded deliverables — the same palette, type and line weights across
   every figure in the report, so the set reads as one document rather than a collage.
 
+**Reproducing figures from reference works.** Where a reference is load-bearing — the device photograph,
+the measured curve, the architecture diagram that the argument actually stands on — reproduce its key
+figure rather than describing it. A reader weighing the claim should see what the source shows.
+
+- **Extract from the captured primary in `study/sources/`**, not from a web thumbnail: render the page and
+  crop (`pymupdf` does both), at a scale that satisfies the pixel rule above. Keep the extraction script in
+  `study/assets/` with the source file, page number and crop box recorded, so the figure re-runs like any
+  other.
+- **Reproduce exactly, or recompute — never redraw.** A figure traced or re-plotted by eye from a source
+  is neither the source's evidence nor yours. Either place the extracted image unaltered (cropping and
+  annotation overlays are fine when disclosed), or recompute the curve from the paper's published numbers
+  and label it as computed here.
+- **The caption credits the source at the point of use**: "Reproduced from [n], Fig. X" — or "Adapted
+  from [n]" when cropped, recoloured or annotated — alongside the caption's normal explanatory line. The
+  content keeps the evidence code it would carry as a claim ([D] for a research device's measurement, [S]
+  for a simulation), because reproducing a figure does not upgrade its evidence.
+- **Rights.** Quoting a figure with full citation in an internal decision document is normal scholarly
+  practice. Public or commercial distribution is a different act: check the source's licence first (CC-BY
+  preprints are safe; publisher-owned figures may need permission) and flag close calls per §10 rather
+  than resolving them from recall.
+- In a bilingual pair (§6), the same extracted image appears in both documents; only the caption is
+  translated, and the "[n], Fig. X" credit is identical.
+
 ### 5. Citations
 
 - **IEEE style, numbered, cited as `[n]` at the point of use**, alongside naming the source inline where
@@ -166,6 +189,17 @@ Two consequences worth stating plainly. Numbering belongs to the *build*, not th
 carries `## 5. Programmable meshes` has already lost the property this section is protecting. And an
 unresolved reference must fail loudly — a build that emits `??` and exits zero is worse than one that
 stops, so check the output for unresolved references before delivery (§8).
+
+**Citations are live links in the produced PDF.** In the markdown, the `[n]` markers and the reference
+list stay literal text — append-only numbering (§9) is what keeps them stable enough to hand-write. In
+the *build*, they become real citations: the LaTeX pass converts each marker to `\cite` against a
+`thebibliography` generated from the reference list, so with `hyperref` loaded every `[n]` in the PDF
+jumps to its entry, and the printed entry numbers are computed from list order rather than trusted from
+the source. That gives the same guarantee cross-references already have: the build must **verify that the
+computed numbering and the hand-written numbering agree** — entries contiguous from [1], every cited
+number backed by an entry — and fail loudly on mismatch, not paper over it. An undefined citation in the
+LaTeX log is a `??` by another name (§7, §8). One structural cost: the reference section must be a
+contiguous list of entries, with any prose preamble placed before the entries, not between them.
 
 ---
 
@@ -205,8 +239,10 @@ distinct is the whole point:
   Edit the markdown and rebuild. Keep the `.tex` beside the PDF so the typesetting can be inspected, and so
   a publisher or co-author who wants LaTeX has it.
 - **The PDF is compiled from the LaTeX source**, with a Unicode engine (`lualatex` or `xelatex`), run
-  **twice** so the table of contents, cross-references and any `\pageref` settle. A single pass leaves
-  unresolved references as `??` and will happily overwrite a good PDF with a broken one.
+  **twice** so the table of contents, cross-references, citations and any `\pageref` settle. A single pass
+  leaves unresolved references as `??` and will happily overwrite a good PDF with a broken one. After the
+  second pass, check the log for `LaTeX Warning: Citation` and `undefined references` — an undefined
+  citation renders as `[?]` and, like `??`, must fail the build rather than ship (§5).
 
 Why LaTeX rather than a CSS print path: **automatic cross-referencing** (§5), equations that stay real text
 rather than becoming images (§3), and a generated table of contents with page numbers. Don't maintain a
@@ -267,6 +303,10 @@ fact already stated in another**. Before delivering, check that:
       evidence actually supports (`research-method.md` §8);
 - [ ] every internal cross-reference still resolves after editing — no `??` in the built PDF, and no
       section or figure number hand-written into the source (§5);
+- [ ] citations in the built PDF are live links — the build reported no undefined citations, and a
+      spot-check of `[n]` markers jumps to the right reference entries (§5);
+- [ ] every figure reproduced from a reference work credits it in the caption — "Reproduced from [n],
+      Fig. X" — and its licence has been checked before any public distribution (§4);
 - [ ] every price carries a currency and a sourced/estimate label, and every cost figure reconciles against
       the governing budget or funding model — or says that it does not;
 - [ ] every figure has a caption, a source line, and is legible in the rendered PDF;
