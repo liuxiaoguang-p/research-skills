@@ -64,10 +64,10 @@
 
 没有它们，技能毫无用处；而它们刻意分处两地。
 
-**方法 —— 就是本仓库。** 克隆到任何位置皆可，参考位置是 `~/Coding/research-standard/`：
+**方法 —— 就是本仓库。** 克隆到任何位置皆可，参考位置是 `~/Coding/research-skills/`：
 
 ```
-research-standard/
+research-skills/
 ├── research-method.md
 ├── report-writing.md
 ├── disclosure-writing.md

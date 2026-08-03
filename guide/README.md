@@ -100,10 +100,10 @@ then cannot be reconstructed later. A report that tags claims after the fact is 
 
 The skills are useless without them, and they sit in two places on purpose.
 
-**The method — this repository.** Clone it anywhere; `~/Coding/research-standard/` is the reference location:
+**The method — this repository.** Clone it anywhere; `~/Coding/research-skills/` is the reference location:
 
 ```
-research-standard/
+research-skills/
 ├── research-method.md
 ├── report-writing.md
 ├── disclosure-writing.md

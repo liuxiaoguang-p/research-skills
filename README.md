@@ -1,4 +1,4 @@
-# research-standard
+# research-skills
 
 A method for running technical research studies and writing them up, plus three agent skills that drive it
 in [Claude Code](https://code.claude.com) or [OpenAI Codex](https://developers.openai.com/codex).
