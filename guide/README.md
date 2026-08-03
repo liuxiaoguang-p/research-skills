@@ -111,7 +111,7 @@ research-skills/
 ├── pipeline/           ← the shared report build (pandoc → lualatex), run in place
 ├── smoke/              ← minimal examples the install's toolchain test builds (§3.2)
 ├── skills/             ← the skill templates it fills in
-└── guide/              ← this document, its figures and PDFs
+└── guide/              ← this document and its figures
 ```
 
 **The print style guide — the one branded layer, kept out of the repository:**
@@ -162,7 +162,6 @@ For closing gaps by hand, the tools behind the `report` row:
 | Reading Office docs / PDFs | `markitdown` | `markitdown --version` |
 | Body / heading / mono fonts | IBM Plex Sans, Serif, Mono | `fc-list "IBM Plex Serif"` |
 | CJK font, if you produce Chinese | Microsoft YaHei (see §6) | `fc-list "Microsoft YaHei"` |
-| *(HTML exception only)* HTML → paginated PDF | `weasyprint` | `uvx weasyprint --version` |
 
 Reference: on the origin machine these are `pandoc 3.1.3`, TeX Live `lualatex`, fonts under
 `~/.local/share/fonts/{ibm-plex,YaHei}` (run `fc-cache -f` after adding any).
@@ -172,13 +171,9 @@ unresolved, emits `??` into the PDF, and still exits successfully. The shared bu
 (`pipeline/build_tex.py`) handles this itself — re-running until the references settle, then failing
 loudly on anything unresolved — so this bites only if you compile by hand.
 
-`weasyprint` is needed only for the HTML exception in `report-writing.md` §7 (and by this repo's own
-`guide/build-pdf.sh`, which still uses it). It does **not** need a permanent install — `uvx weasyprint …`
-fetches and runs it on demand. It does need system Pango present, which any normal Linux desktop has.
-
-**Do not substitute a browser print route.** Chromium/Edge `--print-to-pdf` cannot render CSS `@page`
-counters, so reports come out with no page numbers. That was settled before the move to LaTeX and still
-holds for the HTML exception.
+There is no HTML route. Reports build Markdown → pandoc → LaTeX → PDF, full stop — the CSS/weasyprint
+path that predated the LaTeX pipeline was retired because it costs real cross-references and selectable
+equations (`report-writing.md` §7).
 
 ### 3.3 Install the skills
 
@@ -355,19 +350,11 @@ filing.
 
 ## 6. Sharp edges
 
-**Chinese headings and tables can render as empty boxes without Microsoft YaHei.** The stylesheet's body
-stack falls back to `Noto Serif CJK SC`, but the heading and table stacks end at `DejaVu Sans`, which has no
-CJK coverage. So on a machine with Noto CJK but no YaHei, Chinese *body* text renders and Chinese *headings
-and table cells* tofu — a partial failure that's easy to miss. Either install YaHei, or add a Noto CJK
-fallback to those two stacks in `assets/zoryx-report.css`. *(Flagged, not changed — that stylesheet is the
-house standard and isn't mine to edit.)*
-
-**pandoc's default template centres the body in a narrow column.** The stylesheet resets
-`body { max-width: none; width: auto; margin: 0 }` to fix it. If you build outside the documented pipeline,
-you'll get ~40 mm side margins and won't know why.
-
-**Escape the dot in table-of-contents numbers.** `- 12. Title` parses as a nested ordered list and renders as
-"1.". Write `- 12\. Title`.
+**The CJK face is hard-named.** `pipeline/report.tex` sets Microsoft YaHei for Chinese; a machine without
+it fails the ZH build loudly at font load. Install YaHei, or override the family in that report's
+`study/assets/preamble-local.tex`. Note also that YaHei lacks many technical glyphs (sub/superscripts,
+arrows) — the template routes the common ones back to the Latin faces, and the build's missing-glyph check
+catches the rest.
 
 **Don't reorganise the synced tree.** This applies to the Nutstore side — the style guide and the study
 folders — not to this repository. That tree is cloud-synced and versioned by dated filename

@@ -11,7 +11,7 @@ The method is the substance; the skills are ~30-line pointers into it.
 | **[`report-writing.md`](report-writing.md)** | Writing it up: structure, numbers, equations, figures, citations, the bilingual mirror, production, self-review, revision discipline. Opens by checking the same five items. |
 | **[`disclosure-writing.md`](disclosure-writing.md)** | Filing an invention a study surfaced: the patent disclosure (技术交底书) form section by section, the English source and Chinese mirror, production as `.docx`, self-review. |
 | **[`skills/`](skills/)** | The `research`, `report` and `disclosure` skills — one set per harness, as templates. Manual-invocation-only by default. |
-| **[`guide/`](guide/)** | Setup guide: install, the rationale, how to drive them, what to expect. English + Chinese, markdown + PDF. |
+| **[`guide/`](guide/)** | Setup guide: install, the rationale, how to drive them, what to expect. English + Chinese. |
 
 ## Install
 
@@ -45,8 +45,7 @@ needs one.
 
 ## Read this first
 
-**[`guide/README.md`](guide/README.md)** — or `guide/setup-guide (EN).pdf`. 中文版：
-[`guide/README.zh-CN.md`](guide/README.zh-CN.md) / `guide/setup-guide (ZH).pdf`.
+**[`guide/README.md`](guide/README.md)** — 中文版：[`guide/README.zh-CN.md`](guide/README.zh-CN.md).
 
 It covers what the skills do and refuse to do, why the design is split the way it is, installation on either
 harness, how a normal multi-session study runs, what to expect, and the known sharp edges.

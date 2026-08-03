@@ -90,11 +90,6 @@ the delivered PDF stays **selectable, searchable and accessible** rather than be
 
 Use a Unicode-capable engine — `lualatex` or `xelatex` — wherever CJK appears in an equation.
 
-*If a deliverable must be produced as HTML instead*, render each equation to SVG and inline the result,
-keeping the `.tex` source beside the document so it can be re-rendered rather than re-typed. Treat that as
-the exception: it costs a build dependency, and text inside the rendered SVG is no longer extractable, so
-any audit that counts labels or terms will silently under-report.
-
 Every displayed equation is followed by a definition of its symbols and units, and — where it drives a
 conclusion — by the worked number.
 
@@ -105,13 +100,12 @@ prose does.** Architecture comparisons, process cross-sections, scaling relation
 trade-off curves usually qualify. Decoration does not: a figure earns its place by carrying information the
 text cannot carry as compactly.
 
-**Format — choose by target, not by dogma.** The test that matters is whether the smallest text in the
-figure is crisp at final print size, not whether the file is vector.
-
-| Deliverable | Preferred | Also fine | Avoid |
-|---|---|---|---|
-| Markdown → LaTeX → PDF (§7, the default) | **PDF** for generated plots and diagrams — vector, embeds cleanly, no conversion shim | **TikZ / PGFPlots** where the figure is worth styling with the document; **PNG at ≥300 dpi** for dense raster content | **SVG** (LaTeX cannot place it without `--shell-escape` + Inkscape — fragile); **EPS** (legacy) |
-| Markdown → HTML → PDF (the exception) | **SVG** — vector, and the renderer embeds local files. Check it in the rendered PDF: SVG support is partial and an unsupported feature fails silently | **PNG**, sized by the pixel rule below | **EPS and PDF** — neither renders reliably through this pipeline |
+**Format — choose by content, not by dogma.** The test that matters is whether the smallest text in the
+figure is crisp at final print size, not whether the file is vector. For the build (§7): prefer **PDF**
+for generated plots and diagrams — vector, embeds cleanly, no conversion shim; **TikZ / PGFPlots** where
+the figure is worth styling with the document; **PNG at ≥300 dpi** for dense raster content. Avoid
+**SVG** as a placed format (LaTeX cannot place it without `--shell-escape` + Inkscape — fragile) and
+**EPS** (legacy).
 
 **Emit both formats from the generating script.** SVG is the editable master — a colleague can open it and
 change a label — while PDF is what the LaTeX build places. One extra line in the script keeps them in step;
@@ -245,10 +239,8 @@ distinct is the whole point:
   citation renders as `[?]` and, like `??`, must fail the build rather than ship (§5).
 
 Why LaTeX rather than a CSS print path: **automatic cross-referencing** (§5), equations that stay real text
-rather than becoming images (§3), and a generated table of contents with page numbers. Don't maintain a
-second route as a matter of course. An HTML/CSS path remains legitimate for a deliverable that is genuinely
-a web page, or where a house stylesheet exists only as CSS — in that case say so in the handoff notes, and
-expect to pay for it in equations and cross-references.
+rather than becoming images (§3), and a generated table of contents with page numbers. There is no second
+route: a deliverable that is genuinely a web page is a different medium, outside this standard.
 
 **A shared implementation ships with the standard**, in `pipeline/` beside this file: `build_tex.py`
 (pandoc → `lualatex`, re-run until the `.aux` settles — twice is not always enough — then failing the build
@@ -273,7 +265,6 @@ for having them present, and for checking rather than assuming:
 | Figures | whatever generates them, emitting **PDF** for the build and **SVG** as the editable master (§4) |
 | Reading source material — Office documents, layout-heavy PDFs | a Markdown converter and page-level PDF extraction |
 | Fonts, installed locally | the report's body, heading, mono and CJK families |
-| *(HTML exception only)* Markdown → HTML → PDF | `pandoc` plus `weasyprint`, which carries `@page` counters a browser print path cannot |
 
 Anything that shells out to a converter you have not confirmed is installed will fail at the worst possible
 moment. Check first.

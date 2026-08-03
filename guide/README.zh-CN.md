@@ -75,7 +75,7 @@ research-skills/
 ├── pipeline/           ← 共享的报告构建（pandoc → lualatex），原地运行
 ├── smoke/              ← 安装时工具链测试所构建的最小示例（§3.2）
 ├── skills/             ← 它负责填充的技能模板
-└── guide/              ← 本文档及其插图与 PDF
+└── guide/              ← 本文档及其插图
 ```
 
 **印刷样式指南 —— 唯一带品牌的一层，保存在仓库之外：**
@@ -111,15 +111,12 @@ research-skills/
 | 读取 Office 文档 / PDF | `markitdown` | `markitdown --version` |
 | 正文 / 标题 / 等宽字体 | IBM Plex Sans、Serif、Mono | `fc-list "IBM Plex Serif"` |
 | 中日韩字体（若产出中文） | Microsoft YaHei（见 §6） | `fc-list "Microsoft YaHei"` |
-| *（仅限 HTML 例外情形）* HTML → 分页 PDF | `weasyprint` | `uvx weasyprint --version` |
 
 参考：在最初那台机器上，这些是 `pandoc 3.1.3`、TeX Live 的 `lualatex`，字体位于 `~/.local/share/fonts/{ibm-plex,YaHei}`（新增字体后运行 `fc-cache -f`）。
 
 **LaTeX 引擎必须跑不止一遍。** 只跑一遍会使交叉引用与目录无法解析，在 PDF 中留下 `??`，而且进程仍然正常退出。共享构建脚本（`pipeline/build_tex.py`）自己会处理这一点 —— 反复运行直到引用收敛，然后对任何未解析之处大声报错 —— 因此只有手工编译时才会踩到这个坑。
 
-`weasyprint` 仅用于 `report-writing.md` §7 中的 HTML 例外情形（以及本仓库自身的 `guide/build-pdf.sh`，它仍在使用）。它**不需要**永久安装 —— `uvx weasyprint …` 会按需下载并运行它。它确实需要系统中存在 Pango，任何正常的 Linux 桌面都有。
-
-**不要换用浏览器打印路线。** Chromium/Edge 的 `--print-to-pdf` 无法渲染 CSS `@page` 计数器，报告出来会没有页码。这一点在转向 LaTeX 之前就已定案，对 HTML 例外情形依然成立。
+没有 HTML 路线。报告一律按 Markdown → pandoc → LaTeX → PDF 构建 —— 早于 LaTeX 流水线的 CSS/weasyprint 路线已经废止，因为它牺牲了真正的交叉引用和可选中的公式（`report-writing.md` §7）。
 
 ### 3.3 安装技能
 
@@ -232,11 +229,7 @@ research-skills/
 
 ## 6. 需要留心的坑
 
-**没有 Microsoft YaHei 时，中文标题和表格可能渲染成空白方块。** 样式表的正文字体栈会回退到 `Noto Serif CJK SC`，但标题和表格的字体栈以 `DejaVu Sans` 结尾，而它没有中日韩字形覆盖。因此在一台装了 Noto CJK 但没有 YaHei 的机器上，中文*正文*能正常渲染，而中文*标题和表格单元格*会变成方块 —— 一种很容易被忽略的部分失效。要么安装 YaHei，要么在 `assets/zoryx-report.css` 中给这两个字体栈补上 Noto CJK 回退。*（只是指出，未作改动 —— 那份样式表是内部标准，不该由我来改。）*
-
-**pandoc 的默认模板会把正文居中压成窄栏。** 样式表通过重置 `body { max-width: none; width: auto; margin: 0 }` 来修正。如果你在这条既定流水线之外构建，会得到约 40 mm 的左右边距，而且不知道原因。
-
-**目录编号中的点号要转义。** `- 12. Title` 会被解析成嵌套有序列表并渲染成 "1."。要写 `- 12\. Title`。
+**中日韩字体是硬性指名的。** `pipeline/report.tex` 为中文指定 Microsoft YaHei；没有它的机器在中文构建时会在加载字体处大声失败。安装 YaHei，或在该报告的 `study/assets/preamble-local.tex` 中覆盖字体族。另外注意 YaHei 缺少许多技术字形（上下标、箭头）—— 模板已把常用的那些路由回拉丁字体，其余由构建的缺字检查兜底。
 
 **不要重组同步目录树。** 这一条针对 Nutstore 那一侧 —— 样式指南与各项研究文件夹 —— 而不针对本仓库。那棵目录树经云同步，并以带日期的文件名做版本管理（`YYYY.MMDD <Title> (EN).md`），因此以"整理"为名移动或重命名文件会搅动同步，并摧毁版本历史。它不是 git 仓库，而且 `.git` 目录必须留在它之外：同步客户端并发写入其中会损坏索引与对象。
 
