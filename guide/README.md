@@ -1,6 +1,6 @@
-# The `research` and `report` skills — setup, rationale, and use
+# The `research`, `report` and `disclosure` skills — setup, rationale, and use
 
-*How to install the two research skills on a machine that doesn't have them, why they're built the way they
+*How to install the three research skills on a machine that doesn't have them, why they're built the way they
 are, how to drive them, and what a normal session actually looks like.*
 
 *Written for someone joining this workflow from outside. It assumes **either** Claude Code **or** OpenAI
@@ -10,28 +10,31 @@ Codex — both are covered, with a ready-made skill for each tool.*
 
 ## 1. What you're installing
 
-Two skills. Neither contains the method — each is a ~30-line pointer that loads a long spec document and
-then walks you through it in order. You invoke them by name: `/research` and `/report` in Claude Code,
-`$research` and `$report` in Codex.
+Three skills. None contains the method — each is a ~30-line pointer that loads a long spec document and
+then walks you through it in order. You invoke them by name: `/research`, `/report` and `/disclosure` in
+Claude Code, `$research`, `$report` and `$disclosure` in Codex.
 
 | Skill | Fires when | Does | Refuses to |
 |---|---|---|---|
 | `research` | You're starting or continuing a study | Frames the decision, sets up the study folder, gathers, labels every finding with an evidence code, computes the deciding quantities | Draft the report |
 | `report` | A study folder already holds labelled evidence | Checks the entry condition, drafts, builds the Chinese mirror, produces and inspects the PDF, runs the self-review checklist | Invent an evidence base that isn't there |
+| `disclosure` | A study has surfaced an invention worth filing | Checks the solution is concretely worked out, collects the inventors and contact from you, drafts the technical disclosure (技术交底书) in English, mirrors it into Chinese, builds the `.docx` pair for the patent agent | Invent inventors or contact details, or judge patentability |
 
-The method they load lives in three documents, deliberately split across two locations:
+The method they load lives in four documents, deliberately split across two locations:
 
 - **`research-method.md`** — framing, gathering, the evidence-code system, claim strength, worked quantities.
 - **`report-writing.md`** — structure, numbers, equations, figures, citations, the bilingual mirror,
   production, self-review, revision discipline.
+- **`disclosure-writing.md`** — the patent disclosure: the 技术交底书 form section by section, writing for
+  the agent, sufficiency of disclosure, trade-secret carve-outs, the bilingual pair, `.docx` production.
 - **`zoryx-report-style-guide.md`** (+ `assets/zoryx-report.css`) — the print form: type scale, A4 geometry,
   cover, components, exact build commands. *Kept outside this repository — see §3.1.*
 
 ![Figure 1 — Three layers, and what is portable.](figures/architecture.svg){width=100%}
 
-The first two are deliberately **organisation-neutral** — they're written as general technical-research
+The first three are deliberately **organisation-neutral** — they're written as general technical-research
 practice, not house habit, so they survive being read by someone outside the company. That is why they are
-the two that live in this repository. Only the style guide is branded, and it is kept separate.
+the ones that live in this repository. Only the style guide is branded, and it is kept separate.
 
 ---
 
@@ -39,31 +42,37 @@ the two that live in this repository. Only the style guide is branded, and it is
 
 Six decisions worth understanding before you change anything, because each one is load-bearing.
 
-**The skill is a pointer, not the method.** ~30 lines in the skill, ~800 in the method documents. The
+**The skill is a pointer, not the method.** ~30 lines in the skill, ~850 in the method documents. The
 method is a git repository; the skills are machine-local config. Keeping the method out of the skill
 means you edit the method in one place, in a normal document you can read and diff, with real history behind
 it, and every machine picks the change up on the next `git pull` — without anyone touching harness config. It
-also means the method is portable across tools: the same three documents drive Claude Code and Codex
+also means the method is portable across tools: the same documents drive Claude Code and Codex
 identically, because they're just prose.
 
-**Split by when the rule fires, not by topic.** The two documents could have been one. They're split because
-gathering rules and writing-up rules fire at different moments, and a single document means carrying the
-whole thing in context to do either half. You load the half you're in.
+One nuance since the install grew a **standalone mode** (§3.3): there, each installed skill folder
+carries its own copy of the method documents, so the machine needs nothing else at run time — the
+live `git pull` update belongs to a **linked** install. In both modes the repository stays the only
+place edits happen; installed copies are artifacts, upgraded by re-installing, never edited in
+place.
+
+**Split by when the rule fires, not by topic.** The method documents could have been one. They're split
+because gathering rules, writing-up rules and filing rules fire at different moments, and a single document
+means carrying the whole thing in context to do any one part. You load the part you're in.
 
 **One gate, written twice.** `research-method.md` ends with a five-item hand-off condition;
 `report-writing.md` opens by checking the same five items from the other side. That redundancy is the point —
 whichever skill you invoke, the gate gets checked, and neither skill has to trust that the other one ran.
 
-**The study folder is the interface — and it's re-entrant.** The two skills don't hand state to each other
+**The study folder is the interface — and it's re-entrant.** The skills don't hand state to each other
 through the conversation. They hand it through files: `notes-<sub-question>.md`, `sources/`, `assets/`. So a
 study survives a closed terminal, a different machine, a different agent, or a six-month gap. And going
 *backwards* — drafting exposes a hole, so you re-enter `/research` — is normal, not a restart. It is not a
 state machine.
 
-**Deliberate invocation only, and enforced.** Neither skill auto-fires. There's no trigger block in any
+**Deliberate invocation only, and enforced.** No skill auto-fires. There's no trigger block in any
 `CLAUDE.md` or `AGENTS.md` telling the agent to notice research-shaped requests and start a study. This was
-decided explicitly: a study commits real effort and creates a folder in a synced tree, so it starts when a
-person says so.
+decided explicitly: a study commits real effort and creates a folder in a synced tree, and a disclosure
+names inventors on what becomes a legal filing — so each starts when a person says so.
 
 Skills can normally be activated by the model when it judges them relevant, so this is *turned off* rather
 than merely left alone — and the switch differs by harness, which is why the two skill sets aren't
@@ -97,7 +106,10 @@ The skills are useless without them, and they sit in two places on purpose.
 research-standard/
 ├── research-method.md
 ├── report-writing.md
+├── disclosure-writing.md
 ├── install.md          ← install instructions your assistant follows in §3.3
+├── pipeline/           ← the shared report build (pandoc → lualatex), run in place
+├── smoke/              ← minimal examples the install's toolchain test builds (§3.2)
 ├── skills/             ← the skill templates it fills in
 └── guide/              ← this document, its figures and PDFs
 ```
@@ -110,16 +122,38 @@ research-standard/
 └── assets/zoryx-report.css
 ```
 
-`/research` needs only the first. `/report` needs both: the method for structure and evidence codes, the
-style guide before it produces any PDF. **Note both paths — you'll paste them in at §3.3.** Nothing in the
-method depends on either location, so if your copies live elsewhere, use your own paths.
+`/research` and `/disclosure` need only the method — a disclosure's `.docx` deliverable carries no house
+styling. `/report` needs both: the method for structure and evidence codes, the style guide before it
+produces any PDF. **Note both paths — you'll paste them in at §3.3.** Nothing in the method depends on
+either location, so if your copies live elsewhere, use your own paths. In a **standalone** install
+(§3.3) the clone is needed only while installing — the skills take their own copies and the clone can
+go afterwards; in a **linked** install it must stay.
 
-### 3.2 Check the toolchain
+### 3.2 The toolchain — declared per skill, proven by building
 
-`report-writing.md` §7 is explicit that it installs nothing and assumes these are present. Check, don't
-assume — a converter that isn't there fails at the worst moment:
+The method installs nothing and assumes its tools are present (`report-writing.md` §7). What each skill
+*requires* is declared machine-neutrally in `install.md`; *how* a requirement is satisfied — which engine,
+which fonts, which converters — differs per machine, and that is what the installing assistant
+investigates. The proof is never presence on PATH: the install ends with a **smoke test** that copies
+`smoke/` to a temporary directory, builds the minimal examples there with the real pipeline, and inspects
+the artefacts. A presence check passes on machines where the pipeline still fails — a font that exists but
+lacks the glyphs a report uses, a converter that silently drops CJK — and the smoke test catches exactly
+those.
 
-| Need | Tool | Check |
+| Skill | Requires | Proven by |
+|---|---|---|
+| `research` | nothing beyond the harness | — |
+| `report` | `pandoc`; `lualatex`; the fonts named in `pipeline/report.tex`; `pymupdf` to inspect output | building `smoke/report (EN).md` + `(ZH).md` to PDF |
+| `disclosure` | `pandoc` | building `smoke/disclosure (EN).md` + `(ZH).md` to `.docx` |
+
+A failed toolchain **warns per skill rather than failing the install**: a machine without LaTeX still gets
+`research`, `disclosure` and the drafting half of `report`. The installer reports what's missing with the
+install command for your package manager; it does not install system tools itself — those are your changes
+to make.
+
+For closing gaps by hand, the tools behind the `report` row:
+
+| Need | Tool | Quick check |
 |---|---|---|
 | Markdown → LaTeX | `pandoc` | `pandoc --version` |
 | LaTeX → PDF | `lualatex` (TeX Live) | `lualatex --version` |
@@ -133,8 +167,10 @@ assume — a converter that isn't there fails at the worst moment:
 Reference: on the origin machine these are `pandoc 3.1.3`, TeX Live `lualatex`, fonts under
 `~/.local/share/fonts/{ibm-plex,YaHei}` (run `fc-cache -f` after adding any).
 
-**Run the LaTeX engine twice.** One pass leaves cross-references and the table of contents unresolved,
-emits `??` into the PDF, and still exits successfully — so a single-pass build looks fine and is wrong.
+**The LaTeX engine must run more than once.** One pass leaves cross-references and the table of contents
+unresolved, emits `??` into the PDF, and still exits successfully. The shared build
+(`pipeline/build_tex.py`) handles this itself — re-running until the references settle, then failing
+loudly on anything unresolved — so this bites only if you compile by hand.
 
 `weasyprint` is needed only for the HTML exception in `report-writing.md` §7 (and by this repo's own
 `guide/build-pdf.sh`, which still uses it). It does **not** need a permanent install — `uvx weasyprint …`
@@ -144,17 +180,17 @@ fetches and runs it on demand. It does need system Pango present, which any norm
 counters, so reports come out with no page numbers. That was settled before the move to LaTeX and still
 holds for the HTML exception.
 
-### 3.3 Install the two skills
+### 3.3 Install the skills
 
 There is no install script — the assistant you are installing the skills *for* is also the installer.
 From the repository root, tell it:
 
-> Install the research and report skills by following `install.md`.
+> Install the research, report and disclosure skills by following `install.md`.
 
-It asks which harness you use and where your print style guide is, writes the skill directories with both
-paths filled in, and finishes by running `install.md`'s verification checklist — which includes the smoke
-test in §3.4 below. `install.md` is written as explicit postconditions, so any capable assistant (or a
-human by hand) produces the same install.
+It asks which harness you use, which install mode you want (below), and where your print style guide is,
+writes the skill directories accordingly, and finishes by running `install.md`'s verification checklist —
+which includes §3.2's build-and-inspect smoke test and the fresh-session check in §3.5. `install.md` is written as explicit
+postconditions, so any capable assistant (or a human by hand) produces the same install.
 
 Where things land:
 
@@ -162,30 +198,39 @@ Where things land:
 |---|---|---|
 | **Template** | `skills/claude-code/` | `skills/codex/` |
 | **Installed to** | `~/.claude/skills/<name>/` | `~/.codex/skills/<name>/` |
-| **Invoked as** | `/research`, `/report` | `$research`, `$report` — or `/skills` to pick from a list |
+| **Invoked as** | `/research`, `/report`, `/disclosure` | `$research`, `$report`, `$disclosure` — or `/skills` to pick from a list |
 | **Name comes from** | The directory name | The directory name, which must match `name:` in the frontmatter |
 | **Arguments** | `$ARGUMENTS`, plus `$1`, `$2`, named | No substitution — name the topic in your sentence |
 | **Manual-only via** | `disable-model-invocation: true` | `agents/openai.yaml` (§2) |
 
-**What gets filled in.** The templates carry two placeholders — the `research` skill uses the first, the
-`report` skill both:
+**Two install modes.** The installer asks which you want:
+
+- **Standalone (the default)** — each skill folder carries its own copy of the method documents,
+  and the `report` skill carries `pipeline/`. Nothing outside the skills directory is needed at
+  run time, so the clone can be deleted once verification passes; upgrading means re-running the
+  install from a fresh clone. Never edit the installed copies — edits belong in the repository.
+- **Linked (for maintainers)** — the skills point at the repository's working copy, so method
+  edits and `git pull` take effect immediately; the repo must stay at a stable path.
+
+**What gets filled in.** The templates carry two placeholders — `research` and `disclosure` use the
+first, `report` both:
 
 ```markdown
-**Method folder:** `__METHOD_DIR__`     ← this repository
-**Style guide:** `__STYLE_GUIDE__`      ← the branded layer, from §3.1
+**Method folder:** `__METHOD_DIR__`     ← this repository (linked) or the skill's own folder (standalone)
+**Style guide:** `__STYLE_GUIDE__`      ← the branded layer, from §3.1 — external in both modes
 ```
 
 **Why the style guide is a parameter at all.** `report-writing.md` never names one. It refers to
 `{{STYLE_GUIDE}}` and deliberately leaves it unbound, so the method stays style-agnostic and can serve any
 organisation's print form; the installed `report` skill is what binds the hole to a real file. That token
-is **not** a path — the installer leaves it exactly as it is. Installing by hand means copying the two
+is **not** a path — the installer leaves it exactly as it is. Installing by hand means copying the
 skill directories and replacing only the `__…__` tokens.
 
 The two skill sets differ in argument handling (§3.4), in how manual-only invocation is expressed (§2), and
 in cross-references. Keep them separate; there's no reason to make one file serve both.
 
-This document writes `/research` and `/report` throughout — read them as `$research` and `$report` on
-Codex.
+This document writes the Claude Code form (`/research`, `/report`, `/disclosure`) throughout — read them
+as `$research`, `$report`, `$disclosure` on Codex.
 
 ### 3.4 Why skills, and not slash commands
 
@@ -215,12 +260,13 @@ separate rather than shared.
 
 1. Start a fresh session. (Claude Code picks up new skills without a restart, but if you just created
    `~/.claude/skills/` for the first time, restart once so it starts watching the directory.)
-2. Confirm both appear: type `/` in Claude Code and look for `/research` and `/report`; in Codex run
-   `/skills`, or type `$` to mention one.
+2. Confirm all three appear: type `/` in Claude Code and look for `/research`, `/report` and
+   `/disclosure`; in Codex run `/skills`, or type `$` to mention one.
 3. Invoke it with a throwaway topic. **It should immediately read `research-method.md` and then stop, showing you a
    proposed sub-question split and asking for agreement.** If it starts searching the web instead, the method
    folder path in §3.3 is wrong and it silently failed to read the method — that's the one failure mode worth
-   testing for.
+   testing for. (A standalone install largely removes it — the method travels inside the skill folder — but
+   the check costs nothing.)
 
 ---
 
@@ -228,11 +274,12 @@ separate rather than shared.
 
 ![Figure 2 — The loop, and the gate in the middle.](figures/lifecycle.svg){width=100%}
 
-Both take a topic as an argument, and ask if you leave it off:
+All three take a topic as an argument, and ask if you leave it off:
 
 ```
-/research Should we qualify a second foundry for the switch process?
-/report   competitors/menlo-micro
+/research   Should we qualify a second foundry for the switch process?
+/report     competitors/menlo-micro
+/disclosure brainstorming/pzt-actuation
 ```
 
 **A normal study runs across several sessions**, not one. The shape:
@@ -250,8 +297,16 @@ Both take a topic as an argument, and ask if you leave it off:
    Chinese if the deliverable needs it, builds the PDF, inspects it, and reads you the self-review checklist
    item by item.
 
-**Between the two**, read the notes files. That's the working record, and it's where a bad label or a
-too-broad claim is cheapest to catch.
+**When a study surfaces an invention worth filing**, `/disclosure <folder>` turns it into the patent
+disclosure pair. It checks the solution is concretely worked out — mechanism and structure, not just the
+effect it achieves — asks you for the inventors and technical contact rather than inferring them, asks
+about trade-secret carve-outs before finalising the solution section, drafts the English source on the
+standard 技术交底书 form, mirrors it into Chinese, and builds the `.docx` pair the patent agent will work
+in. The pair stays in the study folder: nothing is circulated or published before filing, because public
+disclosure destroys novelty.
+
+**Between research and report**, read the notes files. That's the working record, and it's where a bad
+label or a too-broad claim is cheapest to catch.
 
 **To revise later**, run `/report` again on the same folder. It keeps the original filename date, increments
 `Rev n` on the cover, and appends new references rather than renumbering them — because renumbering
@@ -289,10 +344,12 @@ fallback failures render as blank boxes and are otherwise invisible.
 **Expect a full dossier, not a memo.** There's deliberately no lightweight tier — 10–40 pages, footnoted,
 cited, often bilingual. A quick answer isn't what this is for.
 
-**Honest caveat:** as of the standard's build date (2026-07-30), the documents had **not yet been run
-end-to-end on a real study**. They're a careful distillation of prior dossiers, not a battle-tested pipeline.
-Expect to find places where the method is wrong, and expect to edit the spec documents rather than working
-around them — that's the intended failure mode.
+**Field status:** the standard was first exercised end-to-end on 2026-08-01/02, across three real studies
+— each re-run through `/research` and `/report` to a Rev 2 bilingual PDF. The method documents survived
+unchanged; the defects found were in the branded style layer outside this repository. Still expect to find
+places where the method is wrong, and edit the spec documents rather than working around them — that's the
+intended failure mode. The `disclosure` skill is newer (2026-08-03) and has not yet produced a real
+filing.
 
 ---
 

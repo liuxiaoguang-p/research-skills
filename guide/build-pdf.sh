@@ -9,10 +9,13 @@
 #
 # Usage: ./build-pdf.sh          (from any cwd)
 #
-# PDF baseline at Rev 1 (report-writing.md §7 — record it so later drift is detectable).
-# Verified with pymupdf on 2026-07-30:
-#   EN: 8 pages, A4 595.3x841.9 pt, 2 figures, 0 CJK glyphs, IBM Plex Serif/Sans/Mono only
-#   ZH: 8 pages, A4 595.3x841.9 pt, 2 figures, 3706 CJK glyphs, + Microsoft YaHei and
+# PDF baseline at Rev 3 (report-writing.md §7 — record it so later drift is detectable).
+# Verified with pymupdf on 2026-08-03 (Rev 3 adds the disclosure skill, the smoke-test
+# install flow and the standalone/linked install modes; both README files and
+# architecture.svg grew accordingly):
+#   EN: 11 pages, A4 595.3x841.9 pt, 2 figures, 15 CJK glyphs (技术交底书 mentions,
+#       served by Microsoft YaHei), IBM Plex Serif/Sans/Mono
+#   ZH: 11 pages, A4 595.3x841.9 pt, 2 figures, ~5560 CJK glyphs, + Microsoft YaHei and
 #       Noto Sans Mono CJK SC (the latter serves CJK inside mono spans)
 #   Both: 0 replacement/tofu characters, 1.0 in side margins, page numbers present.
 # Figures are vector SVG drawn straight into the page, so a PDF image count reads 0 —
@@ -24,7 +27,7 @@ cd "$(dirname "$0")"
 # The print stylesheet is the one branded layer and deliberately lives outside this repo,
 # next to zoryx-report-style-guide.md. Override with ZORYX_REPORT_CSS if yours is elsewhere.
 CSS="${ZORYX_REPORT_CSS:-$HOME/Nutstore Files/Business/_ZORYX/templates/assets/zoryx-report.css}"
-REV="Rev 2 · 2026-07-30"
+REV="Rev 3 · 2026-08-03"
 
 [[ -f "$CSS" ]] || { echo "error: stylesheet not found at $CSS" >&2; exit 1; }
 command -v pandoc >/dev/null || { echo "error: pandoc not on PATH" >&2; exit 1; }
@@ -71,13 +74,13 @@ build() {
 }
 
 build "README.md" "en-US" \
-  "The research and report skills" \
+  "The research, report and disclosure skills" \
   "Setup, rationale, and use — for Claude Code and OpenAI Codex" \
   "Zoryx Microsystems · Internal" \
   "setup-guide (EN).pdf"
 
 build "README.zh-CN.md" "zh-CN" \
-  "research 与 report 技能" \
+  "research、report 与 disclosure 技能" \
   "安装、设计理由与用法 —— 适用于 Claude Code 与 OpenAI Codex" \
   "Zoryx Microsystems · 内部文件" \
   "setup-guide (ZH).pdf"
