@@ -104,7 +104,7 @@ then cannot be reconstructed later. A report that tags claims after the fact is 
 
 The skills are useless without them, and they sit in two places on purpose.
 
-**The method — this repository.** Clone it anywhere; `~/Coding/research-skills/` is the reference location:
+**The method — this repository.** Clone it anywhere; this guide's examples use `~/Coding/research-skills/`:
 
 ```
 research-skills/
@@ -162,13 +162,13 @@ For closing gaps by hand, the tools behind the `report` row:
 | CJK in LaTeX, if you produce Chinese | `luatexja-fontspec` (lualatex) or `xeCJK` (xelatex) | `kpsewhich luatexja-fontspec.sty` |
 | PDF inspection (pages, fonts, glyphs) | `pymupdf` | `pymupdf --help` |
 | Body / heading / mono fonts | IBM Plex Sans, Serif, Mono | `fc-list "IBM Plex Serif"` |
-| CJK font, if you produce Chinese | Microsoft YaHei (see §6) | `fc-list "Microsoft YaHei"` |
+| CJK font, if you produce Chinese | Noto Sans CJK SC (see §6) | `fc-list "Noto Sans CJK SC"` |
 
 For the gathering side of `research`, a Markdown converter for Office documents (e.g. `markitdown`)
 helps but is optional — `report-writing.md` §7 names the need generically.
 
-Reference: on the origin machine these are `pandoc 3.1.3`, TeX Live `lualatex`, fonts under
-`~/.local/share/fonts/{ibm-plex,YaHei}` (run `fc-cache -f` after adding any).
+Known-good versions: `pandoc 3.1.3`, TeX Live `lualatex`, fonts under `~/.local/share/fonts/`
+(run `fc-cache -f` after adding any).
 
 **The LaTeX engine must run more than once.** One pass leaves cross-references and the table of contents
 unresolved, emits `??` into the PDF, and still exits successfully. The shared build
@@ -357,11 +357,12 @@ filing.
 
 ## 6. Sharp edges
 
-**The CJK face is hard-named.** `pipeline/report.tex` sets Microsoft YaHei for Chinese; a machine without
-it fails the ZH build loudly at font load. Install YaHei, or override the family in that report's
-`study/assets/preamble-local.tex`. Note also that YaHei lacks many technical glyphs (sub/superscripts,
-arrows) — the template routes the common ones back to the Latin faces, and the build's missing-glyph check
-catches the rest.
+**The CJK face is hard-named.** `pipeline/report.tex` sets Noto Sans CJK SC for Chinese; a machine
+without it fails the ZH build loudly at font load. Install it (open-licensed, packaged on every major
+distro), or override the family — e.g. to a house face like Microsoft YaHei — in that report's
+`study/assets/preamble-local.tex`. Note also that CJK faces lack many technical glyphs
+(sub/superscripts, arrows) — the template routes the common ones back to the Latin faces, and the
+build's missing-glyph check catches the rest.
 
 **Don't reorganise the synced tree.** This applies to the cloud-synced tree your study folders (and a
 branded house guide, if you keep one) live in — not to this repository. Such a tree is versioned by dated

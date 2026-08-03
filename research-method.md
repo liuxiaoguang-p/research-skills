@@ -103,6 +103,9 @@ Match the model to the cognitive task. Set it per sub-agent.
 | New idea synthesis — generating architectures, framings, options, alternative business models | **Fable** | Divergent generation, before convergent evaluation. |
 | Drafting report prose once the conclusions are fixed | **Sonnet** | Execution against a settled outline. |
 
+The model names are those of the harness this method grew up on; on another harness, map each row to the
+closest equivalent tier — fast-and-broad, strongest-analytical, generative.
+
 The split matters most at the seam between search and analysis: a retrieval pass that also draws
 conclusions will smuggle a weak inference into the report as though it were a finding. Keep retrieval and
 judgement in separate passes.

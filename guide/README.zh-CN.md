@@ -64,7 +64,7 @@
 
 没有它们，技能毫无用处；而它们刻意分处两地。
 
-**方法 —— 就是本仓库。** 克隆到任何位置皆可，参考位置是 `~/Coding/research-skills/`：
+**方法 —— 就是本仓库。** 克隆到任何位置皆可，本指南的示例使用 `~/Coding/research-skills/`：
 
 ```
 research-skills/
@@ -105,11 +105,11 @@ research-skills/
 | LaTeX 中的中日韩排版（若产出中文） | `luatexja-fontspec`（lualatex）或 `xeCJK`（xelatex） | `kpsewhich luatexja-fontspec.sty` |
 | 检查 PDF（页数、字体、字形） | `pymupdf` | `pymupdf --help` |
 | 正文 / 标题 / 等宽字体 | IBM Plex Sans、Serif、Mono | `fc-list "IBM Plex Serif"` |
-| 中日韩字体（若产出中文） | Microsoft YaHei（见 §6） | `fc-list "Microsoft YaHei"` |
+| 中日韩字体（若产出中文） | Noto Sans CJK SC（见 §6） | `fc-list "Noto Sans CJK SC"` |
 
 在 `research` 的收集环节，一个能读 Office 文档的 Markdown 转换器（例如 `markitdown`）会有帮助，但并非必需 —— `report-writing.md` §7 对这项需求只作了泛称。
 
-参考：在最初那台机器上，这些是 `pandoc 3.1.3`、TeX Live 的 `lualatex`，字体位于 `~/.local/share/fonts/{ibm-plex,YaHei}`（新增字体后运行 `fc-cache -f`）。
+已验证可用的版本：`pandoc 3.1.3`、TeX Live 的 `lualatex`，字体位于 `~/.local/share/fonts/`（新增字体后运行 `fc-cache -f`）。
 
 **LaTeX 引擎必须跑不止一遍。** 只跑一遍会使交叉引用与目录无法解析，在 PDF 中留下 `??`，而且进程仍然正常退出。共享构建脚本（`pipeline/build_tex.py`）自己会处理这一点 —— 反复运行直到引用收敛，然后对任何未解析之处大声报错 —— 因此只有手工编译时才会踩到这个坑。
 
@@ -227,7 +227,7 @@ research-skills/
 
 ## 6. 需要留心的坑
 
-**中日韩字体是硬性指名的。** `pipeline/report.tex` 为中文指定 Microsoft YaHei；没有它的机器在中文构建时会在加载字体处大声失败。安装 YaHei，或在该报告的 `study/assets/preamble-local.tex` 中覆盖字体族。另外注意 YaHei 缺少许多技术字形（上下标、箭头）—— 模板已把常用的那些路由回拉丁字体，其余由构建的缺字检查兜底。
+**中日韩字体是硬性指名的。** `pipeline/report.tex` 为中文指定 Noto Sans CJK SC；没有它的机器在中文构建时会在加载字体处大声失败。安装它（开放授权，各大发行版都有打包），或在该报告的 `study/assets/preamble-local.tex` 中把字体族覆盖为机构自选的字体（例如 Microsoft YaHei）。另外注意中日韩字体普遍缺少许多技术字形（上下标、箭头）—— 模板已把常用的那些路由回拉丁字体，其余由构建的缺字检查兜底。
 
 **不要重组同步目录树。** 这一条针对存放研究文件夹（以及机构样式指南，若你有）的那棵云同步目录树 —— 而不针对本仓库。那样的目录树以带日期的文件名做版本管理（`YYYY.MMDD <Title> (EN).md`），因此以"整理"为名移动或重命名文件会搅动同步，并摧毁版本历史。它不是 git 仓库，而且 `.git` 目录必须留在它之外：同步客户端并发写入其中会损坏索引与对象。
 

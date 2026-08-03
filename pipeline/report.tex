@@ -39,18 +39,21 @@
 \usepackage[nameinlink]{cleveref}
 $if(cjk)$
 \usepackage{luatexja-fontspec}
-\setmainjfont{Microsoft YaHei}
-\setsansjfont{Microsoft YaHei}
-% luatexja classes arrows and vulgar fractions as CJK and sends them to YaHei,
-% which lacks many of them — ↔ and ⅔ drop from the page silently. IBM Plex
-% carries them, so hand those ranges back to the Latin fonts. (Range 21 is
-% reserved for report-local additions in preamble-local.tex.)
+% Noto Sans CJK SC is the default CJK face — open-licensed, so a fresh machine
+% can install it. A house style that prefers another family (e.g. Microsoft
+% YaHei) overrides these two lines in study/assets/preamble-local.tex.
+\setmainjfont{Noto Sans CJK SC}
+\setsansjfont{Noto Sans CJK SC}
+% luatexja classes arrows and vulgar fractions as CJK and sends them to the
+% CJK face, which may lack many of them — ↔ and ⅔ drop from the page silently.
+% IBM Plex carries them, so hand those ranges back to the Latin fonts.
+% (Range 21 is reserved for report-local additions in preamble-local.tex.)
 \ltjdefcharrange{20}{"2150-"215F,"2190-"21FF}
 \ltjsetparameter{jacharrange={-20}}
 $endif$
 
-% ---- glyphs IBM Plex / YaHei lack -----------------------------------------
-% sub/superscript digits and a few symbols are absent from both faces and would
+% ---- glyphs IBM Plex / the CJK face lack ----------------------------------
+% sub/superscript digits and a few symbols are absent from these faces and would
 % otherwise render as tofu; map them onto real TeX sub/superscripts.
 \newunicodechar{₀}{\textsubscript{0}}\newunicodechar{₁}{\textsubscript{1}}
 \newunicodechar{₂}{\textsubscript{2}}\newunicodechar{₃}{\textsubscript{3}}

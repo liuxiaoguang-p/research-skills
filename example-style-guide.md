@@ -3,8 +3,8 @@
 The visual form of a report built with the shipped pipeline: palette, type, page geometry, components,
 authoring conventions, build and QA. This file is the **default binding** for the `{{STYLE_GUIDE}}` hole
 in `report-writing.md` — the install points the `report` skill here unless you name a house guide of your
-own (§8). It is deliberately unbranded: no organisation identity, an open Latin family, a generic
-palette. (The one non-open dependency is the CJK face — see §3.)
+own (§8). It is deliberately unbranded: no organisation identity, open-licensed fonts throughout, a
+generic palette.
 
 This guide documents what `pipeline/report.tex` implements — the two are one design, and the template is
 the authority when they disagree. It governs **form** only; its companions govern the rest:
@@ -41,12 +41,11 @@ Literal hex, defined once in `pipeline/report.tex`:
 - **Headings, tables, footer →** IBM Plex **Sans**
 - **Body →** IBM Plex **Serif** — serif for long-form print readability
 - **Code, file names, identifiers →** IBM Plex **Mono** (scaled 0.86)
-- **CJK →** Microsoft YaHei, loaded via `luatexja-fontspec` for the ZH build only. This is the one
-  family here that is not open-licensed — it is hard-named in `pipeline/report.tex` and commonly
-  present; a machine without it fails the ZH build loudly, and can substitute an open CJK family
-  (e.g. Noto Sans CJK SC) via `preamble-local.tex`.
+- **CJK →** Noto Sans CJK SC, loaded via `luatexja-fontspec` for the ZH build only. It is hard-named
+  in `pipeline/report.tex`; a machine without it fails the ZH build loudly at font load. A house style
+  that prefers another CJK family (e.g. Microsoft YaHei) substitutes it via `preamble-local.tex`.
 
-All are installed locally — IBM Plex is an open family; the font *names* live in this guide and in
+All are open-licensed and installed locally; the font *names* live in this guide and in
 `pipeline/report.tex`, which `install.md`'s per-skill requirements table defers to.
 
 **Print type scale**, as `report.tex` sets it:
@@ -132,8 +131,8 @@ undefined citations and missing glyphs. It is never copied into a report folder;
 extra preamble puts it in `study/assets/preamble-local.tex`, which the template inputs last (luatexja
 character-range 21 is reserved for it).
 
-QA the produced PDF with `pymupdf`: page count, fonts (`page.get_fonts()` — the Plex faces, plus YaHei
-in ZH), figures present, CJK glyph count for Chinese output. Record the baseline in the study's handoff
+QA the produced PDF with `pymupdf`: page count, fonts (`page.get_fonts()` — the Plex faces, plus the
+CJK face in ZH), figures present, CJK glyph count for Chinese output. Record the baseline in the study's handoff
 notes (`report-writing.md` §7).
 
 ## 8. Rebranding
