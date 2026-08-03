@@ -3,7 +3,7 @@
 A method for running technical research studies and writing them up, plus three agent skills that drive it
 in [Claude Code](https://code.claude.com) or [OpenAI Codex](https://developers.openai.com/codex).
 
-The method is the substance; the skills are ~30-line pointers into it.
+The method is the substance; the skills are ~40-line pointers into it.
 
 | | |
 |---|---|
@@ -12,6 +12,8 @@ The method is the substance; the skills are ~30-line pointers into it.
 | **[`disclosure-writing.md`](disclosure-writing.md)** | Filing an invention a study surfaced: the patent disclosure (技术交底书) form section by section, the English source and Chinese mirror, production as `.docx`, self-review. |
 | **[`example-style-guide.md`](example-style-guide.md)** | The unbranded print style the shipped pipeline implements — palette, type scale, page geometry, authoring conventions. The default `{{STYLE_GUIDE}}` binding; swap in your own to rebrand. |
 | **[`skills/`](skills/)** | The `research`, `report` and `disclosure` skills — one set per harness, as templates. Manual-invocation-only by default. |
+| **[`pipeline/`](pipeline/)** | The shared report build: pandoc → lualatex, symbolic cross-references, live citations, fail-loud checks. Run in place, never copied into a report. |
+| **[`smoke/`](smoke/)** | Minimal examples the install's toolchain test builds and inspects. |
 | **[`guide/`](guide/)** | Setup guide: install, the rationale, how to drive them, what to expect. English + Chinese. |
 
 ## Install
@@ -32,7 +34,7 @@ binaries are on PATH.
 Then start a fresh session: `/research`, `/report` and `/disclosure` in Claude Code, `$research`,
 `$report` and `$disclosure` in Codex (`/skills` lists them).
 
-Both are installed **manual-invocation-only** — the agent won't start a study off its own reading of a
+All three are installed **manual-invocation-only** — the agent won't start a study off its own reading of a
 prompt. See §2 of the guide for how that's enforced on each harness, and how to turn it off.
 
 ## The style guide

@@ -8,6 +8,9 @@
 
 **Abbreviations and key terms:** PDF — Portable Document Format; PNG — Portable Network Graphics.
 
+*(An abridged form: only the sections needed to exercise the build are present — a real disclosure
+carries every section of `disclosure-writing.md` Part II.)*
+
 ---
 
 ## 1 Background and prior art

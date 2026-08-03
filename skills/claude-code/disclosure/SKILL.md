@@ -27,7 +27,7 @@ Then:
 2. **Draft the English source** per Part II — the form's own numbering written literally, prior art
    described so the agent needs no originals, the solution as mechanism not effects, at least one figure
    referenced from the text, effects argued feature by feature. Ask me about any trade-secret carve-outs
-   (§3) before finalising §2.2.
+   (§3) before finalising form 2.2.
 3. **The Chinese mirror** per §10 — the form's own Chinese headings, one term mapping used mechanically
    across the pair, verified by reading it against the English section by section.
 4. **§11 — build the `.docx` pair** with pandoc from the idea-folder root, figures embedded as

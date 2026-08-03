@@ -1,7 +1,7 @@
 ---
 title: Smoke test — report build
 subtitle: A one-page report that exists to prove the toolchain, not to inform anyone
-date: Rev 1
+date: Rev 1 · 2026-08-03
 ---
 
 # Part I — Toolchain checks
@@ -23,7 +23,7 @@ where $N_0$ is the initial count (dimensionless) and $\lambda$ the decay constan
 (s⁻¹). The curve in [@fig:decay] is computed from this equation by `make-figure.py`,
 which sits beside this file.
 
-![Exponential decay computed from [@eq:decay] by `make-figure.py` — placed to prove figure embedding.](figure.pdf){#fig:decay}
+![Exponential decay computed from [@eq:decay] by `make-figure.py` — placed to prove figure embedding.](figure.svg){#fig:decay}
 
 ## Inspection {#sec:inspection}
 

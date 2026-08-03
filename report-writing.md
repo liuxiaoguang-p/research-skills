@@ -10,8 +10,8 @@ calculations. Visual form — type scale, page geometry, cover, the document tem
 `{{STYLE_GUIDE}}`.
 
 **`{{STYLE_GUIDE}}` is a placeholder, deliberately left unbound.** This document is style-agnostic: the
-skill or command that invoked it names the print style guide to use, and that is what `{{STYLE_GUIDE}}` means
-it appears below. If nothing bound it, ask which style guide governs before producing any PDF.
+skill that invoked it names the print style guide to use, and that is what `{{STYLE_GUIDE}}` means
+wherever it appears below. If nothing bound it, ask which style guide governs before producing any PDF.
 
 These are general rules. They are written to outlast any particular document.
 
@@ -136,7 +136,8 @@ figure rather than describing it. A reader weighing the claim should see what th
 - **Extract from the captured primary in `study/sources/`**, not from a web thumbnail: render the page and
   crop (`pymupdf` does both), at a scale that satisfies the pixel rule above. Keep the extraction script in
   `study/assets/` with the source file, page number and crop box recorded, so the figure re-runs like any
-  other.
+  other. **Name the extracted file `repro-*.png`** — the shared build recognises the prefix and places
+  such figures at 75 % of the text width.
 - **Reproduce exactly, or recompute — never redraw.** A figure traced or re-plotted by eye from a source
   is neither the source's evidence nor yours. Either place the extracted image unaltered (cropping and
   annotation overlays are fine when disclosed), or recompute the curve from the paper's published numbers
@@ -185,7 +186,7 @@ unresolved reference must fail loudly — a build that emits `??` and exits zero
 stops, so check the output for unresolved references before delivery (§8).
 
 **Citations are live links in the produced PDF.** In the markdown, the `[n]` markers and the reference
-list stay literal text — append-only numbering (§9) is what keeps them stable enough to hand-write. In
+list stay literal text — append-only numbering (above) is what keeps them stable enough to hand-write. In
 the *build*, they become real citations: the LaTeX pass converts each marker to `\cite` against a
 `thebibliography` generated from the reference list, so with `hyperref` loaded every `[n]` in the PDF
 jumps to its entry, and the printed entry numbers are computed from list order rather than trusted from
@@ -233,7 +234,7 @@ distinct is the whole point:
   Edit the markdown and rebuild. Keep the `.tex` beside the PDF so the typesetting can be inspected, and so
   a publisher or co-author who wants LaTeX has it.
 - **The PDF is compiled from the LaTeX source**, with a Unicode engine (`lualatex` or `xelatex`), run
-  **twice** so the table of contents, cross-references, citations and any `\pageref` settle. A single pass
+  **repeatedly until the references settle** — twice is the usual answer, not always enough. A single pass
   leaves unresolved references as `??` and will happily overwrite a good PDF with a broken one. After the
   second pass, check the log for `LaTeX Warning: Citation` and `undefined references` — an undefined
   citation renders as `[?]` and, like `??`, must fail the build rather than ship (§5).
@@ -259,7 +260,7 @@ for having them present, and for checking rather than assuming:
 | Need | Tool |
 |---|---|
 | Markdown → LaTeX | `pandoc`, with a template carrying the house style |
-| LaTeX → PDF | `lualatex` (or `xelatex`), run twice; `latexmk` if you prefer it to manage the passes |
+| LaTeX → PDF | `lualatex` (or `xelatex`), run until the `.aux` settles; `latexmk` if you prefer it to manage the passes |
 | CJK in LaTeX | `luatexja-fontspec` with `lualatex`, or `xeCJK` with `xelatex` |
 | Inspecting the produced PDF — page count, fonts, figures, glyph coverage | `pymupdf` |
 | Figures | whatever generates them, emitting **PDF** for the build and **SVG** as the editable master (§4) |
@@ -278,8 +279,10 @@ formula like Si₃N₄ becomes tofu without a mapping.
 
 Record the resulting baseline in the study's handoff notes so later drift is detectable.
 
-Use the matching document skill for `pptx` / `docx` / `xlsx` deliverables rather than hand-rolling the file,
-and the applicable design system or house style for anything branded. Convert source material rather than
+Use the matching document skill for `pptx` / `docx` / `xlsx` deliverables rather than hand-rolling the file
+— except where a companion document specifies its own build (a disclosure's `.docx` is built with pandoc,
+`disclosure-writing.md` §11, so its markdown stays the source of truth) — and the applicable design system
+or house style for anything branded. Convert source material rather than
 guessing at it: markdown converters for text, page-level extraction for layout-heavy PDFs, and read scanned
 or vector-outlined pages as images.
 

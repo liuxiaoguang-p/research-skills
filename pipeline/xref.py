@@ -76,9 +76,10 @@ def build_map(md):
 
 def resolve_for_latex(md):
     """Rewrite refs to \\cref and leave numbering to LaTeX. Used by build_tex.py."""
-    build_map(md)  # validates that every label is unique/parseable
-
-    missing = sorted({m.group(1) for m in REF_RE.finditer(md)} - set(build_map(md)))
+    # every label must parse; note a duplicate label silently overwrites the
+    # earlier one here — LaTeX itself warns on the multiply-defined \label
+    numbers = build_map(md)
+    missing = sorted({m.group(1) for m in REF_RE.finditer(md)} - set(numbers))
     if missing:
         raise SystemExit(f"xref: undefined cross-reference(s): {missing}")
 

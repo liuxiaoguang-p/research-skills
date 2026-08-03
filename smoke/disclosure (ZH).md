@@ -8,6 +8,8 @@
 
 **缩略语和关键术语定义：** PDF — 便携式文档格式（Portable Document Format）；PNG — 便携式网络图形（Portable Network Graphics）。
 
+*（节选表式：仅保留验证构建所需的章节 —— 真实交底书应包含 `disclosure-writing.md` 第二部分的全部章节。）*
+
 ---
 
 ## 1 相关技术背景与现有技术

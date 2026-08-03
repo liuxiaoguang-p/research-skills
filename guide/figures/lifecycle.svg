@@ -2,7 +2,7 @@
   <rect width="900" height="470" fill="#ffffff"/>
 
   <text x="30" y="34" font-size="17" font-weight="600" fill="#294356">The loop, and the gate in the middle</text>
-  <text x="30" y="54" font-size="11.5" fill="#5b6b7a">Two commands, one gate described from both sides. Re-entrant by design &#8212; going back is normal, not a restart.</text>
+  <text x="30" y="54" font-size="11.5" fill="#5b6b7a">The two skills either side of the gate &#8212; one gate, described from both sides. Re-entrant by design &#8212; going back is normal, not a restart.</text>
 
   <!-- ===== /research column ===== -->
   <rect x="30" y="80" width="290" height="300" rx="6" fill="#f6f8fa" stroke="#3A5C78" stroke-width="1.5"/>
@@ -30,7 +30,7 @@
 
     <rect x="48" y="318" width="254" height="40" rx="4" fill="#ffffff" stroke="#cfd6df"/>
     <text x="60" y="334" font-weight="600" fill="#294356">&#167;9 Carry the quantity through</text>
-    <text x="60" y="350" font-size="9.5" fill="#5b6b7a">threshold + script in assets/</text>
+    <text x="60" y="350" font-size="9.5" fill="#5b6b7a">threshold + script in study/assets/</text>
   </g>
 
   <!-- ===== gate ===== -->
@@ -52,10 +52,10 @@
     <text x="366" y="197" fill="#5b6b7a">(or a line saying it was dropped)</text>
     <text x="366" y="220">every finding labelled, with a</text>
     <text x="366" y="233" fill="#5b6b7a">citation that resolves</text>
-    <text x="366" y="256">primary material in sources/,</text>
+    <text x="366" y="256">primary material in study/sources/,</text>
     <text x="366" y="269" fill="#5b6b7a">not merely linked</text>
-    <text x="366" y="292">every deciding quantity has a</text>
-    <text x="366" y="305" fill="#5b6b7a">script that still runs</text>
+    <text x="366" y="292">every deciding quantity scripted,</text>
+    <text x="366" y="305" fill="#5b6b7a">open questions written down</text>
   </g>
   <line x1="352" y1="320" x2="548" y2="320" stroke="#d8dde2"/>
   <text x="352" y="338" font-size="9.5" fill="#5b6b7a">A failed check is not a stop sign &#8212;</text>
@@ -98,7 +98,7 @@
   <path d="M 725 380 L 725 412 L 175 412 L 175 384" stroke="#C79A6A" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#ah3)"/>
   <text x="450" y="405" font-size="10.5" font-style="italic" fill="#C79A6A" text-anchor="middle">drafting exposed a hole &#8212; re-enter /research, then come back</text>
 
-  <text x="30" y="446" font-size="10" fill="#8a97a3">Neither command drafts on the other's turn: /research finishes by naming which gate items now hold; /report refuses to invent an evidence base.</text>
+  <text x="30" y="446" font-size="10" fill="#8a97a3">Neither skill drafts on the other's turn: /research finishes by naming which gate items now hold; /report refuses to invent an evidence base.</text>
 
   <defs>
     <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">

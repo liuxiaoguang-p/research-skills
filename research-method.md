@@ -45,7 +45,7 @@ notes files buries the thing anyone actually came for.
     CLAUDE.md                      conventions specific to this study, where they differ from these
     notes-<sub-question>.md        one file per sub-question from §1, evidence with its labels
     sources/                       captured primary material — PDFs, saved pages, extracted text
-    assets/                        figure and calculation scripts, the document template, the build
+    assets/                        figure and calculation scripts; preamble-local.tex if needed
     <inventory>.csv                patent lists, part comparisons, vendor matrices — tabular, not prose
 ```
 

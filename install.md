@@ -40,10 +40,10 @@ people who maintain or edit the method itself:
 
 In standalone mode, copy into **each** installed skill folder, alongside its template files:
 `research-method.md`, `report-writing.md` and `disclosure-writing.md` — all three into all
-three skills, because they cross-reference each other and are small — plus `pipeline/` and
-`example-style-guide.md` into the `report` skill only (the example travels even when the user
-binds their own guide; a user-named house guide stays at its external path). Never copy
-`smoke/` or `guide/`; they serve the install, not the skills.
+three skills, because they cross-reference each other and are small — plus `pipeline/`
+(excluding any `__pycache__/`) and `example-style-guide.md` into the `report` skill only (the
+example travels even when the user binds their own guide; a user-named house guide stays at
+its external path). Never copy `smoke/` or `guide/`; they serve the install, not the skills.
 
 ## The two values you need
 
@@ -54,8 +54,9 @@ binds their own guide; a user-named house guide stays at its external path). Nev
    **own** absolute directory (e.g. `/home/<user>/.claude/skills/report/`) — the copies made
    above are what the path resolves to, so each skill names itself.
 2. **Style guide** — the absolute path of the print style guide `.md`. **Default:
-   `example-style-guide.md` in the method folder** — the unbranded style the shipped pipeline
-   implements, so a user with no house guide gets working PDFs with no further questions. Ask
+   `example-style-guide.md` in the method folder** (standalone: the copy in the `report`
+   skill's own folder, made above) — the unbranded style the shipped pipeline implements, so
+   a user with no house guide gets working PDFs with no further questions. Ask
    whether the user has a branded house guide of their own; if so use its absolute path
    instead (it lives outside this repo — the branded layer always does) and verify the file
    exists. Only the `report` skill uses it — `research` and `disclosure` need the method
@@ -101,7 +102,7 @@ Non-`.md` files are copied verbatim.
 ## Invariants you MUST preserve
 
 - **The skills never auto-fire; invocation is explicit only.** This is a settled decision
-  (see `HANDOFF.md`), implemented *differently per harness*: Claude Code uses
+  (see §2 of `guide/README.md`), implemented *differently per harness*: Claude Code uses
   `disable-model-invocation: true` in the SKILL.md frontmatter; Codex ignores that key and
   uses `policy.allow_implicit_invocation: false` in the skill's `agents/openai.yaml`. Keep
   both mechanisms exactly as shipped — do not "simplify" one into the other, and do not drop
@@ -128,7 +129,8 @@ Non-`.md` files are copied verbatim.
 3. For Codex installs: `agents/openai.yaml` is present in each installed skill and still says
    `allow_implicit_invocation: false`.
 4. **Smoke-test each toolchain by building the shipped minimal examples** (warn per skill,
-   don't fail the install). Copy `smoke/` from the method folder to a temporary directory —
+   don't fail the install). Copy `smoke/` from this repository's clone (in standalone mode
+   the installed method folders deliberately don't carry it) to a temporary directory —
    never build inside the repo — and there:
    - **report:** `python3 <method folder>/pipeline/build_tex.py "report (EN).md" en`, and the
      same for `(ZH).md` with `zh` — where `<method folder>` is the one the installed skill

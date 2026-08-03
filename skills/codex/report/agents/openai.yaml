@@ -2,6 +2,6 @@
 # opt-out lives here instead. With this set, Codex will not fire the skill off its own
 # reading of a prompt; $report still works.
 #
-# Why: a study commits real effort and creates folders, so it starts when a person says so.
+# Why: a report build overwrites dated deliverables in a study folder, so it starts when a person says so.
 policy:
   allow_implicit_invocation: false

@@ -1,6 +1,8 @@
 % Long-form report — LaTeX template (lualatex).
-% Mirrors the house print CSS: A4, 1.3in top / 1in sides, IBM Plex Serif body,
-% Sans headings, slate rule under sections, copper accents, "n / total" footer.
+% This is the implementation of the style documented in example-style-guide.md
+% (the default {{STYLE_GUIDE}} binding): A4, 1.3in top / 1in sides, IBM Plex
+% Serif body, Sans headings, slate rule under sections, copper cover accent,
+% "n / total" footer. The template is the authority when the two disagree.
 %
 % This is the canonical copy, shared by every report folder — do not copy it
 % into a report. Report-specific preamble goes in that report's
@@ -72,14 +74,14 @@ $endif$
 % than importing a second font to supply them. Nothing to map here; keep it that
 % way, and let the missing-character check in build_tex.py catch a regression.
 
-% ---- brand tokens (identical hex to the stylesheet) ----------------------
-\definecolor{slate}{HTML}{3A5C78}    % --blue-600
-\definecolor{ink}{HTML}{294356}      % --blue-800
-\definecolor{copper}{HTML}{C79A6A}   % --copper-500
-\definecolor{muted}{HTML}{5B6B7A}    % --neutral-600
-\definecolor{rule}{HTML}{CFD6DF}     % --neutral-300
-\definecolor{fill}{HTML}{E9EEF3}     % --neutral-150
-\definecolor{body}{HTML}{1C2733}
+% ---- palette (literal hex; documented in example-style-guide.md §2) ------
+\definecolor{slate}{HTML}{3A5C78}    % primary — section rules, cover top rule
+\definecolor{ink}{HTML}{294356}      % heading ink, caption labels
+\definecolor{copper}{HTML}{C79A6A}   % accent — cover bottom rule
+\definecolor{muted}{HTML}{5B6B7A}    % subtitles, minor labels, captions, footer
+\definecolor{rule}{HTML}{CFD6DF}     % table rules
+\definecolor{fill}{HTML}{E9EEF3}     % unused by the template — reserved for preamble-local.tex
+\definecolor{body}{HTML}{1C2733}     % body text
 
 \setmainfont{IBM Plex Serif}[Ligatures=TeX]
 \setsansfont{IBM Plex Sans}[Ligatures=TeX]
@@ -87,21 +89,22 @@ $endif$
 \color{body}
 
 % ---- headings ------------------------------------------------------------
+% headings should never hyphenate
+\newcommand{\nohyph}{\hyphenpenalty=10000\exhyphenpenalty=10000\sloppy}
+
 % pandoc's --top-level-division=part maps  h1->\part  h2->\chapter  h3->\section.
 % \chapter is restyled as an inline section (no forced page break) so the visual
-% hierarchy matches the CSS: h1 part divider, h2 slate-ruled section, h3 slate.
+% hierarchy matches example-style-guide.md §3: h1 part divider, h2 slate-ruled
+% section, h3 slate.
 \titleclass{\chapter}{straight}
 % \part in the report class puts its title alone on a dedicated page. That is not
-% what the CSS does -- there the divider heads a page and the text follows on it --
-% so demote \part to an ordinary in-flow heading. build_tex.py supplies the page
-% break before it.
+% the specified form -- a divider heads a page and the text follows on it
+% (example-style-guide.md §4) -- so demote \part to an ordinary in-flow heading.
+% build_tex.py supplies the page break before it.
 \titleclass{\part}{straight}
 
 \titleformat{\part}[display]{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright\nohyph}{}{0pt}{}
 \titlespacing*{\part}{0pt}{0pt}{14pt}
-
-% headings should never hyphenate
-\newcommand{\nohyph}{\hyphenpenalty=10000\exhyphenpenalty=10000\sloppy}
 
 \titleformat{\chapter}{\sffamily\bfseries\fontsize{14}{17}\selectfont\color{ink}\raggedright\nohyph}{\thechapter.}{6pt}{}[{\vspace{2pt}\color{slate}\titlerule[2pt]}]
 \titlespacing*{\chapter}{0pt}{18pt}{7pt}

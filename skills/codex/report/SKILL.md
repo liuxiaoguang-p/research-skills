@@ -39,3 +39,5 @@ Then:
    substantive errors, not wording problems.
 6. **§9 — if this is a revision**, keep the original filename date, increment `Rev n` on the cover, append
    references rather than renumbering, and update the folder's handoff notes.
+7. **§10 — cautions**: flag genuinely close freedom-to-operate, compliance or investment calls for the
+   qualified professional rather than answering them from recall, and date every fact that can go stale.

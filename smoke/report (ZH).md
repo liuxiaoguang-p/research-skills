@@ -1,7 +1,7 @@
 ---
 title: 冒烟测试 — 报告构建
 subtitle: 一页纸的报告，仅用于验证工具链，不承载任何结论
-date: Rev 1
+date: Rev 1 · 2026-08-03
 ---
 
 # 第一部分 — 工具链检查
@@ -22,7 +22,7 @@ N(t) = N_0\, e^{-\lambda t}
 其中 $N_0$ 为初始计数（无量纲），$\lambda$ 为衰减常数（s⁻¹）。[@fig:decay] 中的
 曲线由旁边的 `make-figure.py` 依 [@eq:decay] 计算生成。
 
-![由 `make-figure.py` 依 [@eq:decay] 计算生成的指数衰减曲线 — 用于验证附图置入。](figure.pdf){#fig:decay}
+![由 `make-figure.py` 依 [@eq:decay] 计算生成的指数衰减曲线 — 用于验证附图置入。](figure.svg){#fig:decay}
 
 ## 检查 {#sec:inspection}
 

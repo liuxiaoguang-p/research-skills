@@ -23,15 +23,17 @@ a report. A report that needs extra preamble (font ranges, glyph handling) puts
 it in its own study/assets/preamble-local.tex, which the shared template inputs
 at the end of the preamble when it exists.
 
-Usage:  python3 <method-folder>/pipeline/build_tex.py "…(EN).md" en
+Usage:  python3 <method folder>/pipeline/build_tex.py "…(EN).md" en
         run from the report folder; the .md path is resolved against the
         current directory and the outputs land beside it.
 """
 
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xref
@@ -39,7 +41,9 @@ import xref
 HERE = os.path.dirname(os.path.abspath(__file__))    # the shared pipeline dir
 
 
-def preprocess(md, lang):
+def preprocess(md):
+    # EN and ZH need no separate handling here: the headings are matched
+    # bilingually (Table of contents|目录, Appendix|附录) throughout.
     md = xref.resolve_for_latex(md)
 
     # figures: the SVGs are the editable masters; LaTeX takes the PDF beside them
@@ -60,8 +64,9 @@ def preprocess(md, lang):
         has_label = bool(re.search(r"\{#(?:sec|app):", rest))
 
         if hashes == "#":
-            # {.newpage} is a dead weasyprint-era attribute; parts break the
-            # page anyway, and left in place it makes the part numbered
+            # {.newpage} is a legacy attribute from an earlier build; parts
+            # break the page anyway (the \clearpage below), and left in place
+            # it makes the part numbered
             rest = re.sub(r"\s*\{\.newpage\}\s*$", "", rest)
             if re.match(r"\s*(Appendix|附录)", rest):
                 # \appendix switches numbering to A, B, …; the appendix heading
@@ -97,7 +102,7 @@ BIB_HEAD_RE = re.compile(
     r"\{\s*(?:References|参考文献)(?:\s+(?:References|参考文献))?\s*\}")
 
 
-def make_citations(tex, lang):
+def make_citations(tex):
     """[n] markers -> \\cite{refn}; the hand-written reference list -> thebibliography.
 
     Per report-writing.md §5: markers and entries stay literal text in the markdown
@@ -188,9 +193,9 @@ def main():
     root = os.path.dirname(md_path)                  # the report folder
     name = os.path.basename(md_path)[:-3]
     src = open(md_path, encoding="utf-8").read()
-    processed = preprocess(src, lang)
+    processed = preprocess(src)
 
-    tmp = "/tmp/report-tex-src.md"
+    tmp = os.path.join(tempfile.mkdtemp(prefix="report-tex-"), "src.md")
     open(tmp, "w", encoding="utf-8").write(processed)
 
     tex = os.path.join(root, name + ".tex")
@@ -209,10 +214,8 @@ def main():
         cmd += ["-V", "preamble-local=study/assets/preamble-local.tex"]
     subprocess.run(cmd, check=True)
 
-    # part titles stay in the TOC; the template's titletoc \titlecontents{part}
-    # formats them (the class's own \l@part clashes with the titlesec demotion)
     t = open(tex, encoding="utf-8").read()
-    t = make_citations(t, lang)
+    t = make_citations(t)
     # reproduced extracts (repro-*.png) sit at 75 % of the text width; the
     # authored vector-PDF figures keep their pre-set size via the Gin cap
     t = re.sub(r"\\includegraphics\{([^}]*repro-[^}]*\.png)\}",
@@ -232,7 +235,7 @@ def main():
                             tex], cwd=root, capture_output=True, text=True)
         if r.returncode != 0:
             tail = [l for l in r.stdout.split("\n") if l.startswith("!")][:6]
-            print("LATEX FAILED:\n" + "\n".join(tail) or r.stdout[-1500:])
+            print("LATEX FAILED:\n" + ("\n".join(tail) or r.stdout[-1500:]))
             sys.exit(1)
         current = open(aux, encoding="utf-8", errors="replace").read()
         if i and current == previous:
@@ -269,6 +272,7 @@ def main():
         f = os.path.join(root, name + ext)
         if os.path.exists(f):
             os.remove(f)
+    shutil.rmtree(os.path.dirname(tmp), ignore_errors=True)
     print("wrote", name + ".pdf")
 
 

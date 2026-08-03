@@ -114,12 +114,12 @@ technical name for the solution, not a slogan for its benefit.
 - **1.1 Background** introduces the technical field and whatever context the agent needs to understand the
   invention — no more.
 - **One subsection per piece of prior art** (1.2, 1.3, …), and only prior art **whose drawbacks the
-  invention actually solves** — this section is the set-up for §2.1, not a literature review.
+  invention actually solves** — this section is the set-up for form 2.1, not a literature review.
 - Each prior-art *technical solution* is described **fully enough that the agent need not read the
   original** — with figures where the original turns on one, reproduced per `report-writing.md` §4. Cite
   the source — patent number, paper, book — with the relevant locus, and list it in the attachment (§9).
 - Each *drawbacks* subsection states the specific technical shortcomings — these become, one for one, the
-  problems of §2.1.
+  problems of form 2.1.
 
 Evidence codes (`research-method.md` §7) stay in the study notes: the disclosure is an outward-facing form
 and carries citations, not codes. The discipline behind them still applies — a prior-art characterisation
@@ -207,8 +207,9 @@ work in — they comment, edit and return the file.
 
 ### 12. Self-review before hand-over
 
-- [ ] the agent-readability test: could a technically literate non-specialist implement the solution from
-      §2.2 alone, without inventive effort and without reading anything in `study/sources/`?
+- [ ] the sufficiency test (§2): could a person skilled in the art implement the solution from
+      form 2.2 alone, without inventive effort and without reading anything in `study/sources/`?
+      And could the patent agent — not a domain expert — follow it unaided (§1)?
 - [ ] the solution is stated as mechanism and structure, not as functions and effects (§2);
 - [ ] one name per thing, throughout, in both languages (§1, §10);
 - [ ] every abbreviation expanded in the definitions list — full English, plus Chinese in the ZH version;

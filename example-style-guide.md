@@ -3,7 +3,8 @@
 The visual form of a report built with the shipped pipeline: palette, type, page geometry, components,
 authoring conventions, build and QA. This file is the **default binding** for the `{{STYLE_GUIDE}}` hole
 in `report-writing.md` — the install points the `report` skill here unless you name a house guide of your
-own (§8). It is deliberately unbranded: no organisation name, open fonts, a generic palette.
+own (§8). It is deliberately unbranded: no organisation identity, an open Latin family, a generic
+palette. (The one non-open dependency is the CJK face — see §3.)
 
 This guide documents what `pipeline/report.tex` implements — the two are one design, and the template is
 the authority when they disagree. It governs **form** only; its companions govern the rest:
@@ -15,7 +16,7 @@ the authority when they disagree. It governs **form** only; its companions gover
 
 - **Medium:** printed / PDF, A4, long-form (10–40 pp), footnoted and cited, often bilingual EN + ZH.
 - **Use for:** technical dossiers, market and competitive analyses, research reports — anything produced
-  by `/report`.
+  by the `report` skill.
 - **Toolchain:** Markdown → `pandoc` → LaTeX → `lualatex`, via `pipeline/build_tex.py` (§7). One route,
   no HTML path.
 
@@ -25,13 +26,13 @@ Literal hex, defined once in `pipeline/report.tex`:
 
 | Role | Name | Hex |
 |---|---|---|
-| Primary — section rules, subsection headings, links, cover top rule | slate | `#3A5C78` |
-| Heading ink — part/section text, bold, cover title | ink | `#294356` |
+| Primary — section rules, subsection headings, cover top rule | slate | `#3A5C78` |
+| Heading ink — part/section text, caption labels, cover title | ink | `#294356` |
 | Accent — cover bottom rule | copper | `#C79A6A` |
 | Body text | body | `#1C2733` |
 | Muted — subtitles, minor labels, captions, footer | muted | `#5B6B7A` |
 | Table rules | rule | `#CFD6DF` |
-| Fills | fill | `#E9EEF3` |
+| Fill — defined but currently unused; reserved for `preamble-local.tex` | fill | `#E9EEF3` |
 
 ## 3. Typography
 
@@ -40,9 +41,13 @@ Literal hex, defined once in `pipeline/report.tex`:
 - **Headings, tables, footer →** IBM Plex **Sans**
 - **Body →** IBM Plex **Serif** — serif for long-form print readability
 - **Code, file names, identifiers →** IBM Plex **Mono** (scaled 0.86)
-- **CJK →** Microsoft YaHei, loaded via `luatexja-fontspec` for the ZH build only
+- **CJK →** Microsoft YaHei, loaded via `luatexja-fontspec` for the ZH build only. This is the one
+  family here that is not open-licensed — it is hard-named in `pipeline/report.tex` and commonly
+  present; a machine without it fails the ZH build loudly, and can substitute an open CJK family
+  (e.g. Noto Sans CJK SC) via `preamble-local.tex`.
 
-All are installed locally (IBM Plex is an open family; see the toolchain table in `install.md`).
+All are installed locally — IBM Plex is an open family; the font *names* live in this guide and in
+`pipeline/report.tex`, which `install.md`'s per-skill requirements table defers to.
 
 **Print type scale**, as `report.tex` sets it:
 
@@ -138,7 +143,9 @@ This style is the default, not a requirement. To carry your own house form:
 - **Write your own style guide** — this file's structure is a reasonable skeleton — and keep it wherever
   your branded material lives, outside this repository.
 - **Implement it** either as `study/assets/preamble-local.tex` overrides for a one-off report, or as a
-  forked copy of `pipeline/report.tex` kept with your branded assets for a house-wide layer.
+  forked copy of `pipeline/report.tex` kept with your branded assets as a house-wide layer — never
+  inside a report folder; the no-copies rule of `report-writing.md` §7 exists so report builds can't
+  drift apart.
 - **Bind it at install:** name your guide when `install.md` asks, and the `report` skill will read yours
   instead of this file. The method documents never name a style — that is the point of the
   `{{STYLE_GUIDE}}` hole.

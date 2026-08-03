@@ -21,7 +21,7 @@ Then work it in order:
 1. **§1 — frame it.** State the decision, who makes it, and split it into sub-questions. **Show me the split
    and get my agreement before gathering anything** — it determines the whole shape of the study.
 2. **§2 — the study folder.** Locate the existing one, or propose where a new one goes and what it's called
-   before creating it. This tree is cloud-synced; don't create folders unilaterally. **Layout: only
+   before creating it. The tree may be cloud-synced or otherwise version-managed; don't create folders unilaterally. **Layout: only
    `README.md`, `HANDOFF.md` and the deliverables sit at the idea-folder root — notes, `sources/`,
    `assets/` and inventories all go under `study/`.**
 3. **§3–§6 — gather.** Ground on what's already on disk before searching. Work the sub-questions in parallel

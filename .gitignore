@@ -1,2 +1,6 @@
-# Local working state, not part of the shipped standard
+# Local working state, not part of the shipped method
 /HANDOFF.md
+
+# Build artefacts
+__pycache__/
+*.pyc

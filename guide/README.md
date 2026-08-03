@@ -10,7 +10,7 @@ Codex — both are covered, with a ready-made skill for each tool.*
 
 ## 1. What you're installing
 
-Three skills. None contains the method — each is a ~30-line pointer that loads a long spec document and
+Three skills. None contains the method — each is a ~40-line pointer that loads a long spec document and
 then walks you through it in order. You invoke them by name: `/research`, `/report` and `/disclosure` in
 Claude Code, `$research`, `$report` and `$disclosure` in Codex.
 
@@ -45,7 +45,7 @@ guide, which is kept separate and swapped in at install.
 
 Six decisions worth understanding before you change anything, because each one is load-bearing.
 
-**The skill is a pointer, not the method.** ~30 lines in the skill, ~850 in the method documents. The
+**The skill is a pointer, not the method.** ~40 lines in the skill, ~850 in the method documents. The
 method is a git repository; the skills are machine-local config. Keeping the method out of the skill
 means you edit the method in one place, in a normal document you can read and diff, with real history behind
 it, and every machine picks the change up on the next `git pull` — without anyone touching harness config. It
@@ -67,7 +67,8 @@ means carrying the whole thing in context to do any one part. You load the part 
 whichever skill you invoke, the gate gets checked, and neither skill has to trust that the other one ran.
 
 **The study folder is the interface — and it's re-entrant.** The skills don't hand state to each other
-through the conversation. They hand it through files: `notes-<sub-question>.md`, `sources/`, `assets/`. So a
+through the conversation. They hand it through files: `study/notes-<sub-question>.md`, `study/sources/`,
+`study/assets/`. So a
 study survives a closed terminal, a different machine, a different agent, or a six-month gap. And going
 *backwards* — drafting exposes a hole, so you re-enter `/research` — is normal, not a restart. It is not a
 state machine.
@@ -78,7 +79,7 @@ decided explicitly: a study commits real effort and creates a folder in a synced
 names inventors on what becomes a legal filing — so each starts when a person says so.
 
 Skills can normally be activated by the model when it judges them relevant, so this is *turned off* rather
-than merely left alone — and the switch differs by harness, which is why the two skill sets aren't
+than merely left alone — and the switch differs by harness, which is one reason the two skill sets aren't
 interchangeable:
 
 | Harness | Where the opt-out lives |
@@ -107,6 +108,7 @@ The skills are useless without them, and they sit in two places on purpose.
 
 ```
 research-skills/
+├── README.md               ← the landing page
 ├── research-method.md
 ├── report-writing.md
 ├── disclosure-writing.md
@@ -156,12 +158,14 @@ For closing gaps by hand, the tools behind the `report` row:
 | Need | Tool | Quick check |
 |---|---|---|
 | Markdown → LaTeX | `pandoc` | `pandoc --version` |
-| LaTeX → PDF | `lualatex` (TeX Live) | `lualatex --version` |
-| CJK in LaTeX, if you produce Chinese | `luatexja-fontspec` | `kpsewhich luatexja-fontspec.sty` |
+| LaTeX → PDF | `lualatex` (TeX Live; or `xelatex`) | `lualatex --version` |
+| CJK in LaTeX, if you produce Chinese | `luatexja-fontspec` (lualatex) or `xeCJK` (xelatex) | `kpsewhich luatexja-fontspec.sty` |
 | PDF inspection (pages, fonts, glyphs) | `pymupdf` | `pymupdf --help` |
-| Reading Office docs / PDFs | `markitdown` | `markitdown --version` |
 | Body / heading / mono fonts | IBM Plex Sans, Serif, Mono | `fc-list "IBM Plex Serif"` |
 | CJK font, if you produce Chinese | Microsoft YaHei (see §6) | `fc-list "Microsoft YaHei"` |
+
+For the gathering side of `research`, a Markdown converter for Office documents (e.g. `markitdown`)
+helps but is optional — `report-writing.md` §7 names the need generically.
 
 Reference: on the origin machine these are `pandoc 3.1.3`, TeX Live `lualatex`, fonts under
 `~/.local/share/fonts/{ibm-plex,YaHei}` (run `fc-cache -f` after adding any).
@@ -173,7 +177,7 @@ loudly on anything unresolved — so this bites only if you compile by hand.
 
 There is no HTML route. Reports build Markdown → pandoc → LaTeX → PDF, full stop — the CSS/weasyprint
 path that predated the LaTeX pipeline was retired because it costs real cross-references and selectable
-equations (`report-writing.md` §7).
+equations (the rationale is in `report-writing.md` §7).
 
 ### 3.3 Install the skills
 
@@ -202,7 +206,7 @@ Where things land:
 **Two install modes.** The installer asks which you want:
 
 - **Standalone (the default)** — each skill folder carries its own copy of the method documents,
-  and the `report` skill carries `pipeline/`. Nothing outside the skills directory is needed at
+  and the `report` skill carries `pipeline/` and `example-style-guide.md`. Nothing outside the skills directory is needed at
   run time, so the clone can be deleted once verification passes; upgrading means re-running the
   install from a fresh clone. Never edit the installed copies — edits belong in the repository.
 - **Linked (for maintainers)** — the skills point at the repository's working copy, so method
@@ -223,8 +227,9 @@ shipped `example-style-guide.md` by default, or your house guide if you name one
 a path — the installer leaves it exactly as it is. Installing by hand means copying the
 skill directories and replacing only the `__…__` tokens.
 
-The two skill sets differ in argument handling (§3.4), in how manual-only invocation is expressed (§2), and
-in cross-references. Keep them separate; there's no reason to make one file serve both.
+The two skill sets differ in argument handling (§3.4), in how manual-only invocation is expressed (§2), in
+cross-references — and the `research` skill's fan-out step is phrased permissively in the Codex variant,
+whose sub-agent support varies. Keep them separate; there's no reason to make one file serve both.
 
 This document writes the Claude Code form (`/research`, `/report`, `/disclosure`) throughout — read them
 as `$research`, `$report`, `$disclosure` on Codex.
@@ -275,8 +280,8 @@ All three take a topic as an argument, and ask if you leave it off:
 
 ```
 /research   Should we qualify a second foundry for the switch process?
-/report     competitors/menlo-micro
-/disclosure brainstorming/pzt-actuation
+/report     studies/second-foundry
+/disclosure studies/second-foundry
 ```
 
 **A normal study runs across several sessions**, not one. The shape:
@@ -286,9 +291,9 @@ All three take a topic as an argument, and ask if you leave it off:
    fan-out briefs, and it's expensive to change later.
 2. It proposes a study folder location and name, and waits again before creating anything.
 3. It gathers — reading what's already on disk first, then searching for what's genuinely missing — writing
-   labelled findings into one `notes-<sub-question>.md` per sub-question and capturing sources into
-   `sources/`.
-4. It computes the quantity that decides each sub-question, keeping the script in `assets/`.
+   labelled findings into one `study/notes-<sub-question>.md` per sub-question and capturing sources into
+   `study/sources/`.
+4. It computes the quantity that decides each sub-question, keeping the script in `study/assets/`.
 5. It closes by telling you which of the five gate items hold and which don't.
 6. **`/report <folder>`.** It re-checks the gate, tells you which branch it's taking, drafts, mirrors into
    Chinese if the deliverable needs it, builds the PDF, inspects it, and reads you the self-review checklist
@@ -358,17 +363,18 @@ it fails the ZH build loudly at font load. Install YaHei, or override the family
 arrows) — the template routes the common ones back to the Latin faces, and the build's missing-glyph check
 catches the rest.
 
-**Don't reorganise the synced tree.** This applies to the Nutstore side — the style guide and the study
-folders — not to this repository. That tree is cloud-synced and versioned by dated filename
-(`YYYY.MMDD <Title> (EN).md`), so moving or renaming files as cleanup churns the sync and destroys the
-version history. It is not a git repo, and `.git` directories must stay out of it: a sync client writing
-concurrently into one can corrupt the index and objects.
+**Don't reorganise the synced tree.** This applies to the cloud-synced tree your study folders (and a
+branded house guide, if you keep one) live in — not to this repository. Such a tree is versioned by dated
+filename (`YYYY.MMDD <Title> (EN).md`), so moving or renaming files as cleanup churns the sync and
+destroys the version history. It is not a git repo, and `.git` directories must stay out of it: a sync
+client writing concurrently into one can corrupt the index and objects.
 
 **The model-routing table (`research-method.md` §5) is hand-maintained.** Leave it alone; it's deliberately
 exempt from staleness sweeps.
 
-**Existing dossiers keep their original labels.** Some pre-date the current two-family code system and use
-looser sets. Don't retrofit them; new work uses the current codes.
+**If you adopt this over an existing archive, old dossiers keep their original labels.** Reports that
+pre-date the two-family code system may use looser sets. Don't retrofit them; new work uses the current
+codes.
 
 ---
 
