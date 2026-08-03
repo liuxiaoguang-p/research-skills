@@ -27,14 +27,17 @@ The method they load lives in four documents, deliberately split across two loca
   production, self-review, revision discipline.
 - **`disclosure-writing.md`** — the patent disclosure: the 技术交底书 form section by section, writing for
   the agent, sufficiency of disclosure, trade-secret carve-outs, the bilingual pair, `.docx` production.
-- **`zoryx-report-style-guide.md`** (+ `assets/zoryx-report.css`) — the print form: type scale, A4 geometry,
-  cover, components, exact build commands. *Kept outside this repository — see §3.1.*
+- **a print style guide** — the visual form: palette, type scale, page geometry, authoring conventions.
+  **An unbranded example ships in the repo** (`example-style-guide.md`, documenting what
+  `pipeline/report.tex` implements) and is the default; a branded house guide can replace it at install
+  (§3.1).
 
 ![Figure 1 — Three layers, and what is portable.](figures/architecture.svg){width=100%}
 
-The first three are deliberately **organisation-neutral** — they're written as general technical-research
-practice, not house habit, so they survive being read by someone outside the company. That is why they are
-the ones that live in this repository. Only the style guide is branded, and it is kept separate.
+Everything the repository ships is deliberately **organisation-neutral** — general technical-research
+practice, not house habit, down to the example style with its open fonts and generic palette — so it
+survives being read or reused by someone outside the company. Branding enters only through a house style
+guide, which is kept separate and swapped in at install.
 
 ---
 
@@ -107,6 +110,7 @@ research-skills/
 ├── research-method.md
 ├── report-writing.md
 ├── disclosure-writing.md
+├── example-style-guide.md  ← the default print style; swap in your own to rebrand
 ├── install.md          ← install instructions your assistant follows in §3.3
 ├── pipeline/           ← the shared report build (pandoc → lualatex), run in place
 ├── smoke/              ← minimal examples the install's toolchain test builds (§3.2)
@@ -114,20 +118,16 @@ research-skills/
 └── guide/              ← this document and its figures
 ```
 
-**The print style guide — the one branded layer, kept out of the repository:**
-
-```
-~/Nutstore Files/Business/_ZORYX/templates/
-├── zoryx-report-style-guide.md
-└── assets/zoryx-report.css
-```
+**The print style guide.** The repo ships `example-style-guide.md` — the unbranded style the pipeline
+implements — and the install binds to it by default, so nothing more is needed. If your organisation has
+a branded house guide, keep it wherever your branded material lives, **outside** this repository, and
+name its path at install instead.
 
 `/research` and `/disclosure` need only the method — a disclosure's `.docx` deliverable carries no house
-styling. `/report` needs both: the method for structure and evidence codes, the style guide before it
-produces any PDF. **Note both paths — you'll paste them in at §3.3.** Nothing in the method depends on
-either location, so if your copies live elsewhere, use your own paths. In a **standalone** install
-(§3.3) the clone is needed only while installing — the skills take their own copies and the clone can
-go afterwards; in a **linked** install it must stay.
+styling. `/report` needs the method plus the style guide, which by default is the shipped example.
+Nothing in the method depends on any location, so if your copies live elsewhere, use your own paths. In
+a **standalone** install (§3.3) the clone is needed only while installing — the skills take their own
+copies and the clone can go afterwards; in a **linked** install it must stay.
 
 ### 3.2 The toolchain — declared per skill, proven by building
 
@@ -182,8 +182,9 @@ From the repository root, tell it:
 
 > Install the research, report and disclosure skills by following `install.md`.
 
-It asks which harness you use, which install mode you want (below), and where your print style guide is,
-writes the skill directories accordingly, and finishes by running `install.md`'s verification checklist —
+It asks which harness you use, which install mode you want (below), and whether you have a house print
+style guide (the shipped example is the default), writes the skill directories accordingly, and finishes
+by running `install.md`'s verification checklist —
 which includes §3.2's build-and-inspect smoke test and the fresh-session check in §3.5. `install.md` is written as explicit
 postconditions, so any capable assistant (or a human by hand) produces the same install.
 
@@ -212,13 +213,14 @@ first, `report` both:
 
 ```markdown
 **Method folder:** `__METHOD_DIR__`     ← this repository (linked) or the skill's own folder (standalone)
-**Style guide:** `__STYLE_GUIDE__`      ← the branded layer, from §3.1 — external in both modes
+**Style guide:** `__STYLE_GUIDE__`      ← the shipped example by default; your house guide if you name one
 ```
 
 **Why the style guide is a parameter at all.** `report-writing.md` never names one. It refers to
 `{{STYLE_GUIDE}}` and deliberately leaves it unbound, so the method stays style-agnostic and can serve any
-organisation's print form; the installed `report` skill is what binds the hole to a real file. That token
-is **not** a path — the installer leaves it exactly as it is. Installing by hand means copying the
+organisation's print form; the installed `report` skill is what binds the hole to a real file — the
+shipped `example-style-guide.md` by default, or your house guide if you name one. That token is **not**
+a path — the installer leaves it exactly as it is. Installing by hand means copying the
 skill directories and replacing only the `__…__` tokens.
 
 The two skill sets differ in argument handling (§3.4), in how manual-only invocation is expressed (§2), and

@@ -40,9 +40,10 @@ people who maintain or edit the method itself:
 
 In standalone mode, copy into **each** installed skill folder, alongside its template files:
 `research-method.md`, `report-writing.md` and `disclosure-writing.md` — all three into all
-three skills, because they cross-reference each other and are small — plus `pipeline/` into
-the `report` skill only. Never copy `smoke/` or `guide/`; they serve the install, not the
-skills.
+three skills, because they cross-reference each other and are small — plus `pipeline/` and
+`example-style-guide.md` into the `report` skill only (the example travels even when the user
+binds their own guide; a user-named house guide stays at its external path). Never copy
+`smoke/` or `guide/`; they serve the install, not the skills.
 
 ## The two values you need
 
@@ -52,11 +53,13 @@ skills.
    those files actually exist there before proceeding. *Standalone:* each installed skill's
    **own** absolute directory (e.g. `/home/<user>/.claude/skills/report/`) — the copies made
    above are what the path resolves to, so each skill names itself.
-2. **Style guide** — the absolute path of the print style guide `.md`. It lives **outside**
-   this repo on purpose: the method documents are organisation-neutral, and the style guide is
-   the one branded layer. Ask the user where theirs is if you cannot see an obvious candidate;
-   do not guess, and verify the file exists. Only the `report` skill uses it — `research` and
-   `disclosure` need the method folder alone.
+2. **Style guide** — the absolute path of the print style guide `.md`. **Default:
+   `example-style-guide.md` in the method folder** — the unbranded style the shipped pipeline
+   implements, so a user with no house guide gets working PDFs with no further questions. Ask
+   whether the user has a branded house guide of their own; if so use its absolute path
+   instead (it lives outside this repo — the branded layer always does) and verify the file
+   exists. Only the `report` skill uses it — `research` and `disclosure` need the method
+   folder alone.
 
 ## What each skill requires of the machine
 

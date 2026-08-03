@@ -55,12 +55,12 @@
   <text x="468" y="359" font-size="9" font-weight="600" fill="#3A5C78">entered from a finished study</text>
 
   <rect x="656" y="272" width="188" height="98" rx="5" fill="#ffffff" stroke="#C79A6A"/>
-  <text x="668" y="292" font-size="11.5" font-weight="600" fill="#294356">zoryx-report-style-guide.md</text>
-  <text x="668" y="310" font-size="9" fill="#5b6b7a">type scale &#183; A4 geometry &#183; cover</text>
-  <text x="668" y="325" font-size="9" fill="#5b6b7a">components &#183; build commands</text>
-  <text x="668" y="340" font-size="9" fill="#5b6b7a">+ assets/zoryx-report.css</text>
-  <text x="668" y="359" font-size="9" font-weight="600" fill="#C79A6A">the only branded layer</text>
-  <text x="56" y="382" font-size="9" fill="#5b6b7a">The three <tspan font-weight="600" fill="#3A5C78">slate</tspan> documents are the git repository. The <tspan font-weight="600" fill="#C79A6A">copper</tspan> style guide stays in the private synced tree.</text>
+  <text x="668" y="292" font-size="11.5" font-weight="600" fill="#294356">print style guide</text>
+  <text x="668" y="310" font-size="9" fill="#5b6b7a">palette &#183; type scale &#183; geometry</text>
+  <text x="668" y="325" font-size="9" fill="#5b6b7a">example-style-guide.md ships</text>
+  <text x="668" y="340" font-size="9" fill="#5b6b7a">swap in a house guide at install</text>
+  <text x="668" y="359" font-size="9" font-weight="600" fill="#C79A6A">the rebrandable layer</text>
+  <text x="56" y="382" font-size="9" fill="#5b6b7a">The <tspan font-weight="600" fill="#3A5C78">slate</tspan> documents and the <tspan font-weight="600" fill="#C79A6A">copper</tspan> example style ship in the repository; a branded house guide, if any, stays outside and replaces the example at install.</text>
 
   <!-- arrow B -> C -->
   <path d="M 275 388 L 275 432" stroke="#3A5C78" stroke-width="2" fill="none" marker-end="url(#ah)"/>
