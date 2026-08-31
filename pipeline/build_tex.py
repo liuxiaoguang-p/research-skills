@@ -75,6 +75,11 @@ def preprocess(md):
                     out.append("\n```{=latex}\n\\appendix\n```\n")
                     seen_app = True
                 in_app = True
+                # Start it on a fresh page, as the part dividers do. Without
+                # this the appendix title can end up orphaned at the foot of the
+                # last reference page, and its TOC entry then disagrees with its
+                # bookmark by one page.
+                out.append("\n```{=latex}\n\\clearpage\n```\n")
                 out.append(f"## {rest}")
                 continue
             in_app = False
@@ -216,10 +221,18 @@ def main():
 
     t = open(tex, encoding="utf-8").read()
     t = make_citations(t)
-    # reproduced extracts (repro-*.png) sit at 75 % of the text width; the
+    # reproduced extracts (repro-*.png/.jpg/.jpeg) sit at 75 % of the text width; the
     # authored vector-PDF figures keep their pre-set size via the Gin cap
-    t = re.sub(r"\\includegraphics\{([^}]*repro-[^}]*\.png)\}",
+    t = re.sub(r"\\includegraphics\{([^}]*repro-[^}]*\.(?:png|jpg|jpeg))\}",
                r"\\includegraphics[width=0.75\\linewidth]{\1}", t)
+    # Part dividers are \part* (starred, so unnumbered) with the TOC entry added
+    # by hand. hyperref anchors \addcontentsline to \@currentHref, and
+    # \hypertarget does NOT set it -- so without \phantomsection the part's
+    # bookmark and TOC entry both point at the LAST anchor of the previous part,
+    # landing the reader one to three pages early and nesting the part under the
+    # preceding section in the navigation pane.
+    t = re.sub(r"(?m)^\\addcontentsline\{toc\}\{part\}",
+               r"\\phantomsection\n\\addcontentsline{toc}{part}", t)
     open(tex, "w", encoding="utf-8").write(t)
     print("wrote", os.path.basename(tex))
 
