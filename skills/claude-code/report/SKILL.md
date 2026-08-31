@@ -28,7 +28,8 @@ Then:
 2. **§1–§5 — draft in markdown, which is the source of truth.** One section per sub-question, lead with the
    answer, every figure and number carrying its evidence code and citation. Reproduce the code legend near
    the top. **Never hand-write a section or figure number** — label the target and reference the label, per
-   §5 *Cross-references*.
+   §5 *Cross-references*. One exception: the build renders `#` part dividers unnumbered, so a multi-part
+   report writes `Part I:`, `Part II:` into the part titles themselves — in the text and therefore the TOC (§1).
 3. **§6 — the Chinese mirror**, if this deliverable needs one: a direct faithful translation verified by
    reading it against the English section by section, with identical evidence codes and identical labels.
 4. **§7 — produce the PDF via LaTeX**: run the shared build — from the report folder,

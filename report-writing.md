@@ -64,6 +64,11 @@ report that ends in a summary rather than a verdict has failed.
   money and which do not.
 - **Close with what desk research cannot settle**: a table of question → why it matters → who can answer it,
   and where possible a named call list with the question phrased so the answer is a number.
+- **A multi-part report writes the part number into the part title.** The shared build renders top-level
+  `#` part dividers unnumbered (`\part*`), so a part has a number only if its title carries one: write
+  `# Part I: …`, `# Part II: …` (in a mirror: `# 第一部分：…`) literally, and keep the numbering in both
+  the text and the TOC. This is the one hand-written number the standard allows — sections, figures and
+  equations stay labelled and `\cref`-referenced (§5).
 
 ---
 
