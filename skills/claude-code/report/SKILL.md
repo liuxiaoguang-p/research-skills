@@ -38,8 +38,10 @@ Then:
    `.tex` is a build artefact, kept beside the PDF but never hand-edited — fix the markdown and rebuild. Then inspect
    the result — pages, figures, fonts, CJK glyph count, and **no unresolved `??` references** — before
    claiming it's done.
-5. **§8 — run the self-review checklist** and report the result to me item by item. Contradictions are
-   substantive errors, not wording problems.
+5. **§8 — run the self-review as a fan-out**, one sub-agent per Part group, each briefed to check the
+   draft against the notes and the deciding-quantity scripts and to report only discrepancies. Launch them
+   concurrently; don't fan out the drafting itself. Verify each finding yourself before acting on it. Then
+   report the checklist to me item by item. Contradictions are substantive errors, not wording problems.
 6. **§9 — if this is a revision**, keep the original filename date, increment `Rev n` on the cover, append
    references rather than renumbering, and update the folder's handoff notes.
 7. **§10 — cautions**: flag genuinely close freedom-to-operate, compliance or investment calls for the

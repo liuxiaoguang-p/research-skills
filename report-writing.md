@@ -298,7 +298,38 @@ or vector-outlined pages as images.
 ### 8. Self-review before delivery
 
 The characteristic failure here is not a missing source. It is **a claim in one section contradicted by a
-fact already stated in another**. Before delivering, check that:
+fact already stated in another** — or by a correction the study itself made weeks earlier and the drafter
+did not recall.
+
+**Draft from the notes, not from memory of the notes.** A long study's notes accumulate corrections
+*after* a fact is first learned, and the correction usually lands in a dated addendum near the end of the
+file rather than beside the original claim. Working memory holds the first version. Before writing any
+sentence that carries a number, a convention or a comparison, grep the notes for it and read the *latest*
+section that mentions it. This is not hypothetical: one report reintroduced a convention error its own
+notes had closed eight days before, which would have halved every aperture in its application section.
+
+**Run the self-review as a fan-out, not as a read-through.** The checklist below is long, the document is
+longer, and the drafter is the worst-placed reader of their own draft — they will re-read what they meant
+rather than what they wrote. Give each Part (or group of Parts) to its own sub-agent, briefed to check the
+draft *against the notes files and the deciding-quantity scripts* and to **report only discrepancies**,
+quoting the draft's sentence against what the source actually says. Launch them concurrently; the work is
+genuinely independent, which drafting is not.
+
+- **Do not fan out the drafting itself.** A report is one cross-linked argument, and splitting it across
+  writers causes the contradiction failure above rather than preventing it. The main thread drafts; the
+  agents check.
+- **Verify every finding yourself before acting on it.** Sub-agents mis-measure. Re-run the arithmetic,
+  re-read the cited notes section, and only then edit — several reported "defects" have turned out to be
+  the reporter's own error, and a few have turned out to be the checker's grep being wrong where the
+  agent's reading was right.
+- **A confirmed contradiction propagates.** Fixing the body and leaving the executive summary saying the
+  old thing is a half-fix; §8's first checkbox exists for exactly that.
+
+On one 42-page report this pass returned 44 real defects that the drafter had read past, including two
+overstatements built by comparing extremes, an evidence-code inflation on the document's most load-bearing
+number, and a figure caption contradicted by that figure's own computed output.
+
+Before delivering, check that:
 
 - [ ] no claim contradicts something the document already establishes elsewhere — read the summary against
       the body, and any claimed advantage against the competitive analysis;
