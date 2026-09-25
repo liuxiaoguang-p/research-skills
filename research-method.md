@@ -137,10 +137,11 @@ judgement in separate passes.
   root `HANDOFF.md` while requests are open. For each item, give a direct DOI or source URL, enough
   bibliographic detail to identify it, the priority and reason it
   matters, the affected sub-question(s), what was accessible and what remains missing, and where to put the
-  obtained file under the study's `sources/`. Date the list. Update an item's status when material arrives, then
-  read and verify the source before strengthening any claim or evidence code. A fetch-list entry records a
-  gap; it does not satisfy the captured-primary-material hand-off check below. If no human fetch is needed,
-  do not create an empty list.
+  obtained file under the study's `sources/`. Date the list and keep only outstanding requests in it. When
+  the human supplies a source, record its receipt and captured path in the notes or HANDOFF, then remove
+  that item from the next HTML update. Read and verify the source before strengthening any claim or evidence
+  code. A fetch-list entry records a gap; it does not satisfy the captured-primary-material hand-off check
+  below. If no human fetch is needed, do not create an empty list.
 - If a source could not be read — blocked, paywalled, abstract only — record that fact. Never imply
   something was read when it was not.
 

@@ -28,7 +28,8 @@ Then work it in order:
    exploratory brainstorm needs no study scaffold. File sources once, not by sub-question (§6).
 3. **§3–§6 — gather.** Ground on what's already on disk before searching. Fan out to sub-agents for
    independent sub-questions, launched concurrently, one brief each. Capture sources locally; maintain
-   `study/fetch-list.html` for sources that need human help and link it from `HANDOFF.md` (§6).
+   `study/fetch-list.html` for human source requests; remove acquired items on the next update and link it
+   from `HANDOFF.md` (§6).
 4. **§7–§8 — label as you go.** Every finding gets its evidence code and a citation that resolves, written
    into the `study/notes-<sub-question>.md` file as you gather it, not retrofitted afterwards. Keep claims as narrow
    as the evidence, and tier commercialisation vocabulary.
