@@ -2,8 +2,8 @@
 
 The visual form of a report built with the shipped pipeline: palette, type, page geometry, components,
 authoring conventions, build and QA. This file is the **default binding** for the `{{STYLE_GUIDE}}` hole
-in `report-writing.md` — the install points the `report` skill here unless you name a house guide of your
-own (§8). It is deliberately unbranded: no organisation identity, open-licensed fonts throughout, a
+in `report-writing.md`; an individual report may use another guide when its commission calls for one.
+It is deliberately unbranded: no organisation identity, open-licensed fonts throughout, a
 generic palette.
 
 This guide documents what `pipeline/report.tex` implements — the two are one design, and the template is
@@ -102,6 +102,8 @@ spans. `research-method.md` §7 defines them; this guide deliberately does not r
   date: "Rev n · YYYY-MM-DD"
   ---
   ```
+
+  Include `author` only when the report has a byline supplied or confirmed for that report.
 
 - **No hand-written numbers, anywhere.** Sections, figures and equations are numbered by the build;
   label targets (`{#sec:cost-model}`, `{#fig:breakeven}`) and cite them (`[@sec:cost-model]`), per

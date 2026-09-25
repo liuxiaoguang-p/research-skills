@@ -1,6 +1,6 @@
 # Report writing — how to write the study up
 
-How a finished study becomes a report someone can decide from: structure, quantities, equations, figures,
+How a finished study becomes a report someone can use: structure, quantities, equations, figures,
 citations, the bilingual mirror, production, and what to check before delivery. Written for technical
 research reports generally — company, academic or otherwise — not for one organisation's house practice.
 
@@ -11,7 +11,8 @@ calculations. Visual form — type scale, page geometry, cover, the document tem
 
 **`{{STYLE_GUIDE}}` is a placeholder, deliberately left unbound.** This document is style-agnostic: the
 skill that invoked it names the print style guide to use, and that is what `{{STYLE_GUIDE}}` means
-wherever it appears below. If nothing bound it, ask which style guide governs before producing any PDF.
+wherever it appears below. Use the skill's unbranded default unless the commission specifies another
+guide; a style guide does not determine the study's viewpoint or the report's author.
 
 These are general rules. They are written to outlast any particular document.
 
@@ -24,14 +25,14 @@ For a distinct second commission with a named area under `study/`, apply the che
 sources, assets and fetch list, as identified in the root README and HANDOFF.
 Verify the entry condition by reading the folder, not by asking:
 
-- [ ] `README.md` names the decision, who makes it, and the sub-questions — these become the report's
-      sections (§1);
+- [ ] `README.md` names the purpose, reader, viewpoint and sub-questions — these become the report's
+      sections; for a decision study, it also names the decision and who makes it (§1);
 - [ ] every sub-question has a `study/notes-*.md` file, or an explicit line recording that it was dropped and why;
 - [ ] every finding you intend to promote into the report carries a label (`research-method.md` §7) and a
       citation that resolves;
 - [ ] the primary material is in `study/sources/`, not merely linked (`research-method.md` §6);
-- [ ] every deciding quantity has a script in `study/assets/` that still runs, and the questions research could not
-      settle are written down.
+- [ ] every computed quantity used to answer a sub-question has a script in `study/assets/` that still
+      runs, and the questions research could not settle are written down.
 
 If the study's `fetch-list.html` exists, read its current status before drafting. Carry outstanding source gaps
 into the report with evidence codes no stronger than the material actually read; the fetch list itself is
@@ -54,20 +55,28 @@ The study folder is re-enterable. Studies loop — draft, find a hole, research,
 
 ## Part I — Structure
 
-### 1. The report is shaped by the decision it serves
+### 1. Shape the report around its purpose and viewpoint
 
-The decision, its owner and its sub-questions were fixed before the research started
-(`research-method.md` §1). The report's job is to answer them in the order a decision-maker needs them. A
-report that ends in a summary rather than a verdict has failed.
+Use the purpose, reader, viewpoint and sub-questions recorded before the research started
+(`research-method.md` §1). Confirm them before drafting if the study folder leaves them ambiguous.
+For a decision study, answer in the order the decision-maker needs, with a verdict. For an impartial
+survey, lead with the main findings and give a bounded synthesis; do not invent a recommendation.
 
-- **Lead with the answer.** A reader who stops after the first page must still have the verdict and its
-  basis. Evidence before conclusions *within* a section; conclusions before evidence *across* the document.
+For a new report, use author information supplied for this report; if missing, ask for name(s),
+affiliation(s) if any, or an explicit choice to omit the byline before drafting. Do not infer it from
+the folder name or style guide. For a revision, retain the existing byline unless the user requests a
+change or it is unclear. Put the agreed byline in the Markdown YAML `author` field, or omit that field
+if there is none.
+
+- **Lead with the answer.** A reader who stops after the first page must still have the central finding
+  or verdict and its basis. Evidence before conclusions *within* a section; conclusions before evidence
+  *across* the document.
 - **Give each sub-question its own section and its own answer.** Do not weld one verdict over sub-questions
-  whose answers diverge — say plainly that two of the three are yes and the third is not.
-- **Cover the risks that nobody prices** — management attention, staff diverted from the core product,
-  single points of failure — alongside the technical and financial ones.
-- **Order the recommendations cheapest-and-most-decisive first**, and say explicitly which steps commit
-  money and which do not.
+  whose answers diverge; state the differences plainly.
+- For decision studies, **cover the risks that nobody prices** — management attention, staff diverted
+  from the core product, single points of failure — alongside the technical and financial ones.
+- When recommendations are requested, **order them cheapest-and-most-decisive first**, and say explicitly
+  which steps commit money and which do not.
 - **Close with what desk research cannot settle**: a table of question → why it matters → who can answer it,
   and where possible a named call list with the question phrased so the answer is a number.
 - **A multi-part report writes the part number into the part title.** The shared build renders top-level

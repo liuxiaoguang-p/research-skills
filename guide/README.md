@@ -16,7 +16,7 @@ Claude Code, `$research`, `$report` and `$disclosure` in Codex.
 
 | Skill | Fires when | Does | Refuses to |
 |---|---|---|---|
-| `research` | You're starting or continuing a study | Frames the decision, sets up the study folder, gathers, labels every finding with an evidence code, computes the deciding quantities | Draft the report |
+| `research` | You're starting or continuing a study | Frames the purpose and viewpoint, sets up the study folder, gathers, labels every finding with an evidence code, computes relevant quantities | Draft the report |
 | `report` | A study folder already holds labelled evidence | Checks the entry condition, drafts, builds the Chinese mirror, produces and inspects the PDF, runs the self-review checklist | Invent an evidence base that isn't there |
 | `disclosure` | A study has surfaced an invention worth filing | Checks the solution is concretely worked out, collects the inventors and contact from you, drafts the technical disclosure (技术交底书) in English, mirrors it into Chinese, builds the `.docx` pair for the patent agent | Invent inventors or contact details, or judge patentability |
 
@@ -29,15 +29,15 @@ The method they load lives in four documents, deliberately split across two loca
   the agent, sufficiency of disclosure, trade-secret carve-outs, the bilingual pair, `.docx` production.
 - **a print style guide** — the visual form: palette, type scale, page geometry, authoring conventions.
   **An unbranded example ships in the repo** (`example-style-guide.md`, documenting what
-  `pipeline/report.tex` implements) and is the default; a branded house guide can replace it at install
+  `pipeline/report.tex` implements) and is the default; an individual report can select a branded guide
   (§3.1).
 
 ![Figure 1 — Three layers, and what is portable.](figures/architecture.svg){width=100%}
 
 Everything the repository ships is deliberately **organisation-neutral** — general technical-research
 practice, not house habit, down to the example style with its open fonts and generic palette — so it
-survives being read or reused by someone outside the company. Branding enters only through a house style
-guide, which is kept separate and swapped in at install.
+survives being read or reused by someone outside the company. Branding enters through a separate style
+guide selected for an individual report.
 
 ---
 
@@ -123,7 +123,7 @@ research-skills/
 **The print style guide.** The repo ships `example-style-guide.md` — the unbranded style the pipeline
 implements — and the install binds to it by default, so nothing more is needed. If your organisation has
 a branded house guide, keep it wherever your branded material lives, **outside** this repository, and
-name its path at install instead.
+select it for the report that needs it.
 
 `/research` and `/disclosure` need only the method — a disclosure's `.docx` deliverable carries no house
 styling. `/report` needs the method plus the style guide, which by default is the shipped example.
@@ -186,9 +186,9 @@ From the repository root, tell it:
 
 > Install the research, report and disclosure skills by following `install.md`.
 
-It asks which harness you use, which install mode you want (below), and whether you have a house print
-style guide (the shipped example is the default), writes the skill directories accordingly, and finishes
-by running `install.md`'s verification checklist —
+It asks which harness you use and which install mode you want (below), writes the skill directories
+with the shipped unbranded style guide as the default, and finishes by running `install.md`'s
+verification checklist —
 which includes §3.2's build-and-inspect smoke test and the fresh-session check in §3.5. `install.md` is written as explicit
 postconditions, so any capable assistant (or a human by hand) produces the same install.
 
@@ -217,13 +217,14 @@ first, `report` both:
 
 ```markdown
 **Method folder:** `__METHOD_DIR__`     ← this repository (linked) or the skill's own folder (standalone)
-**Style guide:** `__STYLE_GUIDE__`      ← the shipped example by default; your house guide if you name one
+**Default style guide:** `__STYLE_GUIDE__`      ← the shipped unbranded example
 ```
 
 **Why the style guide is a parameter at all.** `report-writing.md` never names one. It refers to
 `{{STYLE_GUIDE}}` and deliberately leaves it unbound, so the method stays style-agnostic and can serve any
 organisation's print form; the installed `report` skill is what binds the hole to a real file — the
-shipped `example-style-guide.md` by default, or your house guide if you name one. That token is **not**
+shipped `example-style-guide.md` by default. Select another guide for an individual report when
+its commission calls for one. That token is **not**
 a path — the installer leaves it exactly as it is. Installing by hand means copying the
 skill directories and replacing only the `__…__` tokens.
 
@@ -286,8 +287,9 @@ All three take a topic as an argument, and ask if you leave it off:
 
 **A normal study runs across several sessions**, not one. The shape:
 
-1. **`/research <question>`.** It states the decision, who owns it, and a sub-question split — then stops for
-   your agreement. Correct the split here; it determines the report's sections, the notes files, and the
+1. **`/research <question>`.** It states the purpose, reader, viewpoint and sub-question split (plus the
+   decision and owner when relevant) — then stops for your agreement. Correct the split here; it
+   determines the report's sections, the notes files, and the
    fan-out briefs, and it's expensive to change later.
 2. It proposes a study folder location and name, and waits again before creating anything.
 3. It gathers — reading what's already on disk first, then searching for what's genuinely missing — writing

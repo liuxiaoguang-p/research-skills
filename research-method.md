@@ -14,10 +14,13 @@ These are general rules. They are written to outlast any particular study.
 
 ## Part I — Framing
 
-### 1. Start from the decision, then split it
+### 1. State the purpose and viewpoint, then split the question
 
-**State the decision and who makes it before any searching begins.** A study that cannot name the decision
-it serves has no test for what is relevant, and will gather whatever is easy to find.
+**Before searching, establish the study's purpose, intended reader and viewpoint.** A decision study names
+the decision and who makes it; an impartial survey names the question and scope. Use the commission and
+local instructions when they settle this. If the viewpoint is unclear and would change the framing or
+recommendations, ask the user. Record the agreed framing in `README.md`. Viewpoint guides relevance and
+presentation; it does not change the standard of evidence.
 
 - **Split the question into sub-questions that can have different answers.** A single "should we do this?"
   usually hides two or three questions whose answers diverge; researching them as one produces mush. The
@@ -25,7 +28,8 @@ it serves has no test for what is relevant, and will gather whatever is easy to 
   per report section.
 - Write the sub-questions down before starting. They are the study's scope, and the record of what was in
   it if the answer later looks incomplete.
-- Say which sub-question decides the matter. Studies drift toward whichever question is easiest to answer.
+- For a decision study, say which sub-question decides the matter. Studies drift toward whichever question
+  is easiest to answer.
 
 ### 2. The study folder
 
@@ -36,7 +40,7 @@ brainstorm does not need this study layout or empty scaffolding.
 
 ```
 <idea>/
-  README.md                        the question, the reader, the scope, the sub-questions. Entry point.
+  README.md                        the purpose, reader, viewpoint, scope and sub-questions. Entry point.
   HANDOFF.md                       state for the next session; the map into study/
   AGENTS.md / CLAUDE.md            project instructions, when present; do not create by default
   YYYY.MMDD <Title> (EN).md        the deliverable — markdown is the source of truth
@@ -102,17 +106,15 @@ in sequence.** This is the standing default, not something to ask about each tim
 
 ### 5. Model routing
 
-Match the model to the cognitive task. Set it per sub-agent.
+Match model capability to the task when the harness allows a choice. Use the available models rather
+than assuming names or tiers shared by Claude Code, Codex and other harnesses.
 
-| Task | Model | Why |
+| Task | Capability | Why |
 |---|---|---|
-| Web search and retrieval — sweeping vendors, competitors, patents, standards; broad discovery | **Sonnet** | Breadth and many queries; the work is finding and filtering, not judging. |
-| Analysis of gathered material — reading long documents, extracting specs, reconciling sources that disagree, judging what a source actually supports | **Opus** | This is where errors are expensive and subtle. Depth over breadth. |
-| New idea synthesis — generating architectures, framings, options, alternative business models | **Fable** | Divergent generation, before convergent evaluation. |
-| Drafting report prose once the conclusions are fixed | **Sonnet** | Execution against a settled outline. |
-
-The model names are those of the harness this method grew up on; on another harness, map each row to the
-closest equivalent tier — fast-and-broad, strongest-analytical, generative.
+| Web search and retrieval — sweeping vendors, competitors, patents, standards; broad discovery | Fast model suited to broad retrieval | The work is finding and filtering, not judging. |
+| Analysis of gathered material — reading long documents, extracting specs, reconciling sources that disagree, judging what a source actually supports | Strongest available analytical model | This is where errors are expensive and subtle. |
+| New idea synthesis — generating architectures, framings, options, alternative business models | Model suited to divergent generation | Generate options before evaluating them. |
+| Drafting report prose once the conclusions are fixed | Efficient writing model | Execute against a settled outline. |
 
 The split matters most at the seam between search and analysis: a retrieval pass that also draws
 conclusions will smuggle a weak inference into the report as though it were a finding. Keep retrieval and
@@ -246,8 +248,8 @@ has reached today.
 
 ### 9. Analysis means worked quantities, not asserted mechanisms
 
-A mechanism explains *why*. A magnitude decides *whether*. Studies that stop at the mechanism cannot support
-a decision.
+A mechanism explains *why*. A magnitude can decide *whether*. When a sub-question depends on a
+quantity, work it through; a decision study that stops at the mechanism cannot support a decision.
 
 - Carry the calculation through with real constants, and state where each constant came from.
 - Define every symbol, with units. State the assumptions inline, at the point of use, rather than burying
@@ -266,12 +268,14 @@ a decision.
 The study is ready to be written up when all five of these hold. `report-writing.md` opens by checking the
 same five from the other side — it is one gate, described twice:
 
-- [ ] `README.md` names the decision, who makes it, and the sub-questions (§1);
+- [ ] `README.md` names the purpose, reader, viewpoint and sub-questions; for a decision study, it also
+      names the decision and who makes it (§1);
 - [ ] every sub-question has a `study/notes-*.md` file, or an explicit line recording that it was dropped and why;
 - [ ] every finding carries a label (§7) and a citation that resolves;
 - [ ] the primary material is in `study/sources/`, not merely linked (§6);
-- [ ] every deciding quantity has a script in `study/assets/` that still runs (§9), and the questions research could
-      not settle are written down — they are a required input to the report's closing table, not a shortfall.
+- [ ] every computed quantity used to answer a sub-question has a script in `study/assets/` that still
+      runs (§9), and the questions research could not settle are written down — they are a required input
+      to the report's closing table, not a shortfall.
 
 Then continue in `report-writing.md`. Reaching the hand-off does not close the study: returning here
 part-way through a write-up, because drafting exposed a hole, is normal.

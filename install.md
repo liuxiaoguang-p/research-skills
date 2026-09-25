@@ -56,11 +56,10 @@ its external path). Never copy `smoke/` or `guide/`; they serve the install, not
 2. **Style guide** — the absolute path of the print style guide `.md`. **Default:
    `example-style-guide.md` in the method folder** (standalone: the copy in the `report`
    skill's own folder, made above) — the unbranded style the shipped pipeline implements, so
-   a user with no house guide gets working PDFs with no further questions. Ask
-   whether the user has a branded house guide of their own; if so use its absolute path
-   instead (it lives outside this repo — the branded layer always does) and verify the file
-   exists. Only the `report` skill uses it — `research` and `disclosure` need the method
-   folder alone.
+   a user with no house guide gets working PDFs with no further questions. Keep this
+   unbranded default at install time; for an individual report, use another guide if its
+   commission calls for one and verify that guide exists. Only the `report` skill uses it —
+   `research` and `disclosure` need the method folder alone.
 
 ## What each skill requires of the machine
 

@@ -1,6 +1,6 @@
 ---
 name: research
-description: Run a research study to the house method — frame the decision, gather, label the evidence, carry the quantities through
+description: Run a research study — establish its purpose and viewpoint, gather and label evidence, carry relevant quantities through
 argument-hint: [study question]
 disable-model-invocation: true
 ---
@@ -19,8 +19,10 @@ Topic: $ARGUMENTS — if that's empty, ask me what the study question is before 
 
 Then work it in order:
 
-1. **§1 — frame it.** State the decision, who makes it, and split it into sub-questions. **Show me the split
-   and get my agreement before gathering anything** — it determines the whole shape of the study.
+1. **§1 — frame it.** Establish the purpose, reader and viewpoint; for a decision study, name the
+   decision and who makes it. Ask when the viewpoint is unclear and would change the work. Split the
+   question into sub-questions and record the framing in the README. **Show me the split and get my
+   agreement before gathering anything** — it determines the whole shape of the study.
 2. **§2 — the study folder.** Read local instructions and locate the existing idea folder, or propose a
    location and name before creating one. The tree may be cloud-synced or version-managed; don't create or
    reorganise folders unilaterally. For a systematic study, keep the commission, handoff, project guidance
@@ -33,8 +35,8 @@ Then work it in order:
 4. **§7–§8 — label as you go.** Every finding gets its evidence code and a citation that resolves, written
    into the `study/notes-<sub-question>.md` file as you gather it, not retrofitted afterwards. Keep claims as narrow
    as the evidence, and tier commercialisation vocabulary.
-5. **§9 — carry the deciding quantities through.** Compute the threshold that settles each sub-question, with
-   a script kept in the folder.
+5. **§9 — carry the relevant quantities through.** Compute quantities needed to answer the
+   sub-questions, with scripts kept in the folder.
 
 **Don't draft the report in this pass** — that's `/report`. Finish by telling me which of the five hand-off
 conditions at the end of the document now hold and which are still open.
