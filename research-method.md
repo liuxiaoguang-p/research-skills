@@ -29,31 +29,39 @@ it serves has no test for what is relevant, and will gather whatever is easy to 
 
 ### 2. The study folder
 
-One folder per study, holding everything the study depends on — **but only the deliverable is visible at
-its root.** The working material goes one level down, into `study/`. A folder that opens onto a wall of
-notes files buries the thing anyone actually came for.
+Use the existing idea folder when there is one. For a systematic study, keep its working material under
+`study/` so the folder root remains an entry point to the commission, current state and deliverables.
+Read the folder's instructions and storage conventions before creating anything. A small exploratory
+brainstorm does not need this study layout or empty scaffolding.
 
 ```
 <idea>/
   README.md                        the question, the reader, the scope, the sub-questions. Entry point.
   HANDOFF.md                       state for the next session; the map into study/
+  AGENTS.md / CLAUDE.md            project instructions, when present; do not create by default
   YYYY.MMDD <Title> (EN).md        the deliverable — markdown is the source of truth
                         (EN).tex   build artefact from pandoc; never hand-edited
                         (EN).pdf   compiled from the .tex, per report-writing.md §7
   YYYY.MMDD <Title> (ZH).*         the mirror, per report-writing.md §6
   study/
-    CLAUDE.md                      conventions specific to this study, where they differ from these
     notes-<sub-question>.md        one file per sub-question from §1, evidence with its labels
     sources/                       captured primary material — PDFs, saved pages, extracted text
+    fetch-list.html                current human source requests, when any are outstanding
     assets/                        figure and calculation scripts; preamble-local.tex if needed
     <inventory>.csv                patent lists, part comparisons, vendor matrices — tabular, not prose
 ```
 
-**`README.md` and `HANDOFF.md` stay at the root, and the rest does not.** The README is the commission —
-it holds the framing constraints agreed with the person who asked for the study, several of which are
-instructions to the researcher and deliberately never appear in the report. Losing it is how a later pass
+**`README.md` and `HANDOFF.md` stay at the root with the deliverables and any project instructions.**
+The README is the commission. It holds the agreed framing constraints; some are instructions to the
+researcher and deliberately never appear in the report. Losing it is how a later pass
 silently reintroduces a filter the framing excluded. The HANDOFF is the map *into* `study/`; burying it
 inside the thing it maps defeats the purpose.
+
+If a distinct second commission develops within the same idea, give its evidence a named area under
+`study/` and identify that area in the root README and HANDOFF. It holds that commission's notes, sources,
+assets and fetch list; the hand-off checks below apply to that area. Keep the report build's shared
+`study/assets/preamble-local.tex` in its expected place. Do not rearrange an existing cloud-synced folder
+just to match this example.
 
 The notes files earn their place: they are where retrieval output lands and where evidence accumulates,
 and they stay with the study after the report is written. A finding that was cut from the report is still
@@ -119,6 +127,20 @@ judgement in separate passes.
 - Resolve patent portfolios by assignee, including predecessor and acquiring entities.
 - Capture what matters locally. A source that only exists as a URL will be gone when someone tries to check
   it. Keep the PDF, or the extracted text, alongside the work.
+- **File each captured source once in the study's `sources/`, not once per sub-question.** A source may support
+  several notes files, and the sub-question split may change. Keep the original and its extracted text
+  together under the same descriptive stem. Start with a flat `sources/` folder; when it becomes hard to
+  navigate, use shallow folders by stable source kind or collection (for example papers, patents or
+  vendors), not by sub-question. Do not move existing captures merely to impose a new scheme.
+- **Maintain `study/fetch-list.html` when human help is needed to obtain a source** (or `fetch-list.html`
+  in a named study area under `study/`). Keep one current, self-contained HTML list and link it from the
+  root `HANDOFF.md` while requests are open. For each item, give a direct DOI or source URL, enough
+  bibliographic detail to identify it, the priority and reason it
+  matters, the affected sub-question(s), what was accessible and what remains missing, and where to put the
+  obtained file under the study's `sources/`. Date the list. Update an item's status when material arrives, then
+  read and verify the source before strengthening any claim or evidence code. A fetch-list entry records a
+  gap; it does not satisfy the captured-primary-material hand-off check below. If no human fetch is needed,
+  do not create an empty list.
 - If a source could not be read — blocked, paywalled, abstract only — record that fact. Never imply
   something was read when it was not.
 

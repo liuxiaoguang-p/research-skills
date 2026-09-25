@@ -20,7 +20,9 @@ These are general rules. They are written to outlast any particular document.
 ## Before you draft — the entry condition
 
 This document assumes a study folder (`research-method.md` §2) that has reached its hand-off condition.
-Verify it by reading the folder, not by asking:
+For a distinct second commission with a named area under `study/`, apply the checks to that area's notes,
+sources, assets and fetch list, as identified in the root README and HANDOFF.
+Verify the entry condition by reading the folder, not by asking:
 
 - [ ] `README.md` names the decision, who makes it, and the sub-questions — these become the report's
       sections (§1);
@@ -30,6 +32,10 @@ Verify it by reading the folder, not by asking:
 - [ ] the primary material is in `study/sources/`, not merely linked (`research-method.md` §6);
 - [ ] every deciding quantity has a script in `study/assets/` that still runs, and the questions research could not
       settle are written down.
+
+If the study's `fetch-list.html` exists, read its current status before drafting. Carry outstanding source gaps
+into the report with evidence codes no stronger than the material actually read; the fetch list itself is
+not a citation or a substitute for a captured primary source.
 
 **A failed check is not a reason to stop.** Which branch to take depends on how much is missing:
 

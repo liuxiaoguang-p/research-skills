@@ -22,7 +22,7 @@ Study or report: $ARGUMENTS — if that's empty, ask me which one.
 Then:
 
 1. **Run the entry condition** at the top of `report-writing.md` against the study folder *before drafting*.
-   Working material lives under `study/`; the root holds only `README.md`, `HANDOFF.md` and the deliverables.
+   Working material lives under `study/`; the root holds the README, HANDOFF, project guidance and deliverables.
    Tell me which of the five items hold, which don't, and which branch you're taking. Don't proceed silently.
    If there's no evidence base to write up, say so and stop — that's `/research`, not this.
 2. **§1–§5 — draft in markdown, which is the source of truth.** One section per sub-question, lead with the

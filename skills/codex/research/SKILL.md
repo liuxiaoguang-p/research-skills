@@ -20,13 +20,15 @@ Then work it in order:
 
 1. **§1 — frame it.** State the decision, who makes it, and split it into sub-questions. **Show me the split
    and get my agreement before gathering anything** — it determines the whole shape of the study.
-2. **§2 — the study folder.** Locate the existing one, or propose where a new one goes and what it's called
-   before creating it. The tree may be cloud-synced or otherwise version-managed; don't create folders unilaterally. **Layout: only
-   `README.md`, `HANDOFF.md` and the deliverables sit at the idea-folder root — notes, `sources/`,
-   `assets/` and inventories all go under `study/`.**
+2. **§2 — the study folder.** Read local instructions and locate the existing idea folder, or propose a
+   location and name before creating one. The tree may be cloud-synced or version-managed; don't create or
+   reorganise folders unilaterally. For a systematic study, keep the commission, handoff, project guidance
+   and deliverables at the root; keep notes, sources, assets and inventories under `study/`. A small
+   exploratory brainstorm needs no study scaffold. File sources once, not by sub-question (§6).
 3. **§3–§6 — gather.** Ground on what's already on disk before searching. Work the sub-questions in parallel
    if you can spawn agents to do it, one self-contained brief each; otherwise do them one at a time and say so
-   — don't drop any. Capture sources locally.
+   — don't drop any. Capture sources locally; maintain `study/fetch-list.html` for sources that need
+   human help and link it from `HANDOFF.md` (§6).
 4. **§7–§8 — label as you go.** Every finding gets its evidence code and a citation that resolves, written
    into the `study/notes-<sub-question>.md` file as you gather it, not retrofitted afterwards. Keep claims as narrow
    as the evidence, and tier commercialisation vocabulary.
