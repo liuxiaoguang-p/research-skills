@@ -47,6 +47,7 @@ brainstorm does not need this study layout or empty scaffolding.
                         (EN).tex   build artefact from pandoc; never hand-edited
                         (EN).pdf   compiled from the .tex, per report-writing.md §7
   YYYY.MMDD <Title> (ZH).*         the mirror, per report-writing.md §6
+  references/                     readable PDFs cited by the delivered report (§6; report-writing.md §7)
   study/
     notes-<sub-question>.md        one file per sub-question from §1, evidence with its labels
     sources/                       captured primary material — PDFs, saved pages, extracted text
@@ -128,7 +129,13 @@ judgement in separate passes.
   its own quoted search before it is called clean.
 - Resolve patent portfolios by assignee, including predecessor and acquiring entities.
 - Capture what matters locally. A source that only exists as a URL will be gone when someone tries to check
-  it. Keep the PDF, or the extracted text, alongside the work.
+  it. Keep the PDF, or the extracted text, alongside the work — and **record, in the notes, which captured
+  file backs which citation**. That register is for the study folder only: the report cites the original
+  source (paper, datasheet, standard, filing), never the note or the capture (`report-writing.md` §5).
+- For material likely to be cited in the report, record enough bibliographic detail and a stable original
+  URL or identifier for readers to find it. Obtain the full PDF when one is available so the report can
+  include a readable copy in its adjacent `references/` folder (`report-writing.md` §7). A note or file
+  that exists only on this computer is a research lead, not a reader-accessible reference.
 - **File each captured source once in the study's `sources/`, not once per sub-question.** A source may support
   several notes files, and the sub-question split may change. Keep the original and its extracted text
   together under the same descriptive stem. Start with a flat `sources/` folder; when it becomes hard to

@@ -36,6 +36,9 @@ Then:
    the label, per
    §5 *Cross-references*. One exception: the build renders `#` part dividers unnumbered, so a multi-part
    report writes `Part I:`, `Part II:` into the part titles themselves — in the text and therefore the TOC (§1).
+   **Every reference points at the original source** — paper, datasheet, standard, filing — never at a
+   study note or a captured file, and the body carries no `study/…` paths: readers of the PDF do not have
+   the folder (§5). Resolve notes-backed citations before the build, not after.
 3. **§6 — the Chinese mirror**, if this deliverable needs one: a direct faithful translation verified by
    reading it against the English section by section, with identical evidence codes and identical labels.
 4. **§7 — produce the PDF via LaTeX**: run the shared build — from the report folder,
@@ -43,7 +46,8 @@ Then:
    the report folder; report-specific preamble, if any, goes in `study/assets/preamble-local.tex`. The
    `.tex` is a build artefact, kept beside the PDF but never hand-edited — fix the markdown and rebuild. Then inspect
    the result — pages, figures, fonts, CJK glyph count, and **no unresolved `??` references** — before
-   claiming it's done.
+   claiming it's done. Beside the report, compile cited, shareable PDFs into `references/`; name copies by
+   reference number, author or issuer, year and short title, and check each against its citation (§7).
 5. **§8 — run the self-review as a fan-out**, one sub-agent per Part group, each briefed to check the
    draft against the notes and the relevant calculation scripts and to report only discrepancies. Launch them
    concurrently; don't fan out the drafting itself. Verify each finding yourself before acting on it. Then

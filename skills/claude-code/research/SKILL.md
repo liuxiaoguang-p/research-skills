@@ -31,7 +31,8 @@ Then work it in order:
 3. **§3–§6 — gather.** Ground on what's already on disk before searching. Fan out to sub-agents for
    independent sub-questions, launched concurrently, one brief each. Capture sources locally; maintain
    `study/fetch-list.html` for human source requests; remove acquired items on the next update and link it
-   from `HANDOFF.md` (§6).
+   from `HANDOFF.md` (§6). Record original source details and obtain available PDFs for the report's
+   adjacent `references/` folder; private notes are leads, not reader-accessible references.
 4. **§7–§8 — label as you go.** Every finding gets its evidence code and a citation that resolves, written
    into the `study/notes-<sub-question>.md` file as you gather it, not retrofitted afterwards. Keep claims as narrow
    as the evidence, and tier commercialisation vocabulary.

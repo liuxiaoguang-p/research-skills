@@ -144,7 +144,8 @@ converting by hand later does not.
 - **Build figures from real data**, not from illustrative shapes. A plot of a calculation must be generated
   from the same script that produced the numbers in the text, and that script is kept with the study.
 - Every figure carries a caption and a source or derivation line — measured, vendor-published, or computed
-  here from cited inputs, naming the generating script where the figure is computed.
+  here from cited inputs (naming the inputs by reference number). The generating script is named in the
+  study's handoff notes, not in the caption — the report carries no local paths (§5).
 - Legible at print size: check the rendered PDF, not the screen. Don't encode meaning in colour alone.
 - Match the house visual style for branded deliverables — the same palette, type and line weights across
   every figure in the report, so the set reads as one document rather than a collage.
@@ -179,7 +180,21 @@ figure rather than describing it. A reader weighing the claim should see what th
   that helps. Organisation/author, title, venue, date, URL, accessed date. One reference per line, single
   continuous numbering.
 - Vendor pages, patents, filings and tender notices are primary sources here and are cited as such.
-- Cite internal documents too, by path, so a later session can find the basis.
+- **Every reference points at the original source, never at a local note or capture** *(rule added
+  2026-09-14)*. A report is shared with readers who do not have the study folder, so an entry that reads
+  "see `study/notes-x.md` §4" or "Captured: `study/sources/…`" is, to them, no source at all. Resolve the
+  entry to what the note itself rested on — the paper (authors, title, venue, year, DOI), the datasheet
+  (vendor, part, document number/revision, URL), the standard (body, document, clause), the filing
+  (registry, document, date) — with its accessed date. If a note cannot be resolved to an original, the
+  claim it supports is `[U]`, not a citation. The **body text carries no local paths either**: no
+  `study/…` file names, no "the inventory is `study/parts.csv`" — what a reader needs from a working file
+  goes into the report as a table or an appendix, and what does not is left out. The mapping from each
+  reference to its captured copy, and the names of the scripts behind each computed figure, live in the
+  study's notes and handoff (`research-method.md` §6), which is where a later session looks for them.
+- An internal document may support a report only when the reader can actually obtain the cited original,
+  for example from a stable shared location or a copy included with the delivery. Otherwise put the
+  relevant evidence in the report itself and describe its provenance, or mark the claim `[U]`; a private
+  note on one computer is never a reference.
 - **Once a document has been circulated, append new references rather than renumbering.** Renumbering
   invalidates every note a reader has taken and breaks any translated mirror. Say in the reference preamble
   that later entries are appended.
@@ -270,6 +285,15 @@ carrying the house style) and `xref.py` (§5's symbolic cross-references). Run i
 `python3 <method folder>/pipeline/build_tex.py "<report>.md" en|zh`. **Do not copy it into a report** —
 that is how three reports ended up with three diverged pipelines. A report that needs extra preamble puts
 it in `study/assets/preamble-local.tex`, which the shared template inputs at the end of its own preamble.
+
+**Deliver the cited PDFs with the report.** Keep a `references/` folder beside the report PDF, shared by
+an English/Chinese pair and updated with each revision. Copy, rather than move, each cited paper, patent,
+datasheet or other document available as a PDF from `study/sources/` (or obtain it from its original source)
+into that folder. Use readable filenames beginning with the report's reference number, followed by author
+or issuing body, year and a short title, such as `03_Smith_2024_Mesh_Scaling.pdf`; the number makes the
+file easy to match to `[3]`. Check that each file opens and is the cited version. For a cited item with no
+obtainable or shareable PDF, keep its original URL or identifier in the bibliography and list the missing
+copy and reason when handing over the report. Check redistribution terms before sharing restricted PDFs.
 
 The page geometry, type scale, colour tokens and authoring conventions are specified in `{{STYLE_GUIDE}}`;
 what follows is only what has to be true of the machine.
@@ -363,8 +387,13 @@ Before delivering, check that:
 - [ ] every price carries a currency and a sourced/estimate label, and every cost figure reconciles against
       the governing budget or funding model — or says that it does not;
 - [ ] every figure has a caption, a source line, and is legible in the rendered PDF;
-- [ ] every computed number, table and figure names the script that produced it, and that script is in the
-      study folder;
+- [ ] every computed number, table and figure is traceable to the script that produced it — the script is
+      in the study folder and named in the handoff notes, and the report's caption says what was computed
+      from which cited inputs, **without a local path**;
+- [ ] no reference entry and no body sentence points at a local file — no `study/…`, no "see notes" — and
+      every entry that once did has been resolved to its original source (§5);
+- [ ] `references/` beside the report contains readable, clearly named copies of every cited PDF that can
+      be shared; each matches its bibliography number and version, and any missing copies are disclosed (§7);
 - [ ] the Chinese mirror has been read against the English section by section — same content, same numbers,
       same labels, same citation sequence;
 - [ ] the folder's notes and conventions still describe what the report now says.
