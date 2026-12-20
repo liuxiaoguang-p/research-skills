@@ -1,0 +1,13 @@
+# These PDFs are linked to their sources. Keep any local downloads out of Git.
+/papers/JSSC/02-Shin-2022-NeuralTree.pdf
+/papers/JSSC/03-Zhao-2023-20-GHz-PLL.pdf
+/papers/JSSC/04-Pashaeifar-2022-Doherty-PA.pdf
+/papers/TMTT/01-Shah-2024-Implant-WPT.pdf
+/papers/TMTT/02-Farid-2022-MIMO-Tile.pdf
+/papers/TMTT/03-Merlo-2023-Time-Synchronization.pdf
+/papers/TMTT/04-Casacuberta-2023-Permittivity-Sensors.pdf
+/papers/Nature/04-Kudelin-2024-Microwave-Oscillator.pdf
+/papers/Nat-Electron/02-Le-Gallo-2023-64-Core-Hermes.pdf
+/papers/Nat-Electron/03-Min-2023-Wearable-Biosensor.pdf
+/papers/Nat-Electron/04-Niu-2023-Microwave-Interconnects.pdf
+/papers/Nat-Photon/04-Yako-2023-Hyperspectral-Camera.pdf
