@@ -8,22 +8,22 @@
 |---|---:|---:|---:|
 | [IEEE Journal of Solid-State Circuits](#ieee-journal-of-solid-state-circuits) | 4 | 1 | 3 |
 | [IEEE Transactions on Microwave Theory and Techniques](#ieee-transactions-on-microwave-theory-and-techniques) | 5 | 1 | 4 |
-| [Nature](#nature) | 4 | 3 | 1 |
-| [Nature Electronics](#nature-electronics) | 4 | 1 | 3 |
+| [Nature](#nature) | 4 | 4 | 0 |
+| [Nature Electronics](#nature-electronics) | 4 | 2 | 2 |
 | [Nature Photonics](#nature-photonics) | 4 | 3 | 1 |
 | [Nature Communications](#nature-communications) | 4 | 4 | 0 |
 
 Open [index.html](index.html) in a browser after cloning the repository to search the collection. On GitHub, use the journal links above. PDF page numbers include any repository cover sheets.
 
-The 13 included PDFs are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). For JSSC-01 and TMTT-05, we removed the repository cover page. All article pages remain unchanged. Each entry links to the original source and journal record. The authors and copyright notices appear in the PDFs. The bibliography lists all authors.
+The 15 included PDFs are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). For JSSC-01 and TMTT-05, we removed the repository cover page. Nature-04 and Nat-Electron-02 use unmodified author preprints. The journal DOIs and citation counts refer to the published articles. All article pages remain unchanged. Each entry links to the original source and journal record. The authors and copyright notices appear in the PDFs. The bibliography lists all authors.
 
-The 12 **Source PDF** links open files hosted by publishers, universities or authors. The CSV lists the local path, original URL and inclusion status for each paper. The hashes in [SHA256SUMS](SHA256SUMS) cover the files bundled here.
+The 10 **Source PDF** links open files hosted by publishers, universities or authors. The CSV lists the local path, original URL and inclusion status for each paper. The hashes in [SHA256SUMS](SHA256SUMS) cover the files bundled here.
 
 ## Four paired readings
 
 ### From core to system
 
-[Khaddam-Aljameh, IEEE Journal of Solid-State Circuits, Fig. 5 · PDF p. 5](papers/JSSC/01-Khaddam-Aljameh-2022-HERMES-Core.pdf#page=5) · [Le Gallo, Nature Electronics, Table I · PDF p. 19](https://cris.unibo.it/bitstream/11585/961655/3/Hermes___A_64_core_in_memory_compute_chip_based_on_14nm_CMOS_and_phase_change_memory_for_deep_learning_inference.pdf#page=19)
+[Khaddam-Aljameh, IEEE Journal of Solid-State Circuits, Fig. 5 · PDF p. 5](papers/JSSC/01-Khaddam-Aljameh-2022-HERMES-Core.pdf#page=5) · [Le Gallo, Nature Electronics, Table I · PDF p. 18](papers/Nat-Electron/02-Le-Gallo-2023-64-Core-Hermes-preprint.pdf#page=18)
 
 Start with the calibration of 256 converters. Then ask which read mode the 64-core chip uses for peak throughput and which it uses for inference accuracy. What changes between the two abstracts?
 
@@ -53,7 +53,7 @@ OpenAlex citation counts were recorded on 20 December 2026. A percentile compare
 
 For each paper, the authors of a later publication cite its DOI in the references deposited with Crossref. No author matched by family name and first initial across any original paper and its selected citing paper. This documents scholarly use. A citation alone cannot establish endorsement or lasting significance.
 
-Years beside authors follow journal records. OpenAlex dates in the CSV can precede the issue year. The set contains 19 journal-formatted copies and six manuscripts. The links use PDF page numbers. If your reader ignores a page link, use the displayed PDF page number. Cite the journal DOI and check the published version before quoting.
+Years beside authors follow journal records. OpenAlex dates in the CSV can precede the issue year. The set contains 18 journal-formatted copies and seven manuscripts. The links use PDF page numbers. If your reader ignores a page link, use the displayed PDF page number. Cite the journal DOI and check the published version before quoting.
 
 [OpenAlex metric definitions](https://help.openalex.org/data/works/attributes/) · [Crossref metadata](https://www.crossref.org/documentation/retrieve-metadata/rest-api/)
 
@@ -241,7 +241,7 @@ Cited by Tian et al. (2025) in *Photonics*, [Photonic Integrated Circuits: Resea
 
 Kudelin et al. (2024) · Nature 627, 534–539 · [Journal DOI](https://doi.org/10.1038/s41586-024-07058-z) · [307 citations](https://openalex.org/works/W4392500162)
 
-[Source PDF](https://www.nature.com/articles/s41586-024-07058-z.pdf) · [Fig. 4 · PDF p. 4](https://www.nature.com/articles/s41586-024-07058-z.pdf#page=4) · [Published article](https://www.nature.com/articles/s41586-024-07058-z.pdf)
+[Full PDF](papers/Nature/04-Kudelin-2024-Microwave-Oscillator-preprint.pdf) · [Fig. 4 · PDF p. 5](papers/Nature/04-Kudelin-2024-Microwave-Oscillator-preprint.pdf#page=5) · [Author preprint, arXiv 2307.08937v1 (CC BY 4.0)](https://arxiv.org/abs/2307.08937v1)
 
 **Put competing oscillators on a common scale**
 
@@ -273,7 +273,7 @@ Cited by Cheng et al. (2023) in *Frontiers of Physics*, [Noisy intermediate-scal
 
 Le Gallo et al. (2023) · Nature Electronics 6, 680–693 · [Journal DOI](https://doi.org/10.1038/s41928-023-01010-1) · [467 citations](https://openalex.org/works/W4385896568)
 
-[Source PDF](https://cris.unibo.it/bitstream/11585/961655/3/Hermes___A_64_core_in_memory_compute_chip_based_on_14nm_CMOS_and_phase_change_memory_for_deep_learning_inference.pdf) · [Table I · PDF p. 19](https://cris.unibo.it/bitstream/11585/961655/3/Hermes___A_64_core_in_memory_compute_chip_based_on_14nm_CMOS_and_phase_change_memory_for_deep_learning_inference.pdf#page=19) · [Accepted manuscript from the University of Bologna](https://cris.unibo.it/bitstream/11585/961655/3/Hermes___A_64_core_in_memory_compute_chip_based_on_14nm_CMOS_and_phase_change_memory_for_deep_learning_inference.pdf)
+[Full PDF](papers/Nat-Electron/02-Le-Gallo-2023-64-Core-Hermes-preprint.pdf) · [Table I · PDF p. 18](papers/Nat-Electron/02-Le-Gallo-2023-64-Core-Hermes-preprint.pdf#page=18) · [Author preprint, arXiv 2212.02872v1 (CC BY 4.0)](https://arxiv.org/abs/2212.02872v1)
 
 **Relate chip utilization to application performance**
 
